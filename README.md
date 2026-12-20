@@ -138,7 +138,7 @@ All 12 countermeasure rows and all rules carry a source link. Labelled assumptio
 
 ## 8. Team
 
-Tharun Reddy Kandukuri ([Tharun2075](https://github.com/Tharun2075)): design, code and data.
+Dr. Tharun Reddy Kandukuri ([Tharun2075](https://github.com/Tharun2075)): design, code and data.
 
 ## Credits
 
