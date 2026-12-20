@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { haversine, resample, radius3, segmentize, fitCircle } from "../lib/geometry.js";
 import { safeSpeed, curveSpeed, band } from "../lib/safespeed.js";
-import { impact } from "../lib/impact.js";
+import { impact, pickCountermeasure } from "../lib/impact.js";
 import { analyse } from "../lib/analyse.js";
 import { fetchOverpass, osmApiToOverpass, parseOsm } from "../lib/osm.js";
 
@@ -270,5 +270,24 @@ test("shown safe speed is min(design cap 100, posted): a gentle curve under a 70
   for (const st of stretches.stretches) for (const seg of st.segments) {
     const k = safeSpeed(seg, rules, { terrain: st.terrain }).kmh;
     assert.ok(k <= Math.min(100, seg.posted_kmh), `${st.id} seg ${seg.i}: ${k}`);
+  }
+});
+
+test("picker prefers fixes without a weak-evidence note; weak only when nothing else applies", () => {
+  for (const type of ["curve", "village", "school", "junction"]) {
+    const { best, options } = pickCountermeasure(type, cmf);
+    if (options.some((c) => !c.weak)) assert.ok(!best.weak, `${type}: picked weak ${best.id}`);
+    else assert.ok(best, `${type}: a weak fix is still picked when it is the only kind`);
+  }
+  assert.equal(pickCountermeasure("curve", cmf).best.id, "curve-markings");
+});
+
+test("transverse bars are never picked or offered for a curve site", () => {
+  assert.ok(!pickCountermeasure("curve", cmf).options.some((c) => c.id === "transverse-bars"));
+  for (const st of stretches.stretches) {
+    const segs = st.segments.map((s) => ({ ...s }));
+    for (const s of segs) { const r = safeSpeed(s, rules, { terrain: st.terrain }); s.safe_kmh = r.kmh; s.ruleId = r.ruleId; s.band = band(s.posted_kmh, s.safe_kmh); }
+    for (const p of impact(segs, cmf, baseline).perSegment)
+      if (p.type === "curve" && p.countermeasure) assert.notEqual(p.countermeasure.id, "transverse-bars", `${st.id} site ${p.site}`);
   }
 });
