@@ -6,7 +6,7 @@ import { lineLength, haversine } from "../lib/geometry.js";
 
 const DEFS = [
   { id: "nh766-thamarassery-ghat", name: "NH 766 Thamarassery ghat (Engapuzha to Lakkidi)", road_ref: "NH766", state: "Kerala", bbox: [11.465, 75.94, 11.53, 76.035], ref: /NH766/, wp: [[11.4845, 75.9605], [11.5155, 76.0215]], posted_kmh: 60, terrain: "hilly" },
-  { id: "nh48-khambatki-ghat", name: "NH 48 Khambatki ghat (Satara side)", road_ref: "NH48", state: "Maharashtra", bbox: [18.04, 73.88, 18.13, 74.03], ref: /NH48|NH965DD/, wp: "extremes-lat", posted_kmh: 80, terrain: "hilly" },
+  { id: "nh48-khambatki-ghat", name: "NH 48 Khambatki ghat (Satara side)", road_ref: "NH48", state: "Maharashtra", bbox: [18.04, 73.88, 18.13, 74.03], ref: /(^|;)\s*NH\s?48\s*(;|$)/, highway: /^(trunk|primary)(_link)?$/, strict: true, wp: "extremes-lat", posted_kmh: 80, terrain: "hilly" },
   { id: "nh181-coonoor-ghat", name: "NH 181 Coonoor ghat (Kallar to Coonoor)", road_ref: "NH181", state: "Tamil Nadu", bbox: [11.30, 76.78, 11.37, 76.94], ref: /NH181|NH67/, wp: [[11.322, 76.912], [11.352, 76.797]], posted_kmh: 60, terrain: "hilly" },
   { id: "nh716g-pulivendula-villages", name: "NH 716G village stretch near Pulivendula", road_ref: "NH716G", state: "Andhra Pradesh", bbox: [14.33, 78.10, 14.50, 78.35], ref: /NH716G/, wp: "extremes-lon", posted_kmh: 80, terrain: "plain" },
   { id: "nh66-kashedi-ghat", name: "NH 66 Kashedi ghat (Konkan)", road_ref: "NH66", state: "Maharashtra", bbox: [17.84, 73.36, 17.99, 73.50], ref: /NH66/, wp: "extremes-lat", posted_kmh: 60, component: true, terrain: "hilly" },
@@ -33,7 +33,8 @@ for (const d of DEFS) {
     fs.writeFileSync(cache, JSON.stringify(json));
   }
   const osm = parseOsm(json);
-  const allow = (w) => d.ref.test(w.tags.ref || "");
+  // strict stretches route only on ways with the NH ref and a trunk/primary class, with no fallback to other roads
+  const allow = (w) => d.ref.test(w.tags.ref || "") && (!d.highway || d.highway.test(w.tags.highway || ""));
   let wps = d.wp;
   if (typeof wps === "string") {
     // largest connected component of the ref-matching ways, so both ends lie on one piece of road
@@ -49,7 +50,7 @@ for (const d of DEFS) {
     wps = [pts[0], pts[pts.length - 1]];
   }
   let variants = [wps, [...wps].reverse()].map((w) => routeThrough(osm, w, allow, { maxSnap: 3000 })).filter(Boolean);
-  if (!variants.length) variants = [wps, [...wps].reverse()].map((w) => routeThrough(osm, w, null, { maxSnap: 3000 })).filter(Boolean);
+  if (!variants.length && !d.strict) variants = [wps, [...wps].reverse()].map((w) => routeThrough(osm, w, null, { maxSnap: 3000 })).filter(Boolean);
   if (!variants.length) { console.error(d.id, "NO ROUTE"); continue; }
   // the longer of the two directions follows the ghat where one direction uses a tunnel or bypass
   variants.sort((a, b) => lineLength(b.coords) - lineLength(a.coords));
@@ -62,6 +63,7 @@ for (const d of DEFS) {
   const res = analyse(coords, osm, rules, { terrain: d.terrain });
   const segs = res.segments;
   const stats = { km: (res.length_m / 1000).toFixed(1), segs: segs.length, hairpins: segs.filter((s) => s.hairpin).length, minR: Math.min(...segs.map((s) => s.radius_m || 1e9)), red: segs.filter((s) => s.band === "crit").length, amber: segs.filter((s) => s.band === "warn").length, village: segs.filter((s) => s.village).length, school: segs.filter((s) => s.school).length, junction: segs.filter((s) => s.junction).length, posted_osm: segs.filter((s) => s.posted_source.startsWith("OSM")).length };
+  stats.nh_share = +(segs.filter((s) => s.nh).length / segs.length).toFixed(2);
   console.log(d.id, JSON.stringify(stats), "ways", wayIds.length);
   const entry = {
     id: d.id, name: d.name, road_ref: d.road_ref, state: d.state, terrain: res.terrain,
