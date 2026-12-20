@@ -90,6 +90,18 @@ Baseline (a national prior, not a local measurement): national highways 0.4583 d
     </ul>
 
     <h2>6. Sources</h2>
+    <p>Status of the inputs: <strong>verified</strong> means the source link was read and the number found in it; <strong>assumed</strong> means no outside source. Full table: <a href="data/SOURCES.md">data/SOURCES.md</a>.</p>
+    <table>
+      <tr><th>Input</th><th>Status</th></tr>
+      <tr><td>IRC:73, IRC:52, IRC:99 rules; MoRTH speed notification</td><td>verified</td></tr>
+      <tr><td>MoRTH 2024 deaths and road lengths; FHWA CMF values; NHIDCL unit rates; RBI exchange rate</td><td>verified</td></tr>
+      <tr><td>Target share 1.0 (CMF covers every death at the site)</td><td>assumed</td></tr>
+      <tr><td>Quantities per site (12 sqm curve legend, 6 chevrons, 2 signs, 20 delineators)</td><td>assumed</td></tr>
+      <tr><td>Speed-table and junction-rumble costs (converted or proxy)</td><td>assumed</td></tr>
+      <tr><td>2018 cost rates, not indexed to 2026</td><td>assumed</td></tr>
+      <tr><td>Death rate per km (2024 deaths over 2022 length), no ghat-level count</td><td>assumed (inputs verified)</td></tr>
+      <tr><td>Weak CMFs (US/UK sites) applied to Indian roads</td><td>assumed</td></tr>
+    </table>
     <p>Every rule, CMF, cost and baseline row with its source link and quote: <a href="data/irc-rules.json">irc-rules.json</a>, <a href="data/cmf.json">cmf.json</a>, <a href="data/baseline.json">baseline.json</a>, <a href="https://github.com/Tharun2075/roadtempo/blob/main/data/SOURCES.md">SOURCES.md</a>. Map data &copy; OpenStreetMap contributors, ODbL 1.0.</p>
   </main>
 </body>
