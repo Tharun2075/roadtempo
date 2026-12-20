@@ -85,7 +85,7 @@ All 12 countermeasure rows and all rules carry a source link. Labelled assumptio
 
 **Radius kill test ([RADIUS-TEST.md](RADIUS-TEST.md)): failed.** On 100 ghat curves, the radius from OpenStreetMap geometry agreed within 20% with a radius measured on the raw OSM nodes for only 28 curves, and about half were too large, which gives a safe speed that is too high. Ghat curves in OSM are often traced with 3 to 8 nodes. As a result, pasting survey points is now the first input, and OSM-drawn stretches are labelled "screening grade". They are good for finding the tight curves and hairpins, not for setting the limit on one named curve.
 
-**Bundled stretches**, with the legal default of 70 km/h where OSM has no limit: every stretch has red segments. On the NH 766 Thamarassery ghat, 91 of 349 segments are red and 107 amber, and the impact panel estimates 1.66 deaths avoided per year for INR 28.9 lakh of signs, markings and calming at 46 sites.
+**Bundled stretches**, with the legal default of 70 km/h where OSM has no limit: every stretch has red segments. On the NH 766 Thamarassery ghat, 91 of 349 segments are red and 107 amber. Most red is on the plain approach near Engapuzha, where OpenStreetMap carries an 85 km/h limit through villages and junctions; the ghat itself is signed 45 km/h, so only its hairpins and tightest curves are red. For the whole stretch the impact panel estimates 1.66 deaths avoided per year for INR 28.9 lakh of signs, markings and calming at 46 sites.
 
 **Where it fails** (details in [limits.html](limits.html)):
 
@@ -101,7 +101,7 @@ All 12 countermeasure rows and all rules carry a source link. Labelled assumptio
 
 - Live app: https://tharun2075.github.io/roadtempo/
 - Method, limits and law: https://tharun2075.github.io/roadtempo/limits.html
-- Demo video and pitch deck: links are added with the challenge submission.
+VIDEO: TBD / DECK: TBD
 
 ## 8. Team
 

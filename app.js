@@ -92,6 +92,7 @@ function selectSegment(i) {
       <dt>Context</dt><dd>${[s.hairpin && "hairpin", s.village && "village: " + (s.village_name || ""), s.school && "school: " + (s.school_name || ""), s.hospital && "hospital: " + (s.hospital_name || ""), s.junction && "junction"].filter(Boolean).map(esc).join("; ") || "none tagged in OpenStreetMap"}</dd>
       <dt>Where</dt><dd>${s.from[0].toFixed(5)}, ${s.from[1].toFixed(5)} ${s.way_id ? "(" + link("https://www.openstreetmap.org/way/" + s.way_id, "OSM way " + s.way_id) + ")" : ""}</dd>
     </dl>
+    <p class="muted">Why this colour: the ribbon compares the posted limit with the safe speed, not how hard the road looks. Posted here is ${esc(s.posted_kmh)} km/h (${esc((s.posted_source || "").startsWith("OSM") ? "OpenStreetMap maxspeed tag" : "legal default")}), so a ${esc(s.safe_kmh)} km/h ${esc(s.ruleId === "none" ? "free-flow" : s.ruleId)} section is ${s.band === "ok" ? "green" : s.band === "warn" ? "amber" : "red"}.</p>
     ${r && r.quote ? `<p class="muted">"${esc(r.quote)}"</p>` : ""}
     ${others ? `<p class="muted">Other rules that also apply here:</p><ul class="opts">${others}</ul>` : ""}`;
   renderCountermeasure(i);
