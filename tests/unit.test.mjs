@@ -198,3 +198,16 @@ test("local deaths override replaces the national prior: rate = deaths / 3 / km"
   assert.equal(impact(segs, cmf, baseline, { localDeaths3y: 0, stretchKm: km }).totalDeathsAvoidedPerYear, 0);
   assert.equal(impact(segs, cmf, baseline, { localDeaths3y: NaN, stretchKm: km }).baseline_used, "prior");
 });
+
+test("fix1 design-speed cap: a gentle curve never shows a safe speed above 100 km/h (IRC:73 Table 2)", () => {
+  const r = safeSpeed({ radius_m: 900, posted_kmh: 70 }, rules);
+  assert.equal(r.kmh, 100);
+  assert.equal(r.ruleId, "design-nh");
+  assert.match(r.reason, /design-speed cap 100/);
+  const s = safeSpeed({ radius_m: null, posted_kmh: 120 }, rules);
+  assert.equal(s.kmh, 100);
+  const t = safeSpeed({ radius_m: null, posted_kmh: 70 }, rules);
+  assert.equal(t.kmh, 70);
+  assert.equal(t.ruleId, "none");
+  for (const st of stretches.stretches) for (const seg of st.segments) assert.ok(safeSpeed(seg, rules).kmh <= 100, `${st.id} seg ${seg.i}`);
+});
