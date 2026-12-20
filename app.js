@@ -4,6 +4,7 @@ import { safeSpeed, band, ruleById } from "./lib/safespeed.js";
 import { impact, fmtINR } from "./lib/impact.js";
 import { fetchOverpass, fetchOsmApi, parseOsm, routeThrough, bboxOf, MAX_API_AREA } from "./lib/osm.js";
 import { lineLength } from "./lib/geometry.js";
+import { deathsRange, METHOD_LINE } from "./lib/range.js";
 import { SITE_COLUMNS, siteRows, buildCsv } from "./lib/csv.js";
 
 const $ = (id) => document.getElementById(id);
@@ -139,9 +140,11 @@ function renderImpact() {
   state.segments.forEach((s) => counts[s.band]++);
   const used = new Map(); sites.forEach((p) => used.set(p.countermeasure.id, p.countermeasure));
   const anyPh = sites.some((p) => p.placeholder) || b.placeholder;
+  const rg = deathsRange(im.perSegment);
   $("impact-panel").innerHTML = `
     <h2>Whole stretch: ${esc(state.label)} ${anyPh ? '<span class="tag">placeholder rows</span>' : ""}</h2>
     <p class="big">${im.totalDeathsAvoidedPerYear.toFixed(2)} <small>deaths avoided per year if every flagged site gets its fix</small></p>
+    <p class="muted">Range ${rg.low.toFixed(2)} to ${rg.high.toFixed(2)} deaths per year. ${esc(METHOD_LINE)}</p>
     <p class="big">INR ${fmtINR(im.totalCostINR)} <small>one-time cost, ${sites.length} sites</small></p>
     <p class="muted">${stretchKm().toFixed(1)} km, ${state.segments.length} segments of about 50 m: ${counts.crit} red, ${counts.warn} amber, ${counts.ok} green.</p>
     <p class="muted">${im.baseline_used === "local" ? `Baseline: local record, ${esc(state.localDeaths)} deaths in 3 years (${im.local_rate.toFixed(4)} deaths/km/yr).` : `Baseline: national-highway prior (MoRTH 2024), not a local measurement.`}</p>

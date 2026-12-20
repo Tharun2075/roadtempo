@@ -6,6 +6,7 @@ import { haversine, resample, radius3, segmentize, fitCircle } from "../lib/geom
 import { safeSpeed, curveSpeed, band } from "../lib/safespeed.js";
 import { impact, pickCountermeasure } from "../lib/impact.js";
 import { buildCsv, SITE_COLUMNS } from "../lib/csv.js";
+import { deathsRange, cmfBounds } from "../lib/range.js";
 import { analyse } from "../lib/analyse.js";
 import { fetchOverpass, osmApiToOverpass, parseOsm } from "../lib/osm.js";
 
@@ -306,4 +307,28 @@ test("CSV builder: header as shown, one row per site, quoting and formula guard"
   assert.equal(lines[2], "2,village,10-10,50,,,no cited countermeasure,,0.0000,0");
   assert.ok(buildCsv([{ site: 1, type: "=x", segments: [0], length_m: 1, countermeasure: null, deaths_avoided: 0, cost_inr: 0 }]).includes(",'=x,"));
   assert.equal(buildCsv([]), SITE_COLUMNS.join(",") + "\r\n");
+});
+
+test("deaths range on NH 766: low sets weak fixes to CMF 1.0 and uses the CI bound, high uses the lower CI bound", () => {
+  const st = stretches.stretches[0];
+  const segs = st.segments.map((s) => ({ ...s }));
+  for (const s of segs) { const r = safeSpeed(s, rules, { terrain: "hilly" }); s.safe_kmh = r.kmh; s.ruleId = r.ruleId; s.band = band(s.posted_kmh, s.safe_kmh); }
+  const im = impact(segs, cmf, baseline);
+  assert.equal(im.totalDeathsAvoidedPerYear.toFixed(2), "1.67"); // the headline on the site
+  const r = deathsRange(im.perSegment);
+  assert.equal(r.point.toFixed(4), im.totalDeathsAvoidedPerYear.toFixed(4));
+  assert.ok(r.low < r.point && r.point <= r.high);
+  // by hand: curve-markings CMF 0.693, SE 0.144 -> upper bound 0.975; weak fixes -> 1.0 -> no deaths avoided
+  let low = 0;
+  for (const p of im.perSegment) {
+    const c = p.countermeasure; if (!c) continue;
+    const base = p.baseline_rate * (p.length_m / 1000) * p.target_share;
+    if (c.id === "curve-markings") low += base * (1 - Math.min(1, 0.693 + 1.96 * 0.144));
+    else if (c.weak) low += 0;
+    else low += base * (1 - c.cmf);
+  }
+  assert.equal(r.low.toFixed(4), low.toFixed(4));
+  assert.deepEqual(cmfBounds({ cmf: 0.6, weak: "x" }), { cmfForLow: 1, cmfForHigh: 0.6, hasCI: false });
+  assert.equal(r.low.toFixed(2), "0.08");
+  assert.equal(r.high.toFixed(2), "2.56");
 });
