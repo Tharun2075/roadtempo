@@ -30,6 +30,18 @@ Live: **https://tharun2075.github.io/roadtempo/** (static page; no login, no ins
 
 **What you will see:** the first stretch, its cards and the impact panel. **Measured time to first result:** 0.53 s on the live site (headless Chrome, 2026-12-20). A new drawn stretch of 2.6 km took 0.7 s to compute.
 
+## Submission item -> where it lives
+
+| Submission item | Where it lives |
+|---|---|
+| Idea document (8 points) | Uploaded as the PDF file on the entry form (RoadTempo-idea.pdf); the same eight points are sections 1 to 8 of this README |
+| Pitch deck | PDF on Drive: https://drive.google.com/file/d/1FWr4jD4zD9-bEVRDjkCxJ1wKgu67Ubi_/view (also in the entry form) |
+| Demo video (1:51) | https://drive.google.com/file/d/1TpyINW2WF02RFXGF8G2SuMwZOqK3siW1/view |
+| Code | https://github.com/Tharun2075/roadtempo (this repository); ZIP: https://drive.google.com/file/d/1_uHp7ojrWdJ5-4ZcrFBQi7QPWzSSrQn8/view |
+| Run steps | Section 4 of this README (static page, no build; `node --test tests/*.test.mjs`) |
+| Live demo | https://tharun2075.github.io/roadtempo/ (method and limits: https://tharun2075.github.io/roadtempo/limits.html) |
+| Theme | Safer Speeds on Rural Roads and Highways (section 1) |
+
 ## 1. Theme and problem
 
 Theme: Safer Speeds on Rural Roads and Highways. India recorded 1,77,175 road deaths in 2024 (MoRTH, Road Accidents in India 2024); 64,772 of them were on national highways, which form about 2% of the road length. Over-speeding is the cause given for about 70% of deaths. Posted limits on rural highways are often the legal default (70 km/h on most roads) and do not follow the road: a 40 m ghat curve, a village street and a school gate get the same limit as the straight. Road engineers who want to find these spots must walk or drive the road and look up the standards by hand.
