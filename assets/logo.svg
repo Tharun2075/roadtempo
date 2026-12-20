@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="RoadTempo">
+  <title>RoadTempo</title>
+  <path d="M10 54 C 10 30, 22 22, 34 22 S 54 14, 54 8" fill="none" stroke="#B06060" stroke-width="9" stroke-linecap="round"/>
+  <path d="M10 54 C 10 30, 22 22, 34 22 S 54 14, 54 8" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-dasharray="4 5" stroke-linecap="round"/>
+</svg>

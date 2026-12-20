@@ -1,0 +1,19 @@
+{
+ "nh_deaths_per_km_year": 0.4583,
+ "rural_deaths_per_km_year": 0.0272,
+ "sh_deaths_per_km_year": 0.2027,
+ "year": 2024,
+ "source_title": "MoRTH Transport Research Wing, Road Accidents in India 2024 (Table 1.3, para 1.22, para 7.1)",
+ "source_url": "https://morth.gov.in/backend/documents/uploaded/1781177676_V1gUW8tJWT.pdf",
+ "quote": "Table 1.3 ... National Highways 1,50,958 accidents, 64,772 persons killed ... Road length as on 31.03.2022 (Provisional) 1,41,344 | State Highways ... 39,277 ... 1,93,741 | All roads ... 1,77,175 ... 65,92,802 | rural areas accounted for 1,25,422 (70.8%) | Rural Roads (69.92%) [share of total road length, 2022]",
+ "arithmetic": [
+  "NH: 64,772 deaths / 1,41,344 km = 0.4583 deaths per km per year",
+  "SH: 39,277 / 1,93,741 km = 0.2027 deaths per km per year",
+  "Rural: 1,25,422 rural-area deaths / (65,92,802 km x 69.92% rural roads = 4,609,687 km) = 0.0272 deaths per km per year"
+ ],
+ "caveats": [
+  "Road length is as on 31.03.2022 (provisional), deaths are 2024; NH length has grown since, so the NH rate is an upper estimate.",
+  "Rural-area deaths include NH/SH crashes in rural areas while the denominator is the 'Rural Roads' class only; the rural rate is an approximate network average and far below the NH rate. Use nh_deaths_per_km_year for NH stretches."
+ ],
+ "placeholder": false
+}

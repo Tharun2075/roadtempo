@@ -1,0 +1,198 @@
+{
+ "note": "Safe-speed rules used by lib/safespeed.js. Every row was read in the cited PDF on 2026-12-20 by rt-data; status confirmed = number seen in the primary text. Legal caps are statutory maxima, not safe speeds.",
+ "rules": [
+  {
+   "id": "curve",
+   "what": "Horizontal curve design speed",
+   "condition": "every 50 m segment with a measurable radius up to 1000 m",
+   "formula": "V = sqrt(127 x R x (e + f)), rounded down to 5 km/h",
+   "params": {
+    "e": 0.07,
+    "f": 0.15,
+    "e_hilly": 0.1
+   },
+   "max_radius_m": 1000,
+   "worked_example": "R = 95 m: sqrt(127 x 95 x 0.22) = sqrt(2654.3) = 51.5 -> 50 km/h",
+   "source_title": "IRC:73-1980 Geometric Design Standards for Rural (Non-Urban) Highways, cl. 9.3.1 and 9.4.1 (same equation and f = 0.15 in IRC:52-2019 cl. 6.8)",
+   "source_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.073.1990.pdf",
+   "quote": "On a horizontal curve, the centrifugal force is balanced by the combined effects of superelevation and side friction. The basic equation ... V^2/127(e+f) ... f = coefficient of side friction between vehicle tyres and pavement (taken as 0.15). | Superelevation ... should however be kept limited to: (a) In plain and rolling terrain 7 per cent ... (c) In hilly areas not bound by snow 10 per cent",
+   "status": "confirmed",
+   "placeholder": false,
+   "caveat": "Design (equilibrium) speed, not an observed safe speed; IRC:38-1988 PDF fetched but its text layer was not readable, so IRC:38 is not cited for the numbers."
+  },
+  {
+   "id": "hairpin",
+   "what": "Hairpin bend on hill roads",
+   "condition": "direction changes by 120 degrees or more within about 250 m",
+   "safe_kmh": 20,
+   "source_title": "IRC:52-2019 Guidelines for the Alignment Survey and Geometric Design of Hill Roads (Third Revision), cl. 6.10.1",
+   "source_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.052.2019.pdf",
+   "quote": "Hair-pin bends, where unavoidable, may be designed ... a) Minimum design speed - 20 km/h ... c) Minimum radius for the inner curve - 14.0 m",
+   "status": "confirmed",
+   "placeholder": false
+  },
+  {
+   "id": "village",
+   "what": "Built-up village section on a rural highway (inside speed-zone boundary)",
+   "condition": "place=village/hamlet/town within 300 m, or inside landuse=residential",
+   "safe_kmh": 25,
+   "safe_kmh_heavy": 20,
+   "transition": [
+    {
+     "m_from_boundary": 260,
+     "kmh": 60,
+     "heavy_kmh": 55
+    },
+    {
+     "m_from_boundary": 220,
+     "kmh": 50,
+     "heavy_kmh": 45
+    },
+    {
+     "m_from_boundary": 180,
+     "kmh": 40,
+     "heavy_kmh": 35
+    },
+    {
+     "m_from_boundary": 150,
+     "kmh": 30,
+     "heavy_kmh": 25
+    }
+   ],
+   "source_title": "IRC:99-2018 Guidelines for Traffic Calming Measures in Urban and Rural Areas, Table 4.1 (Speed Zones on NH/SH Passing through Village)",
+   "source_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.099.2018.pdf",
+   "quote": "Table 4.1 Recommended Speed as per Distance from Boundary of Speed Zone ... 260 from the boundary 55 / 60; 220: 45 / 50; 180: 35 / 40; 150: 25 / 30; Within boundary 20 (heavy vehicles) / 25 (all other vehicles)",
+   "status": "confirmed",
+   "placeholder": false,
+   "caveat": "IRC:99 recommends these for a demarcated traffic-calming zone; the legal limit on 'other roads' is 70 km/h for cars (rule legal-other)."
+  },
+  {
+   "id": "school",
+   "what": "School zone",
+   "condition": "amenity=school within 200 m",
+   "radius_m": 200,
+   "safe_kmh": 25,
+   "source_title": "IRC:99-2018 Guidelines for Traffic Calming Measures in Urban and Rural Areas, cl. 4.1.2 Special Area Zoning",
+   "source_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.099.2018.pdf",
+   "quote": "it is recommended that vehicles should travel at maximum speeds of 25 kmph near schools and 30 km/h near hospitals.",
+   "status": "confirmed",
+   "placeholder": false
+  },
+  {
+   "id": "hospital",
+   "what": "Hospital zone",
+   "condition": "amenity=hospital within 200 m",
+   "radius_m": 200,
+   "safe_kmh": 30,
+   "source_title": "IRC:99-2018, cl. 4.1.2 Special Area Zoning",
+   "source_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.099.2018.pdf",
+   "quote": "maximum speeds of 25 kmph near schools and 30 km/h near hospitals.",
+   "status": "confirmed",
+   "placeholder": false
+  },
+  {
+   "id": "junction",
+   "what": "At-grade junction of a minor road (ODR) with NH/SH",
+   "condition": "an OSM road node with 3 or more neighbours within 20 m",
+   "safe_kmh": 50,
+   "safe_kmh_range": [
+    45,
+    50
+   ],
+   "source_title": "IRC:99-2018, cl. 4.3.3 Case III: ODR Meeting NH/SH",
+   "source_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.099.2018.pdf",
+   "quote": "it is not feasible to cause a substantial speed reduction on the major road instead it is important to reduce the speeds of the vehicles on the minor roads and suggest zonal speeds of 45-50 kmph on the major road.",
+   "status": "confirmed",
+   "placeholder": false,
+   "caveat": "Stated for ODR junctions; applied to all minor junctions as a simplification."
+  },
+  {
+   "id": "design-nh",
+   "what": "IRC design speed, National and State Highways",
+   "condition": "reference only (upper bound for curve rule)",
+   "safe_kmh": 100,
+   "table": {
+    "plain": {
+     "ruling": 100,
+     "minimum": 80
+    },
+    "rolling": {
+     "ruling": 80,
+     "minimum": 65
+    },
+    "mountainous": {
+     "ruling": 50,
+     "minimum": 40
+    },
+    "steep": {
+     "ruling": 40,
+     "minimum": 30
+    }
+   },
+   "source_title": "IRC:73-1980, Table 2 Design Speeds",
+   "source_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.073.1990.pdf",
+   "quote": "Table 2. Design Speeds ... National and State Highways: Plain 100 / 80, Rolling 80 / 65, Mountainous 50 / 40, Steep 40 / 30 (ruling / minimum, km/h)",
+   "status": "confirmed",
+   "placeholder": false
+  },
+  {
+   "id": "legal-expressway",
+   "what": "Legal maximum, expressway with access control, M1 car",
+   "condition": "highway=motorway",
+   "safe_kmh": 120,
+   "legal": true,
+   "source_title": "MoRTH Notification S.O. 1522(E), 6 April 2018, Gazette of India Extraordinary (copy hosted by ACMA)",
+   "source_url": "https://www.acma.in/uploads/ciculer-attachement/FN-April2018-Speedlimits.pdf",
+   "quote": "Motor vehicles used for carriage of passengers comprising not more than eight seats in addition to the driver's seat (M1 category vehicles): Expressway with Access Control 120; 4 lane and above divided carriageway 100; Road within Municipal Limits 70; Other Roads 70",
+   "status": "confirmed",
+   "placeholder": false
+  },
+  {
+   "id": "legal-4lane-divided",
+   "what": "Legal maximum, 4-lane+ divided carriageway, M1 car (motorcycle 80, goods N 80, bus M2/M3 90)",
+   "condition": "dual carriageway, 4+ lanes",
+   "safe_kmh": 100,
+   "legal": true,
+   "source_title": "MoRTH Notification S.O. 1522(E), 6 April 2018",
+   "source_url": "https://www.acma.in/uploads/ciculer-attachement/FN-April2018-Speedlimits.pdf",
+   "quote": "4 lane and above divided carriageway (roads with Median strips/Dividers): M1 100, M2/M3 90, N 80, Motor Cycles 80",
+   "status": "confirmed",
+   "placeholder": false
+  },
+  {
+   "id": "legal-municipal",
+   "what": "Legal maximum within municipal limits, M1 car (motorcycle 60, goods 60)",
+   "condition": "inside municipal limits",
+   "safe_kmh": 70,
+   "legal": true,
+   "source_title": "MoRTH Notification S.O. 1522(E), 6 April 2018",
+   "source_url": "https://www.acma.in/uploads/ciculer-attachement/FN-April2018-Speedlimits.pdf",
+   "quote": "Road within Municipal Limits: M1 70, M2/M3 60, N 60, Motor Cycles 60",
+   "status": "confirmed",
+   "placeholder": false
+  },
+  {
+   "id": "legal-other",
+   "what": "Legal maximum on other roads (incl. 2-lane NH), M1 car (motorcycle 60, goods 60)",
+   "condition": "all other roads",
+   "safe_kmh": 70,
+   "legal": true,
+   "source_title": "MoRTH Notification S.O. 1522(E), 6 April 2018",
+   "source_url": "https://www.acma.in/uploads/ciculer-attachement/FN-April2018-Speedlimits.pdf",
+   "quote": "Other Roads: M1 70, M2/M3 60, N 60, Motor Cycles 60",
+   "status": "confirmed",
+   "placeholder": false
+  },
+  {
+   "id": "speed-fatality",
+   "what": "Speed-to-fatal-crash rule of thumb (context only, not used for safe speed)",
+   "condition": "reference",
+   "formula": "1 km/h lower mean speed ~ 3% fewer fatal crashes",
+   "source_title": "IRC:99-2018, cl. 1.7",
+   "source_url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.099.2018.pdf",
+   "quote": "A decrease in average speed of 1 km/h will typically result in a 3 per cent decrease in fatal accident frequency.",
+   "status": "confirmed",
+   "placeholder": false
+  }
+ ]
+}

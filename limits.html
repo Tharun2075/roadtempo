@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RoadTempo method</title>
+  <meta name="description" content="How RoadTempo computes safe speeds, countermeasures and deaths avoided, where the method fails, and the laws it does not touch.">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .doc { max-width: 820px; margin: 0 auto; padding: 16px 16px 48px; }
+    .doc h1 { font: 700 28px "Space Grotesk", sans-serif; margin: 12px 0; }
+    .doc h2 { font: 700 20px "Space Grotesk", sans-serif; margin: 28px 0 8px; }
+    .doc code, .doc pre { font-family: "JetBrains Mono", monospace; font-size: 13px; }
+    .doc pre { background: var(--surface); padding: 10px; border-radius: 6px; overflow-x: auto; }
+    .doc table { border-collapse: collapse; width: 100%; font-size: 14px; display: block; overflow-x: auto; }
+    .doc th, .doc td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: left; vertical-align: top; }
+    .doc li { margin: 4px 0; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./"><img src="assets/logo.svg" alt="" width="28" height="28"><span>RoadTempo</span></a>
+    <nav><a href="./">Back to the map</a></nav>
+  </header>
+  <main class="doc">
+    <h1>Method, limits and law</h1>
+    <p>RoadTempo is a planning aid for highway engineers. It reads the geometry and roadside tags of a road from OpenStreetMap, computes a design safe speed every 50 m, compares it with the posted speed and suggests low-cost countermeasures with a cited cost and crash-modification factor (CMF). The engineer decides. Every number on screen comes from a row in <code>data/*.json</code> with its source link.</p>
+
+    <h2>1. Geometry</h2>
+    <ul>
+      <li>The stretch is resampled to points every 50 m along the line (<code>lib/geometry.js</code>, <code>resample</code>). Duplicate points closer than 0.5 m are dropped first.</li>
+      <li>Curve radius at each point is the radius of the circle through that point and its two neighbours (three-point radius, <code>radius3</code>): <code>R = abc / (4 x area)</code>, with the points projected to metres. Straight or nearly straight alignment gives no radius.</li>
+      <li>A segment takes the smaller radius of its two end points.</li>
+      <li>Hairpin: the signed direction change over the four points around a segment (about 250 m of road) is 120 degrees or more.</li>
+      <li>Stretches shorter than 100 m or with fewer than two distinct points are refused with a readable message.</li>
+    </ul>
+
+    <h2>2. Design safe speed (<code>data/irc-rules.json</code>)</h2>
+    <pre>Curve:   V = sqrt(127 x R x (e + f)),  e = 0.07, f = 0.15  (IRC:73-1980), rounded down to 5 km/h
+Hairpin: 20 km/h (IRC:52-2019, hill roads)
+Village: 25 km/h for cars in a calmed village zone (IRC:99-2018), when a place=village/hamlet/town node lies within 300 m
+         or the segment lies inside landuse=residential
+School:  25 km/h within 200 m of amenity=school (IRC:99-2018)
+Hospital: 30 km/h within 200 m of amenity=hospital (IRC:99-2018)
+Junction: 50 km/h where an OSM road node with 3 or more neighbours lies within 20 m (IRC:99-2018 cl. 4.3.3)
+Safe speed of a segment = the lowest of the rules that apply; none apply -> no cut.</pre>
+    <p>Posted speed is the OpenStreetMap <code>maxspeed</code> tag of the nearest road within 30 m. Where OSM has no tag, the legal maximum for cars from MoRTH notification S.O. 1522(E), 2018 is assumed: 70 km/h on other roads, 100 km/h on 4-lane divided roads. The card always says which one was used.</p>
+    <p>Ribbon: green when posted is at or below the safe speed, amber when it is 1 to 20 km/h above, red when more than 20 km/h above.</p>
+
+    <h2>3. Countermeasures and deaths avoided (<code>data/cmf.json</code>, <code>data/baseline.json</code>, <code>lib/impact.js</code>)</h2>
+    <pre>Site = a run of consecutive amber/red segments with the same trigger (curve, village, school, junction)
+Deaths avoided per year = baseline deaths per km-year x site length (km) x target share x (1 - CMF)
+Cost (INR) = unit cost x quantity (per km -> site km; per curve / site / junction / village -> 1)
+Baseline: national highways 0.4583 deaths per km per year (MoRTH Road Accidents in India 2024: 64,772 deaths / 1,41,344 km);
+          other roads 0.0272 (rural-area deaths / rural road length)</pre>
+    <p>The target share is the share of deaths of the crash type the CMF was measured on (for example 0.70 for speed-related, from MoRTH 2024 para 3.3; 0.206 for pedestrians). One countermeasure per site: the one with the largest expected reduction. CMFs are never multiplied together. The impact panel prints every line of this arithmetic.</p>
+
+    <h2>4. Where the method fails</h2>
+    <ul>
+      <li><strong>OpenStreetMap geometry can be coarse.</strong> On roads traced with few nodes a curve becomes a corner and the three-point radius can be too small or too large. The radius kill test (<a href="https://github.com/Tharun2075/roadtempo/blob/main/RADIUS-TEST.md">RADIUS-TEST.md</a>) checks three known curves; where you have survey points, paste them (survey mode) instead of drawing.</li>
+      <li><strong>Missing tags.</strong> Villages, schools, hospitals and speed limits that are not mapped in OSM are not seen. A missing <code>maxspeed</code> falls back to the legal limit, which may differ from the signed limit.</li>
+      <li><strong>No elevation, gradient or sight distance.</strong> Stopping sight distance, vertical curves and steep descents are not modelled, so speeds on ghats may still be too high.</li>
+      <li><strong>No operating speeds.</strong> RoadTempo compares safe speed with the posted speed, not with what drivers actually do.</li>
+      <li><strong>CMFs come mostly from studies outside India</strong> (FHWA CMF Clearinghouse, US and UK sites). Traffic mix in India (two-wheelers, pedestrians, animals) differs; each card shows the study's crash type and a weak-evidence note when there is one.</li>
+      <li><strong>Network-average death rates.</strong> Deaths per km are national averages; real black spots have more deaths, straight empty roads fewer. The figure is for ranking and budgeting, not a forecast for a named site.</li>
+      <li><strong>Night, rain and fog are not modelled.</strong> Side friction f = 0.15 is a design value from IRC:73; worn surfaces and heavy rain can give less grip than that.</li>
+      <li><strong>Heavy vehicles.</strong> Safe speeds are for cars; IRC:99 gives 20 km/h for heavy vehicles in village zones.</li>
+      <li><strong>Public data services.</strong> The Overpass API and the OpenStreetMap API are free public services and are sometimes busy. Then RoadTempo computes curves on the line as drawn and shows a notice; the five bundled stretches always work.</li>
+    </ul>
+
+    <h2>5. What RoadTempo does not do, and the law around it</h2>
+    <ul>
+      <li><strong>No enforcement.</strong> Electronic monitoring and enforcement under Section 136A of the Motor Vehicles Act, 1988 and Rule 167A of the Central Motor Vehicles Rules is the work of enforcement officers. RoadTempo only helps an engineer plan road-side countermeasures; it issues nothing to any road user.</li>
+      <li><strong>No device on any vehicle.</strong> RoadTempo proposes no vehicle tracking device and no AIS-140 tracker for any vehicle.</li>
+      <li><strong>No emergency-care advice.</strong> Help to crash victims is protected by Section 134A (Good Samaritan) of the Motor Vehicles Act; RoadTempo has no emergency-care feature and gives no medical instructions.</li>
+      <li><strong>No personal data.</strong> RoadTempo films nothing, has no login and stores nothing about its users; the stretch you draw stays in your browser and is sent only as a map box to the public OpenStreetMap services. No personal data is processed within the meaning of the Digital Personal Data Protection Act, 2023.</li>
+      <li>RoadTempo is not endorsed by IIT Madras, CoERS, PanIIT, MoRTH, NHAI or the Indian Roads Congress.</li>
+    </ul>
+
+    <h2>6. Sources</h2>
+    <p>Every rule, CMF, cost and baseline row with its source link and quote: <a href="data/irc-rules.json">irc-rules.json</a>, <a href="data/cmf.json">cmf.json</a>, <a href="data/baseline.json">baseline.json</a>, <a href="https://github.com/Tharun2075/roadtempo/blob/main/data/SOURCES.md">SOURCES.md</a>. Map data &copy; OpenStreetMap contributors, ODbL 1.0.</p>
+  </main>
+</body>
+</html>
