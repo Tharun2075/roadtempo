@@ -124,8 +124,9 @@ function renderCountermeasure(i) {
     ${opts ? `<p class="muted">Other options for this site:</p><ul class="opts">${opts}</ul>` : ""}`;
 }
 
+/** Stretch length along the road: the sum of the segment lengths (one figure everywhere). */
 function stretchKm() {
-  return lineLength(state.segments.map((s) => s.from).concat([state.segments[state.segments.length - 1].to])) / 1000;
+  return state.segments.reduce((a, s) => a + (s.length_m || 0), 0) / 1000;
 }
 function computeImpact() {
   return impact(state.segments, state.cmf, state.baseline, state.localDeaths != null ? { localDeaths3y: state.localDeaths, stretchKm: stretchKm() } : {});
@@ -141,7 +142,7 @@ function renderImpact() {
     <h2>Whole stretch: ${esc(state.label)} ${anyPh ? '<span class="tag">placeholder rows</span>' : ""}</h2>
     <p class="big">${im.totalDeathsAvoidedPerYear.toFixed(2)} <small>deaths avoided per year if every flagged site gets its fix</small></p>
     <p class="big">INR ${fmtINR(im.totalCostINR)} <small>one-time cost, ${sites.length} sites</small></p>
-    <p class="muted">${(lineLength(state.segments.map((s) => s.from).concat([state.segments[state.segments.length - 1].to])) / 1000).toFixed(1)} km, ${state.segments.length} segments of about 50 m: ${counts.crit} red, ${counts.warn} amber, ${counts.ok} green.</p>
+    <p class="muted">${stretchKm().toFixed(1)} km, ${state.segments.length} segments of about 50 m: ${counts.crit} red, ${counts.warn} amber, ${counts.ok} green.</p>
     <p class="muted">${im.baseline_used === "local" ? `Baseline: local record, ${esc(state.localDeaths)} deaths in 3 years (${im.local_rate.toFixed(4)} deaths/km/yr).` : `Baseline: national-highway prior (MoRTH 2024), not a local measurement.`}</p>
     <label class="lbl" for="local-deaths">Local deaths on this stretch, last 3 years (from police FIR / iRAD records)</label>
     <div class="row"><input id="local-deaths" type="number" min="0" step="1" inputmode="numeric" value="${state.localDeaths ?? ""}" placeholder="leave empty to use the national prior">

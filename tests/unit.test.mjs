@@ -241,3 +241,19 @@ test("fix5 a curve split by one junction segment is one curve site, costed once"
   const im = impact(segs, cmf, baseline);
   assert.equal(im.perSegment.filter((p) => p.type === "curve").length, 1);
 });
+
+test("fix4 one length: segment lengths are along the road and add up to the stretch length", () => {
+  for (const line of [hairpin(60), straight(1010), straight(1030)]) {
+    const r = segmentize(line, 50);
+    assert.ok(r.ok);
+    const sum = r.segments.reduce((a, s) => a + s.length_m, 0);
+    assert.ok(Math.abs(sum - r.length_m) < 0.5, `sum ${sum} vs ${r.length_m}`);
+    const last = r.segments[r.segments.length - 1];
+    assert.ok(Math.abs(haversine(last.to, line[line.length - 1])) < 0.01, "last segment ends at the true end");
+    r.segments.slice(0, -1).forEach((s, k) => { assert.equal(s.length_m, 50); assert.equal(s.start_m, k * 50); });
+    r.segments.forEach((s) => assert.ok(s.chord_m <= s.length_m + 0.5));
+  }
+  // on the hairpin the chords cut corners, so chord sum < along-road sum
+  const hp = segmentize(hairpin(60), 50);
+  assert.ok(hp.segments.reduce((a, s) => a + s.chord_m, 0) < hp.length_m);
+});
