@@ -16,7 +16,7 @@ Live: **https://tharun2075.github.io/roadtempo/** (static page; no login, no ins
 4. Use the drop-down to switch to another bundled stretch, for example NH 716G Pulivendula, a plain road through villages.
 5. Press "Draw a stretch on the map", click a few points along any road in India, then double-click. RoadTempo follows the road, reads OpenStreetMap and colours it within a few seconds.
 
-**What you will see:** the first stretch, its cards and the impact panel. **Measured time to first result:** 0.97 s on the live site (headless Chrome, 2026-12-20). A new drawn stretch of 2.7 km took 0.5 s to compute.
+**What you will see:** the first stretch, its cards and the impact panel. **Measured time to first result:** 0.91 s on the live site (headless Chrome, 2026-12-20). A new drawn stretch of 2.6 km took 0.5 s to compute.
 
 ## 1. Theme and problem
 
@@ -86,9 +86,9 @@ All 12 countermeasure rows and all rules carry a source link. Labelled assumptio
 
 | Test | Condition | Result |
 |---|---|---|
-| Unit tests, `node --test` | 14 tests: haversine, resample, three-point radius, curve formula, straight road gives no cut (T3a), 60 m hairpin gives under 40 km/h (T3b), duplicate nodes (T3c), 2-node line gives a "Cannot compute" message (T3d), lowest-rule choice, impact recomputed by hand to 2 decimals (T5), bundled data, OpenStreetMap down (T4), OSM API conversion | 14 of 14 pass |
-| T1, live site in headless Chrome | First load to ribbon and cards | 0.97 s, 0 console errors |
-| T2, new stretch | 2.7 km of NH 766 near Kalpetta, 3 clicks | 54 segments, 42 flagged, 0.5 s |
+| Unit tests, `node --test` | 17 tests: haversine, resample, three-point radius, curve formula, straight road gives no cut (T3a), 60 m hairpin gives under 40 km/h (T3b), duplicate nodes (T3c), 2-node line gives a "Cannot compute" message (T3d), lowest-rule choice, impact recomputed by hand to 2 decimals (T5), bundled data, OpenStreetMap down (T4), OSM API conversion, turn-span radius on sparse curves and no invented curves on noisy GPS, route snapping prefers the highway and drops out-and-back spurs | 17 of 17 pass |
+| T1, live site in headless Chrome | First load to ribbon and cards | 0.91 s, 0 console errors |
+| T2, new stretch | 2.6 km of NH 766 near Kalpetta, 3 clicks | 52 segments, 42 red, 0.5 s |
 | T4, all OpenStreetMap hosts blocked | Draw a stretch | Notice shown, 39 segments computed on the drawn line, bundled stretches still work |
 | Phone width (390 px) | Layout | No horizontal scroll |
 
@@ -101,7 +101,7 @@ All 12 countermeasure rows and all rules carry a source link. Labelled assumptio
   - It halves the too-large cases (24 of 100), but overall agreement is still 29 of 100.
 - So pasting survey points is the first input, and OSM-drawn stretches are labelled "screening grade". They are good for finding the tight curves and hairpins, not for setting the limit on one named curve.
 
-**Bundled stretches**, with the legal default of 70 km/h where OSM has no limit: every stretch has red segments. On the NH 766 Thamarassery ghat, 91 of 349 segments are red and 107 amber. Most red is on the plain approach near Engapuzha, where OpenStreetMap carries an 85 km/h limit through villages and junctions; the ghat itself is signed 45 km/h, so only its hairpins and tightest curves are red. For the whole stretch the impact panel estimates 1.66 deaths avoided per year for INR 28.9 lakh of signs, markings and calming at 46 sites.
+**Bundled stretches**, with the legal default of 70 km/h where OSM has no limit: every stretch has red segments. On the NH 766 Thamarassery ghat, 125 of 349 segments are red and 111 amber. Most red is on the plain approach near Engapuzha, where OpenStreetMap carries an 85 km/h limit through villages and junctions; the ghat itself is signed 45 km/h, so only its hairpins and tightest curves are red. For the whole stretch the impact panel estimates 2.02 deaths avoided per year for INR 34.6 lakh of signs, markings and calming at 53 sites.
 
 **Where it fails** (details in [limits.html](limits.html)):
 
