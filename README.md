@@ -16,7 +16,7 @@ Live: **https://tharun2075.github.io/roadtempo/** (static page; no login, no ins
 4. Use the drop-down to switch to another bundled stretch, for example NH 716G Pulivendula, a plain road through villages.
 5. Press "Draw a stretch on the map", click a few points along any road in India, then double-click. RoadTempo follows the road, reads OpenStreetMap and colours it within a few seconds.
 
-**What you will see:** the first stretch, its cards and the impact panel. **Measured time to first result:** 0.91 s on the live site (headless Chrome, 2026-12-20). A new drawn stretch of 2.6 km took 0.5 s to compute.
+**What you will see:** the first stretch, its cards and the impact panel. **Measured time to first result:** 0.53 s on the live site (headless Chrome, 2026-12-20). A new drawn stretch of 2.6 km took 0.7 s to compute.
 
 ## 1. Theme and problem
 
@@ -47,7 +47,7 @@ stretch (paste / draw / bundled)
   -> OpenStreetMap: OSM API (small areas) or Overpass API (races 4 public servers); roads, places, schools, hospitals, residential areas
   -> lib/geometry.js   resample to 50 m; three-point curve radius; hairpin = 120 degrees of turn over about 250 m
   -> lib/osm.js        follow the road between clicks (Dijkstra on OSM nodes); tag village / school / hospital / junction / posted speed
-  -> lib/safespeed.js  safe speed = lowest applicable rule from data/irc-rules.json; V = sqrt(127 R (e + f)), e = 0.07, f = 0.15
+  -> lib/safespeed.js  safe speed = lowest applicable rule from data/irc-rules.json; V = sqrt(127 R (e + f)), f = 0.15, e = 0.07 plain / 0.10 hilly; capped at the 100 km/h IRC design speed
   -> lib/impact.js     sites; deaths avoided = baseline deaths per km-year x km x target share x (1 - CMF); cost = unit cost x quantity
   -> app.js            Leaflet map, ribbon, cards, impact panel
 ```
@@ -75,10 +75,10 @@ Optional URL switches: `?stretch=<id>` opens a bundled stretch, `?overpass=off` 
 | data/irc-rules.json | Safe-speed rules and legal speed limits, each with a clause and a quote | IRC:73-1980, IRC:52-2019, IRC:99-2018, MoRTH S.O. 1522(E) 2018 |
 | data/cmf.json | 12 countermeasures: CMF, crash type, target share, unit cost, weak-evidence notes | FHWA CMF Clearinghouse IDs; NHIDCL rate analysis 2018; Bushell et al. 2013; MoRTH 2024 for target shares |
 | data/baseline.json | Deaths per km per year (national priors, not local measurements; replaceable by local records in the app): national highways 0.4583, state highways 0.2027, rural roads 0.0272 | MoRTH Road Accidents in India 2024, Table 1.3 and para 7.1 |
-| data/stretches.json | Five real stretches (14.7 to 18 km): NH 766 Thamarassery ghat, NH 48 Khambatki ghat, NH 181 Coonoor ghat, NH 716G Pulivendula villages, NH 66 Kashedi ghat; coordinates, OSM way ids, fetch date | OpenStreetMap, fetched 2026-12-20 |
+| data/stretches.json | Five real stretches (12.7 to 18 km; NH 48 follows only NH 48 trunk ways): NH 766 Thamarassery ghat, NH 48 Khambatki ghat, NH 181 Coonoor ghat, NH 716G Pulivendula villages, NH 66 Kashedi ghat; coordinates, OSM way ids, fetch date | OpenStreetMap, fetched 2026-12-20 |
 | [data/SOURCES.md](data/SOURCES.md) | Every source with URL, what was taken, and status | |
 
-All 12 countermeasure rows and all rules carry a source link. Labelled assumptions: target share 1.0 (the CMF already covers all crashes) for 9 rows, 0.5 for delineators; counts per site (for example 6 chevrons per curve); costs marked "unconfirmed" for rumble strips and refuge islands (Indian proxy items), and a converted US cost for speed tables. None of the rows is a placeholder.
+All 12 countermeasure rows and all rules carry a source link. Labelled assumptions: target share 1.0 (the CMF already covers all crashes) for 9 rows, 0.7 for transverse bars, 0.5 for delineators and 0.206 for refuge islands; counts per site (for example 6 chevrons per curve); costs marked "unconfirmed" for rumble strips and refuge islands (Indian proxy items), and a converted US cost for speed tables. None of the rows is a placeholder.
 
 ## 6. Results
 
@@ -86,9 +86,9 @@ All 12 countermeasure rows and all rules carry a source link. Labelled assumptio
 
 | Test | Condition | Result |
 |---|---|---|
-| Unit tests, `node --test` | 18 tests: haversine, resample, three-point radius, curve formula, straight road gives no cut (T3a), 60 m hairpin gives under 40 km/h (T3b), duplicate nodes (T3c), 2-node line gives a "Cannot compute" message (T3d), lowest-rule choice, impact recomputed by hand to 2 decimals (T5), bundled data, OpenStreetMap down (T4), OSM API conversion, turn-span radius on sparse curves and no invented curves on noisy GPS, route snapping prefers the highway and drops out-and-back spurs, local-deaths override of the prior | 18 of 18 pass |
-| T1, live site in headless Chrome | First load to ribbon and cards | 0.91 s, 0 console errors |
-| T2, new stretch | 2.6 km of NH 766 near Kalpetta, 3 clicks | 52 segments, 42 red, 0.5 s |
+| Unit tests, `node --test` | 22 tests: haversine, resample, three-point radius, curve formula, straight road gives no cut (T3a), 60 m hairpin gives under 40 km/h (T3b), duplicate nodes (T3c), 2-node line gives a "Cannot compute" message (T3d), lowest-rule choice, impact recomputed by hand to 2 decimals (T5), bundled data, OpenStreetMap down (T4), OSM API conversion, turn-span radius on sparse curves and no invented curves on noisy GPS, route snapping prefers the highway and drops out-and-back spurs, local-deaths override of the prior, 100 km/h design-speed cap, hilly superelevation, one along-road length, split-site merge | 22 of 22 pass |
+| T1, live site in headless Chrome | First load to ribbon and cards | 0.53 s, 0 console errors |
+| T2, new stretch | 2.6 km of NH 766 near Kalpetta, 3 clicks | 52 segments, 42 red, 0.7 s |
 | T4, all OpenStreetMap hosts blocked | Draw a stretch | Notice shown, 39 segments computed on the drawn line, bundled stretches still work |
 | Phone width (390 px) | Layout | No horizontal scroll |
 
@@ -101,7 +101,7 @@ All 12 countermeasure rows and all rules carry a source link. Labelled assumptio
   - It halves the too-large cases (24 of 100), but overall agreement is still 29 of 100.
 - So pasting survey points is the first input, and OSM-drawn stretches are labelled "screening grade". They are good for finding the tight curves and hairpins, not for setting the limit on one named curve.
 
-**Bundled stretches**, with the legal default of 70 km/h where OSM has no limit: every stretch has red segments. On the NH 766 Thamarassery ghat, 125 of 349 segments are red and 111 amber. Most red is on the plain approach near Engapuzha, where OpenStreetMap carries an 85 km/h limit through villages and junctions; the ghat itself is signed 45 km/h, so only its hairpins and tightest curves are red. For the whole stretch the impact panel estimates 2.02 deaths avoided per year for INR 34.6 lakh of signs, markings and calming at 53 sites.
+**Bundled stretches**, with the legal default of 70 km/h where OSM has no limit: every stretch has red segments. On the NH 766 Thamarassery ghat, 110 of 349 segments are red and 111 amber. Most red is on the plain approach near Engapuzha, where OpenStreetMap carries an 85 km/h limit through villages and junctions; the ghat itself is signed 45 km/h, so only its hairpins and tightest curves are red. For the whole stretch the impact panel estimates 1.96 deaths avoided per year for INR 30.5 lakh of signs, markings and calming at 42 sites (17.4 km, hilly terrain).
 
 **Death baseline:** 0.4583 deaths per km per year is a national-highway prior (MoRTH 2024), not a local measurement. We found no published ghat-level death count for the bundled stretches ([docs/LOCAL-CHECK.md](docs/LOCAL-CHECK.md)). The impact panel takes "Local deaths on this stretch, last 3 years (from police FIR / iRAD records)"; when filled, that count replaces the prior (deaths per year = count / 3), and the arithmetic says which baseline was used.
 
