@@ -225,3 +225,19 @@ test("fix2 hilly terrain uses e = 0.10 (IRC:73 hilly areas); a stretch with a ha
   assert.equal(st.terrain, "plain");
   assert.equal(analyse(straight(1000), null, rules, { terrain: "hilly" }).terrain, "hilly");
 });
+
+test("fix5 a curve split by one junction segment is one curve site, costed once", async () => {
+  const { sitesOf } = await import("../lib/impact.js");
+  const mk = (i, ruleId) => ({ i, ruleId, band: "crit", length_m: 50, safe_kmh: ruleId === "curve" ? 40 : 50, posted_kmh: 80, nh: true });
+  const segs = [mk(0, "curve"), mk(1, "curve"), mk(2, "junction"), mk(3, "curve"), { i: 4, ruleId: "none", band: "ok", length_m: 50 }, mk(5, "curve")];
+  const sites = sitesOf(segs);
+  const curves = sites.filter((s) => s.type === "curve");
+  assert.equal(curves.length, 1); // 0-1 + 3 joined across the junction, 5 joined across one green segment
+  assert.deepEqual(curves[0].segments, [0, 1, 3, 5]);
+  assert.equal(curves[0].length_m, 200);
+  assert.equal(sites.filter((s) => s.type === "junction").length, 1);
+  const two = sitesOf([mk(0, "curve"), mk(1, "junction"), mk(2, "junction"), mk(3, "curve")]);
+  assert.equal(two.filter((s) => s.type === "curve").length, 2); // two segments apart -> separate sites
+  const im = impact(segs, cmf, baseline);
+  assert.equal(im.perSegment.filter((p) => p.type === "curve").length, 1);
+});
