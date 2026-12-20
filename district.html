@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RoadTempo: whole Kozhikode district</title>
+  <meta name="description" content="RoadTempo screen of every national and state highway in Kozhikode district, Kerala: safe speed every 50 m, costed fixes and deaths avoided per year.">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" integrity="sha384-c6Rcwz4e4CITMbu/NBmnNS8yN2sC3cUElMEMfP3vqqKFp7GOYaaBBCqmaWBjmkjb" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./"><img src="assets/logo.svg" alt="" width="28" height="28"><span>RoadTempo</span></a>
+    <p class="tag-line">Whole district: every national and state highway in Kozhikode, screened with the same method as one stretch.</p>
+    <nav><a href="./">One stretch</a> <a href="limits.html">Method, limits and law</a> <a href="https://github.com/Tharun2075/roadtempo">Code</a></nav>
+  </header>
+  <main class="layout">
+    <aside class="panel" aria-label="District results">
+      <p id="status" class="status" role="status" aria-live="polite">Loading the district screen...</p>
+      <section id="totals" class="card" aria-label="District totals"></section>
+      <section class="block legend" aria-label="Ribbon legend">
+        <span><i class="sw ok"></i>posted speed within safe speed</span>
+        <span><i class="sw warn"></i>posted over safe by 1-20 km/h</span>
+        <span><i class="sw crit"></i>posted over safe by more than 20 km/h</span>
+      </section>
+      <section id="sites" class="card" aria-label="Top 50 sites"></section>
+      <p id="method" class="foot"></p>
+    </aside>
+    <div id="map" role="region" aria-label="Map"></div>
+  </main>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha384-NElt3Op+9NBMCYaef5HxeJmU4Xeard/Lku8ek6hoPTvYkQPh3zLIrJP7KiRocsxO" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script type="module" src="district.js"></script>
+</body>
+</html>
