@@ -211,3 +211,17 @@ test("fix1 design-speed cap: a gentle curve never shows a safe speed above 100 k
   assert.equal(t.ruleId, "none");
   for (const st of stretches.stretches) for (const seg of st.segments) assert.ok(safeSpeed(seg, rules).kmh <= 100, `${st.id} seg ${seg.i}`);
 });
+
+test("fix2 hilly terrain uses e = 0.10 (IRC:73 hilly areas); a stretch with a hairpin is hilly", () => {
+  // R = 80 m: plain e = 0.07, hilly e = 0.10
+  const plain = safeSpeed({ radius_m: 80, posted_kmh: 70 }, rules, { terrain: "plain" });
+  const hilly = safeSpeed({ radius_m: 80, posted_kmh: 70 }, rules, { terrain: "hilly" });
+  assert.equal(plain.kmh, 45); // sqrt(127*80*0.22) = 47.3 -> 45
+  assert.equal(hilly.kmh, 50); // sqrt(127*80*0.25) = 50.4 -> 50
+  assert.match(hilly.reason, /0\.1 \+ 0\.15/);
+  const hp = analyse(hairpin(60), null, rules, {});
+  assert.equal(hp.terrain, "hilly");
+  const st = analyse(straight(1000), null, rules, {});
+  assert.equal(st.terrain, "plain");
+  assert.equal(analyse(straight(1000), null, rules, { terrain: "hilly" }).terrain, "hilly");
+});

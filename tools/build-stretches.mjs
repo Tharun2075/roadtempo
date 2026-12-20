@@ -5,11 +5,11 @@ import { analyse, slimSegment } from "../lib/analyse.js";
 import { lineLength, haversine } from "../lib/geometry.js";
 
 const DEFS = [
-  { id: "nh766-thamarassery-ghat", name: "NH 766 Thamarassery ghat (Engapuzha to Lakkidi)", road_ref: "NH766", state: "Kerala", bbox: [11.465, 75.94, 11.53, 76.035], ref: /NH766/, wp: [[11.4845, 75.9605], [11.5155, 76.0215]], posted_kmh: 60 },
-  { id: "nh48-khambatki-ghat", name: "NH 48 Khambatki ghat (Satara side)", road_ref: "NH48", state: "Maharashtra", bbox: [18.04, 73.88, 18.13, 74.03], ref: /NH48|NH965DD/, wp: "extremes-lat", posted_kmh: 80 },
-  { id: "nh181-coonoor-ghat", name: "NH 181 Coonoor ghat (Kallar to Coonoor)", road_ref: "NH181", state: "Tamil Nadu", bbox: [11.30, 76.78, 11.37, 76.94], ref: /NH181|NH67/, wp: [[11.322, 76.912], [11.352, 76.797]], posted_kmh: 60 },
-  { id: "nh716g-pulivendula-villages", name: "NH 716G village stretch near Pulivendula", road_ref: "NH716G", state: "Andhra Pradesh", bbox: [14.33, 78.10, 14.50, 78.35], ref: /NH716G/, wp: "extremes-lon", posted_kmh: 80 },
-  { id: "nh66-kashedi-ghat", name: "NH 66 Kashedi ghat (Konkan)", road_ref: "NH66", state: "Maharashtra", bbox: [17.84, 73.36, 17.99, 73.50], ref: /NH66/, wp: "extremes-lat", posted_kmh: 60, component: true },
+  { id: "nh766-thamarassery-ghat", name: "NH 766 Thamarassery ghat (Engapuzha to Lakkidi)", road_ref: "NH766", state: "Kerala", bbox: [11.465, 75.94, 11.53, 76.035], ref: /NH766/, wp: [[11.4845, 75.9605], [11.5155, 76.0215]], posted_kmh: 60, terrain: "hilly" },
+  { id: "nh48-khambatki-ghat", name: "NH 48 Khambatki ghat (Satara side)", road_ref: "NH48", state: "Maharashtra", bbox: [18.04, 73.88, 18.13, 74.03], ref: /NH48|NH965DD/, wp: "extremes-lat", posted_kmh: 80, terrain: "hilly" },
+  { id: "nh181-coonoor-ghat", name: "NH 181 Coonoor ghat (Kallar to Coonoor)", road_ref: "NH181", state: "Tamil Nadu", bbox: [11.30, 76.78, 11.37, 76.94], ref: /NH181|NH67/, wp: [[11.322, 76.912], [11.352, 76.797]], posted_kmh: 60, terrain: "hilly" },
+  { id: "nh716g-pulivendula-villages", name: "NH 716G village stretch near Pulivendula", road_ref: "NH716G", state: "Andhra Pradesh", bbox: [14.33, 78.10, 14.50, 78.35], ref: /NH716G/, wp: "extremes-lon", posted_kmh: 80, terrain: "plain" },
+  { id: "nh66-kashedi-ghat", name: "NH 66 Kashedi ghat (Konkan)", road_ref: "NH66", state: "Maharashtra", bbox: [17.84, 73.36, 17.99, 73.50], ref: /NH66/, wp: "extremes-lat", posted_kmh: 60, component: true, terrain: "hilly" },
 ];
 const MAX_M = 18000;
 const rules = JSON.parse(fs.readFileSync(new URL("../data/irc-rules.json", import.meta.url)));
@@ -59,12 +59,12 @@ for (const d of DEFS) {
   let acc = 0, cut = coords.length;
   for (let i = 1; i < coords.length; i++) { acc += haversine(coords[i - 1], coords[i]); if (acc > MAX_M) { cut = i; break; } }
   coords = coords.slice(0, cut);
-  const res = analyse(coords, osm, rules, {});
+  const res = analyse(coords, osm, rules, { terrain: d.terrain });
   const segs = res.segments;
   const stats = { km: (res.length_m / 1000).toFixed(1), segs: segs.length, hairpins: segs.filter((s) => s.hairpin).length, minR: Math.min(...segs.map((s) => s.radius_m || 1e9)), red: segs.filter((s) => s.band === "crit").length, amber: segs.filter((s) => s.band === "warn").length, village: segs.filter((s) => s.village).length, school: segs.filter((s) => s.school).length, junction: segs.filter((s) => s.junction).length, posted_osm: segs.filter((s) => s.posted_source.startsWith("OSM")).length };
   console.log(d.id, JSON.stringify(stats), "ways", wayIds.length);
   const entry = {
-    id: d.id, name: d.name, road_ref: d.road_ref, state: d.state,
+    id: d.id, name: d.name, road_ref: d.road_ref, state: d.state, terrain: res.terrain,
     source: `OpenStreetMap ways ${wayIds.join(",")} via Overpass API, fetched ${new Date().toISOString().slice(0, 10)}`,
     osm_way_ids: wayIds, fetched_utc: new Date().toISOString(), osm_base: json.osm3s && json.osm3s.timestamp_osm_base,
     posted_kmh: 70, posted_note: "where OSM has no maxspeed tag the legal limit for cars is assumed (70 km/h other roads, 100 km/h 4-lane divided; MoRTH S.O. 1522(E), 2018)",

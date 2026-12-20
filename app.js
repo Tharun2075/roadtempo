@@ -1,5 +1,5 @@
 // RoadTempo app (static, no server, no keys). MIT licence, see LICENSE.
-import { analyse } from "./lib/analyse.js";
+import { analyse, terrainOf } from "./lib/analyse.js";
 import { safeSpeed, band, ruleById } from "./lib/safespeed.js";
 import { impact, fmtINR } from "./lib/impact.js";
 import { fetchOverpass, fetchOsmApi, parseOsm, routeThrough, bboxOf, MAX_API_AREA } from "./lib/osm.js";
@@ -34,9 +34,9 @@ async function loadJSON(path) {
 }
 
 /** Re-score bundled segments with the current rule table (bundle keeps the geometry and OSM tags). */
-function rescore(segs) {
+function rescore(segs, terrain) {
   for (const s of segs) {
-    const r = safeSpeed(s, state.rules);
+    const r = safeSpeed(s, state.rules, { terrain });
     s.safe_kmh = isFinite(r.kmh) ? r.kmh : s.posted_kmh;
     s.ruleId = r.ruleId; s.reason = r.reason; s.candidates = r.candidates;
     s.band = band(s.posted_kmh, s.safe_kmh);
@@ -181,7 +181,7 @@ function show(segs, label, { fit = true } = {}) {
 function loadBundled(idx) {
   const st = state.stretches[idx];
   if (!st) return;
-  const segs = rescore(st.segments.map((s) => ({ ...s })));
+  const segs = rescore(st.segments.map((s) => ({ ...s })), st.terrain || terrainOf(st.segments));
   show(segs, st.name);
   setStatus(`Bundled: ${st.name}: ${st.osm_way_ids.length} OpenStreetMap ways fetched ${st.fetched_utc.slice(0, 10)} (ids in data/stretches.json).`);
 }
@@ -218,7 +218,7 @@ async function computeLine(line, { follow, label }) {
   if (!res.ok) { setStatus(res.error, true); return null; }
   show(res.segments, label);
   const secs = ((performance.now() - t0) / 1000).toFixed(1);
-  setStatus(`Computed ${res.segments.length} segments over ${(res.length_m / 1000).toFixed(1)} km in ${secs} s.${note}`);
+  setStatus(`Computed ${res.segments.length} segments over ${stretchKm().toFixed(1)} km in ${secs} s, ${res.terrain} terrain (${res.terrain === "hilly" ? "hairpin found" : "no hairpin"}).${note}`);
   return res;
 }
 
