@@ -2,6 +2,8 @@
 
 A planning aid for highway engineers. RoadTempo shows where speed kills on a rural road, which low-cost fix belongs there, what it costs, and how many deaths per year it avoids. Every number links to its source.
 
+Today a curve-by-curve IRC check is done by hand, and usually only after crashes cluster into a black-spot list. RoadTempo screens a whole stretch before the crashes, from its geometry, in seconds, and prices the fix.
+
 ![RoadTempo on NH 766 Thamarassery ghat](docs/screenshot.png)
 
 ## Judges: try it in 2 minutes
@@ -30,6 +32,13 @@ RoadTempo takes any stretch of road (survey points, a drawn line or one of five 
 - shows its arithmetic and its sources on screen, and says where the method fails ([limits.html](limits.html)).
 
 It enforces nothing, films nothing and stores no personal data. It is for engineers deciding where to spend a road-safety budget.
+
+**Who runs it, who approves:**
+
+- The road-safety cell of the NHAI Project Implementation Unit or Regional Office, or the road-safety cell of the State PWD (NH wing), runs RoadTempo on its stretches and drafts the list of sites and fixes.
+- The PIU's Independent Engineer or Authority Engineer supplies the survey points for the sites that go forward.
+- The District Road Safety Committee, chaired by the District Collector under Section 215 of the Motor Vehicles Act, reviews the list.
+- An IRC-qualified road safety auditor approves each fix before works start.
 
 ## 3. How it works
 
@@ -83,7 +92,14 @@ All 12 countermeasure rows and all rules carry a source link. Labelled assumptio
 | T4, all OpenStreetMap hosts blocked | Draw a stretch | Notice shown, 39 segments computed on the drawn line, bundled stretches still work |
 | Phone width (390 px) | Layout | No horizontal scroll |
 
-**Radius kill test ([RADIUS-TEST.md](RADIUS-TEST.md)): failed.** On 100 ghat curves, the radius from OpenStreetMap geometry agreed within 20% with a radius measured on the raw OSM nodes for only 28 curves, and about half were too large, which gives a safe speed that is too high. Ghat curves in OSM are often traced with 3 to 8 nodes. As a result, pasting survey points is now the first input, and OSM-drawn stretches are labelled "screening grade". They are good for finding the tight curves and hairpins, not for setting the limit on one named curve.
+**Radius kill test ([RADIUS-TEST.md](RADIUS-TEST.md)): not passed.**
+
+- Round 1: the three-point radius on the 50 m resample agreed within 20% with a radius measured on the raw OSM nodes for only 28 of 100 ghat curves, and 52 were too large, which gives a safe speed that is too high.
+- Round 2: a turn-span estimator fits a circle to each run of raw nodes that turn the same way.
+  - On 60 test curves of known radius traced with up to 2 m error, it gets 42 within 20%; the old method got 23.
+  - On OSM, it passes 2 of the 3 picked curves.
+  - It halves the too-large cases (24 of 100), but overall agreement is still 29 of 100.
+- So pasting survey points is the first input, and OSM-drawn stretches are labelled "screening grade". They are good for finding the tight curves and hairpins, not for setting the limit on one named curve.
 
 **Bundled stretches**, with the legal default of 70 km/h where OSM has no limit: every stretch has red segments. On the NH 766 Thamarassery ghat, 91 of 349 segments are red and 107 amber. Most red is on the plain approach near Engapuzha, where OpenStreetMap carries an 85 km/h limit through villages and junctions; the ghat itself is signed 45 km/h, so only its hairpins and tightest curves are red. For the whole stretch the impact panel estimates 1.66 deaths avoided per year for INR 28.9 lakh of signs, markings and calming at 46 sites.
 

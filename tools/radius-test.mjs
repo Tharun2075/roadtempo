@@ -30,9 +30,10 @@ function rawArcRadius(coords, near) {
 const out = { tested: [], summary: [] };
 for (const id of ["nh766-thamarassery-ghat", "nh181-coonoor-ghat", "nh66-kashedi-ghat"]) {
   const st = d.stretches.find((s) => s.id === id);
-  const seg = segmentize(st.coords).segments;
+  const seg = segmentize(st.coords, 50, "three-point").segments;
+  const segNew = segmentize(st.coords, 50, "spans").segments;
   const curves = seg.filter((s) => s.radius_m && s.radius_m >= 50 && s.radius_m <= 300 && !s.hairpin).sort((x, y) => x.radius_m - y.radius_m);
-  const seen = []; const errs = []; let over = 0;
+  const seen = []; const errs = []; let over = 0; const errsN = []; let overN = 0;
   for (const c of curves) {
     if (seen.some((x) => Math.abs(x - c.start_m) < 200)) continue;
     seen.push(c.start_m);
@@ -40,10 +41,13 @@ for (const id of ["nh766-thamarassery-ghat", "nh181-coonoor-ghat", "nh66-kashedi
     if (!r || r.nodes < 2) continue;
     const e = Math.abs(c.radius_m - r.R) / r.R;
     errs.push(e); if (c.radius_m > r.R) over++;
+    const nr = Math.min(...segNew.filter((x) => Math.abs(x.start_m - c.start_m) <= 50).map((x) => x.radius_m || Infinity));
+    const eN = Math.abs(nr - r.R) / r.R; errsN.push(eN); if (nr > r.R) overN++;
+    c._new = nr; c._eN = eN;
     if (out.tested.filter((t) => t.id === id).length === 0)
-      out.tested.push({ id, at_km: +(c.start_m / 1000).toFixed(2), lat: +c.mid[0].toFixed(5), lon: +c.mid[1].toFixed(5), app_R: c.radius_m, raw_R: +r.R.toFixed(1), raw_nodes: r.nodes, arc_m: +r.arc_m.toFixed(0), defl_deg: +r.defl_deg.toFixed(0), err_pct: +(e * 100).toFixed(1), pass: e <= 0.2 });
+      out.tested.push({ id, at_km: +(c.start_m / 1000).toFixed(2), lat: +c.mid[0].toFixed(5), lon: +c.mid[1].toFixed(5), app_R: c.radius_m, raw_R: +r.R.toFixed(1), raw_nodes: r.nodes, arc_m: +r.arc_m.toFixed(0), defl_deg: +r.defl_deg.toFixed(0), err_pct: +(e * 100).toFixed(1), pass: e <= 0.2, new_R: +c._new.toFixed(1), new_err_pct: +(c._eN * 100).toFixed(1), new_pass: c._eN <= 0.2 });
   }
   errs.sort((x, y) => x - y);
-  out.summary.push({ id, curves: errs.length, within20: errs.filter((e) => e <= 0.2).length, median_err_pct: +(errs[Math.floor(errs.length / 2)] * 100).toFixed(1), app_larger: over });
+  out.summary.push({ id, curves: errs.length, within20: errs.filter((e) => e <= 0.2).length, median_err_pct: +(errs[Math.floor(errs.length / 2)] * 100).toFixed(1), app_larger: over, new_within20: errsN.filter((e) => e <= 0.2).length, new_median_err_pct: +([...errsN].sort((x, y) => x - y)[Math.floor(errsN.length / 2)] * 100).toFixed(1), new_larger: overN });
 }
 console.log(JSON.stringify(out, null, 1));

@@ -34,7 +34,7 @@
     <h2>1. Geometry</h2>
     <ul>
       <li>The stretch is resampled to points every 50 m along the line (<code>lib/geometry.js</code>, <code>resample</code>). Duplicate points closer than 0.5 m are dropped first.</li>
-      <li>Curve radius at each point is the radius of the circle through that point and its two neighbours (three-point radius, <code>radius3</code>): <code>R = abc / (4 x area)</code>, with the points projected to metres. Straight or nearly straight alignment gives no radius.</li>
+      <li>Curve radius on OpenStreetMap lines (node gap 12 m or more): each run of raw nodes that turn the same way is a turn span; its radius is a least-squares circle fit through the span nodes (3 or more), else arc length / deflection with each half-edge capped at 30 m (<code>turnSpans</code>). On dense survey or GPS points: the circle through each 50 m resample point and its two neighbours (<code>radius3</code>), which smooths point noise. Straight alignment gives no radius.</li>
       <li>A segment takes the smaller radius of its two end points.</li>
       <li>Hairpin: the signed direction change over the four points around a segment (about 250 m of road) is 120 degrees or more.</li>
       <li>Stretches shorter than 100 m or with fewer than two distinct points are refused with a readable message.</li>
@@ -62,7 +62,7 @@ Baseline: national highways 0.4583 deaths per km per year (MoRTH Road Accidents 
 
     <h2>4. Where the method fails</h2>
     <ul>
-      <li><strong>OpenStreetMap geometry can be coarse.</strong> On roads traced with few nodes a curve becomes a corner and the three-point radius can be too small or too large. The radius kill test (<a href="https://github.com/Tharun2075/roadtempo/blob/main/RADIUS-TEST.md">RADIUS-TEST.md</a>) failed: on 100 ghat curves only 28 agreed within 20% with a radius measured from the raw OSM nodes, and about half were too large, which gives a safe speed that is too high. OSM-drawn stretches are therefore screening grade; paste survey points (the first input) before acting on one curve.</li>
+      <li><strong>OpenStreetMap geometry can be coarse.</strong> On roads traced with few nodes a curve becomes a corner and the three-point radius can be too small or too large. The radius kill test (<a href="https://github.com/Tharun2075/roadtempo/blob/main/RADIUS-TEST.md">RADIUS-TEST.md</a>) failed in round 1 (28 of 100 ghat curves within 20%, 52 too large). The round-2 turn-span estimator recovers 42 of 60 known test curves traced with up to 2 m error (old: 23) and halves the too-large cases on OSM (24 of 100), but agreement on OSM is still 29 of 100. OSM-drawn stretches are therefore screening grade; paste survey points (the first input) before acting on one curve.</li>
       <li><strong>Missing tags.</strong> Villages, schools, hospitals and speed limits that are not mapped in OSM are not seen. A missing <code>maxspeed</code> falls back to the legal limit, which may differ from the signed limit.</li>
       <li><strong>No elevation, gradient or sight distance.</strong> Stopping sight distance, vertical curves and steep descents are not modelled, so speeds on ghats may still be too high.</li>
       <li><strong>No operating speeds.</strong> RoadTempo compares safe speed with the posted speed, not with what drivers actually do.</li>

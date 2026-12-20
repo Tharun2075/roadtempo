@@ -157,3 +157,19 @@ test("fitCircle recovers a radius from noisy-free arc points", () => {
   const pts = [0, 0.2, 0.4, 0.6, 0.8].map((a) => pt(R * Math.cos(a), R * Math.sin(a)));
   assert.ok(Math.abs(fitCircle(pts) - R) < 1);
 });
+
+test("turn-span radius recovers a sparse 150 m curve that the 3-point resample misses; dense noisy points use the smoothed method", () => {
+  const R = 150, th = Math.PI * 150 / 180, line = [];
+  for (let y = -400; y < 0; y += 100) line.push(pt(0, y));
+  for (let k = 0; k < 4; k++) { const a = (th * k) / 3; line.push(pt(R - R * Math.cos(a), R * Math.sin(a))); }
+  const [x0, y0] = [R - R * Math.cos(th), R * Math.sin(th)];
+  for (let d = 100; d <= 400; d += 100) line.push(pt(x0 + Math.sin(th) * d, y0 + Math.cos(th) * d));
+  const minR = (m) => Math.min(...segmentize(line, 50, m).segments.map((s) => s.radius_m || Infinity));
+  assert.ok(Math.abs(minR("auto") - R) / R < 0.05, `auto ${minR("auto")}`);
+  assert.ok(Math.abs(minR("three-point") - R) / R > 0.2);
+  // straight GPS trace every 5 m with +-1 m noise must not invent tight curves
+  let seed = 3; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647 - 0.5) * 2;
+  const gps = Array.from({ length: 300 }, (_, i) => pt(rnd(), i * 5));
+  const r = Math.min(...segmentize(gps).segments.map((s) => s.radius_m || Infinity));
+  assert.ok(r > 300, `noisy straight gave R ${r}`);
+});
