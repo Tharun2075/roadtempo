@@ -75,7 +75,7 @@ try {
   renderTotals(d);
   renderSites(d);
   drawPieces(d.pieces);
-  $("method").innerHTML = `Method: the unchanged one-stretch screen (IRC safe speed every 50 m, one cited fix per site, deaths = rate x km x share x (1 - CMF)) run on every NH/SH way in the district, chained per road without routing and cut into pieces of at most 18 km. <a href="limits.html">Limits and sources</a>.`;
+  $("method").innerHTML = `Method: the unchanged one-stretch screen (IRC safe speed every 50 m, one cited fix per site, deaths = rate x km x share x (1 - CMF)) run on every NH/SH way inside the district boundary, built per road into ordered paths (no node used twice, split at branches, cut where the road doubles back) and cut into pieces of at most 18 km. <a href="limits.html">Limits and sources</a>.`;
   $("status").textContent = "";
 } catch (e) {
   $("status").textContent = "Could not load the district screen: " + e.message;

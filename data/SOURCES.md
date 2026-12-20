@@ -34,10 +34,10 @@ Every number in data/*.json comes from one of these. "status" = verified (the so
 | Weak CMFs (speed table 132, junction rumble 9046; also 406, 1645, 2430, 9728) | as in data/cmf.json | assumed (transfer to India) | US/UK study sites; 0.69 of the 1.67 NH 766 deaths (about 41%) rest on the two weak ones in use |
 | Local "9 deaths in 3 years" | 9 | assumed | sample input, not a real record |
 | Item counts per site | 6 chevrons, 2 warning signs, 20 delineators, studs at 9 m | assumed | see "Derived or assumed" below |
-| District: twin carriageway drop | a oneway way with >= 60% of its points within 40 m of a kept way of the same ref is dropped (31.3 km in Kozhikode) | assumed | our own rule so a divided road is not counted twice; lib/district.js |
-| District: chaining without routing | ways of one ref joined at shared OSM nodes; at a branch the straightest unused edge is taken | assumed | no routing engine; a branch can start a new piece |
+| District: twin carriageway drop | a oneway way with >= 60% of its points within 40 m of a kept way of the same ref is dropped (24.7 km in Kozhikode) | assumed | our own rule so a divided road is not counted twice; lib/district.js |
+| District: ordered paths without routing | ways of one ref clipped to the district boundary (OSM relation 2018249), ramps and roundabouts left out; strands between branch nodes are joined only when the road goes straight on within 45 deg; no node used twice; a path is cut where the heading reverses by more than 150 deg within 30 m unless OSM tags a hairpin | assumed | no routing engine; a branch or a cut starts a new piece |
 | District: piece length | at most 18 km per piece, same cap as tools/build-stretches.mjs | assumed | keeps each piece one terrain class |
-| District: curve count | a run of consecutive 50 m segments with a fitted radius = 1 curve (556) | assumed | our count; not the same definition as other tools' curve counts |
+| District: curve count | a run of consecutive 50 m segments with a fitted radius = 1 curve (539) | assumed | our count; not the same definition as other tools' curve counts |
 | District: deaths per INR 1 lakh | deaths avoided per year / (total cost INR / 1,00,000) | assumed (derived) | a ratio of our two totals, no outside source |
 | District: not-screened km | Overpass length() of whole ways in the district area, so ways crossing the boundary count at full length | assumed (OSM) | OSM coverage of village roads is incomplete; the true figure is likely higher |
 | District: context box | places, schools, hospitals and side roads taken within the piece's box padded by 0.01 degree (about 1.1 km) | assumed | wider than every tagging radius (max 350 m), so it does not change the tags |

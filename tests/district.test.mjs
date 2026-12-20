@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { normRef, splitLine, chainWays, countCurves, aggregateDistrict, dropTwinCarriageways } from "../lib/district.js";
+import { normRef, splitLine, buildPaths, boundaryRings, insideRings, clipWays, countCurves, aggregateDistrict, dropTwinCarriageways } from "../lib/district.js";
 import { buildCsv, SITE_COLUMNS } from "../lib/csv.js";
 
 test("normRef: NH wins over SH, spaces and case ignored", () => {
@@ -18,13 +18,61 @@ test("splitLine: pieces of at most maxM, sharing their cut point", () => {
   assert.equal(parts.flat().length - (parts.length - 1), line.length);
 });
 
-test("chainWays: two ways sharing a node become one line; a branch becomes a second line", () => {
+const way = (P, nodes, tags = {}) => ({ nodes, geom: nodes.map((n) => P[n]), tags });
+const noRepeat = (line) => new Set(line.map(String)).size === line.length;
+
+test("buildPaths branch: straight on joins one path, the side road is its own path, every edge once", () => {
   const P = { 1: [11, 75], 2: [11, 75.01], 3: [11, 75.02], 4: [11.01, 75.01] };
-  const w = (nodes) => ({ nodes, geom: nodes.map((n) => P[n]), tags: {} });
-  const lines = chainWays([w([1, 2]), w([2, 3]), w([2, 4])]);
-  assert.equal(lines.length, 2);
-  assert.deepEqual(lines[0], [P[1], P[2], P[3]]); // straight on at the branch
-  assert.equal(lines.reduce((a, l) => a + l.length - 1, 0), 3); // every edge once
+  const { paths, joins } = buildPaths([way(P, [1, 2]), way(P, [2, 3]), way(P, [2, 4])]);
+  assert.equal(paths.length, 2);
+  assert.equal(joins, 1);
+  assert.ok(paths.some((l) => JSON.stringify(l) === JSON.stringify([P[1], P[2], P[3]]) || JSON.stringify(l) === JSON.stringify([P[3], P[2], P[1]])));
+  assert.equal(paths.reduce((a, l) => a + l.length - 1, 0), 3);
+});
+
+test("buildPaths branch: a 90 deg fork is not joined, so no tight radius is made at the junction", () => {
+  const P = { 1: [11, 75], 2: [11, 75.01], 3: [11.01, 75.01], 4: [10.99, 75.01] };
+  const { paths, joins } = buildPaths([way(P, [1, 2]), way(P, [2, 3]), way(P, [2, 4])]);
+  assert.equal(joins, 1); // 3-2-4 is straight on (north-south); 1-2 meets it at 90 deg and stays apart
+  assert.equal(paths.length, 2);
+});
+
+test("buildPaths backtrack: a heading reversal over 150 deg within 30 m cuts the path, unless OSM tags a hairpin", () => {
+  const P = { 1: [11, 75], 2: [11, 75.001], 3: [11.00005, 75.0008], 4: [11.0001, 75.0] };
+  const cut = buildPaths([way(P, [1, 2, 3, 4])]);
+  assert.equal(cut.cuts, 1);
+  assert.deepEqual(cut.paths, [[P[1], P[2]], [P[3], P[4]]]); // the reversing edge is dropped
+  const kept = buildPaths([way(P, [1, 2, 3, 4], { name: "Hairpin 4" })]);
+  assert.equal(kept.cuts, 0);
+  assert.equal(kept.paths.length, 1);
+});
+
+test("buildPaths: no node used twice (closed loop, lollipop), roundabouts split the road", () => {
+  const P = { 1: [11, 75], 2: [11, 75.01], 3: [11.01, 75.01], 4: [11.01, 75], 5: [10.99, 74.99] };
+  const loop = buildPaths([way(P, [1, 2, 3, 4, 1])]).paths;
+  assert.equal(loop.length, 1);
+  assert.ok(noRepeat(loop[0]));
+  const lolly = buildPaths([way(P, [5, 1]), way(P, [1, 2, 3, 1])]).paths;
+  assert.ok(lolly.every(noRepeat));
+  const Q = { 1: [11, 75], 2: [11, 75.01], 3: [11.0003, 75.0103], 4: [11, 75.0106], 5: [11, 75.02] };
+  const ra = buildPaths([way(Q, [1, 2]), way(Q, [2, 3, 4, 2], { junction: "roundabout" }), way(Q, [4, 5])]).paths;
+  assert.equal(ra.length, 2);
+  assert.ok(ra.every((l) => !l.some((p) => p === Q[3])));
+});
+
+test("boundary clip: rings from outer ways in any order and direction, ways cut to inside runs", () => {
+  const nodes = [[1, 10, 70], [2, 10, 80], [3, 20, 80], [4, 20, 70]].map(([id, lat, lon]) => ({ type: "node", id, lat, lon }));
+  const json = { elements: [...nodes, { type: "way", id: 11, nodes: [1, 2, 3] }, { type: "way", id: 12, nodes: [1, 4, 3] },
+    { type: "relation", id: 7, members: [{ type: "way", ref: 11, role: "outer" }, { type: "way", ref: 12, role: "outer" }, { type: "node", ref: 1, role: "admin_centre" }] }] };
+  const rings = boundaryRings(json, 7);
+  assert.equal(rings.length, 1);
+  assert.equal(rings[0].length, 5);
+  assert.ok(insideRings([15, 75], rings));
+  assert.ok(!insideRings([15, 85], rings));
+  const P = { 1: [15, 72], 2: [15, 78], 3: [15, 85], 4: [15, 79], 5: [15, 76] };
+  const runs = clipWays([way(P, [1, 2, 3, 4, 5], { ref: "SH 1" })], (p) => insideRings(p, rings));
+  assert.deepEqual(runs.map((r) => r.nodes), [[1, 2], [4, 5]]);
+  assert.equal(runs[0].tags.ref, "SH 1");
 });
 
 test("dropTwinCarriageways: the parallel oneway twin is dropped, a far oneway is kept", () => {

@@ -6,7 +6,7 @@ import { analyse } from "../lib/analyse.js";
 import { impact } from "../lib/impact.js";
 import { deathsRange } from "../lib/range.js";
 import { lineLength } from "../lib/geometry.js";
-import { normRef, dropTwinCarriageways, chainWays, splitLine, aggregateDistrict } from "../lib/district.js";
+import { normRef, dropTwinCarriageways, boundaryRings, insideRings, clipWays, buildPaths, splitLine, aggregateDistrict } from "../lib/district.js";
 
 const AREA = 3602018249; // OSM relation 2018249, Kozhikode district (admin_level 5)
 const MAX_M = 18000;
@@ -56,7 +56,27 @@ const stats = await overpass("kozhikode-stats", STATS_Q);
 const seen = new Set();
 const elements = raw.elements.filter((e) => { const k = e.type + e.id; if (seen.has(k)) return false; seen.add(k); return true; });
 const osm = parseOsm({ elements });
-const main = osm.roads.filter((r) => MAIN_HW.test(r.tags.highway) && normRef(r.tags.ref));
+const mainAll = osm.roads.filter((r) => MAIN_HW.test(r.tags.highway) && normRef(r.tags.ref));
+
+// district boundary: outer ways of relation 2018249 from the OSM API (Overpass area queries can leak ways that cross the edge)
+async function boundary() {
+  const cache = `${cacheDir}/kozhikode-boundary-full.json`;
+  if (!fs.existsSync(cache)) {
+    const r = await fetch("https://api.openstreetmap.org/api/0.6/relation/2018249/full.json", { headers: { "User-Agent": UA } });
+    if (!r.ok) throw new Error("boundary HTTP " + r.status);
+    fs.writeFileSync(cache, await r.text());
+  }
+  return boundaryRings(JSON.parse(fs.readFileSync(cache)), 2018249);
+}
+const rings = await boundary();
+if (!rings.length) throw new Error("no boundary ring");
+const kmOf = (ws) => ws.reduce((a, w) => a + lineLength(w.geom), 0) / 1000;
+// ramps (_link) are not the road itself: leave them out; clip the rest to the district polygon
+const links = mainAll.filter((r) => /_link$/.test(r.tags.highway));
+const unclipped = mainAll.filter((r) => !links.includes(r));
+const main = clipWays(unclipped, (p) => insideRings(p, rings));
+const linkKm = kmOf(links), outsideKm = kmOf(unclipped) - kmOf(main);
+let backtrackCuts = 0, branchJoins = 0;
 
 // group by ref, drop twin carriageways, chain, cut to 18 km
 const byRef = new Map();
@@ -69,7 +89,9 @@ for (const [ref, ways] of [...byRef.entries()].sort()) {
   const kept = dropTwinCarriageways(ways);
   droppedTwinKm += ways.filter((w) => !kept.includes(w)).reduce((a, w) => a + lineLength(w.geom), 0) / 1000;
   let k = 0;
-  for (const line of chainWays(kept)) for (const part of splitLine(line, MAX_M)) {
+  const built = buildPaths(kept);
+  backtrackCuts += built.cuts; branchJoins += built.joins;
+  for (const line of built.paths) for (const part of splitLine(line, MAX_M)) {
     const lats = part.map((p) => p[0]), lons = part.map((p) => p[1]);
     const b = [Math.min(...lats) - pad, Math.min(...lons) - pad, Math.max(...lats) + pad, Math.max(...lons) + pad];
     // context near this piece only (same tagSegments radii, much faster than the whole district)
@@ -107,15 +129,51 @@ const check = {
 };
 console.error(JSON.stringify(check));
 
+// diagnostics for the chaining (DIAG=<file>): per-ref red share, radius histogram, long sites, slowest curves
+if (process.env.DIAG) {
+  const refs = {};
+  for (const p of pieces) {
+    const r = (refs[p.ref] ||= { km: 0, segs: 0, red: 0 });
+    r.km += p.length_m / 1000; r.segs += p.segments.length; r.red += p.segments.filter((g) => g.band === "crit").length;
+  }
+  for (const r of Object.values(refs)) { r.km = +r.km.toFixed(1); r.red_share = +(r.red / r.segs).toFixed(3); }
+  const bins = [30, 60, 100, 200, 400, Infinity], hist = { "<30": 0, "30-60": 0, "60-100": 0, "100-200": 0, "200-400": 0, ">=400": 0, straight: 0 };
+  const names = Object.keys(hist);
+  for (const p of pieces) for (const g of p.segments) {
+    if (g.radius_m == null || !isFinite(g.radius_m)) hist.straight++; else hist[names[bins.findIndex((b) => g.radius_m < b)]]++;
+  }
+  const at = (s) => { const pc = pieces.find((p) => p.id === s.piece); return pc.segments[s.segments[Math.floor(s.segments.length / 2)]].mid.map((x) => +x.toFixed(5)); };
+  const long = [...sites].sort((a, b) => b.length_m - a.length_m);
+  const curves = sites.filter((s) => s.type === "curve").sort((a, b) => a.safe_kmh - b.safe_kmh);
+  const hairpinPieces = pieces.filter((p) => p.terrain === "hilly").map((p) => p.id);
+  const allSegs = pieces.flatMap((p) => p.segments);
+  const redBy = {};
+  for (const g of allSegs) if (g.band === "crit") redBy[g.ruleId] = (redBy[g.ruleId] || 0) + 1;
+  const ghatSegs = pieces.filter((p) => p.ref === "NH766").flatMap((p) => p.segments.filter((g) => inGhat(g.mid)));
+  fs.writeFileSync(process.env.DIAG, JSON.stringify({
+    totals: { km: +totals.km.toFixed(1), pieces: pieces.length, segments: totals.segments, red: totals.red, amber: totals.amber, green: totals.green,
+      red_share: +(totals.red / totals.segments).toFixed(3), sites: totals.sites, deaths: +totals.deaths_avoided_per_year.toFixed(3), curves: totals.curves },
+    per_ref: refs, red_by_rule: redBy, radius_hist: hist,
+    ghat_red_share: { district_nh766: +(ghatSegs.filter((g) => g.band === "crit").length / ghatSegs.length).toFixed(3), stretch: +(st.segments.filter((g) => g.band === "crit").length / st.segments.length).toFixed(3) }, hairpin_segments: allSegs.filter((g) => g.hairpin).length, hilly_pieces: hairpinPieces,
+    sites_over_1km: sites.filter((s) => s.length_m > 1000).length, sites_over_2km: sites.filter((s) => s.length_m > 2000).length,
+    longest10: long.slice(0, 10).map((s) => ({ ref: s.ref, piece: s.piece, type: s.type, length_m: s.length_m, safe_kmh: s.safe_kmh, at: at(s) })),
+    slowest_curves10: curves.slice(0, 10).map((s) => {
+      const pc = pieces.find((p) => p.id === s.piece), g = s.segments.map((i) => pc.segments[i]).sort((a, b) => a.safe_kmh - b.safe_kmh)[0];
+      return { ref: s.ref, piece: s.piece, length_m: s.length_m, safe_kmh: s.safe_kmh, at: at(s), min_at: g.mid.map((x) => +x.toFixed(5)), min_radius_m: g.radius_m, reason: g.reason };
+    }),
+    check,
+  }, null, 1));
+}
+
 const r5 = (p) => [+p[0].toFixed(5), +p[1].toFixed(5)];
 const B = { crit: "r", warn: "a" };
 const out = {
   district: "Kozhikode", state: "Kerala", osm_relation: 2018249,
   source: "OpenStreetMap via Overpass API; (c) OpenStreetMap contributors, ODbL 1.0",
   osm_base: raw.osm3s && raw.osm3s.timestamp_osm_base, built_utc: new Date().toISOString(),
-  method: "Every trunk/primary/secondary way (+_link) inside the district with an NH or SH ref, chained per ref along shared nodes (no routing), twin carriageways dropped, cut into pieces of at most 18 km, then the unchanged stretch method (lib/analyse.js, lib/impact.js, lib/range.js).",
+  method: "Every trunk/primary/secondary way with an NH or SH ref, clipped to the district boundary (OSM relation 2018249), ramps (_link) and roundabouts left out, twin carriageways dropped, then built per ref into ordered paths (no node used twice, split at branch points unless the road goes straight on within 45 deg, cut where the heading reverses by more than 150 deg within 30 m unless OSM tags a hairpin; no routing), cut into pieces of at most 18 km, then the unchanged stretch method (lib/analyse.js, lib/impact.js, lib/range.js).",
   totals: { ...totals, km_nh: +totals.km_nh.toFixed(1), km_sh: +totals.km_sh.toFixed(1), km: +totals.km.toFixed(1) },
-  dropped: { twin_carriageway_km: +droppedTwinKm.toFixed(1), too_short_km: +shortKm.toFixed(2) },
+  dropped: { twin_carriageway_km: +droppedTwinKm.toFixed(1), too_short_km: +shortKm.toFixed(2), link_km: +linkKm.toFixed(1), outside_boundary_km: +outsideKm.toFixed(1), backtrack_cuts: backtrackCuts, branch_joins: branchJoins },
   roads: { by_class_km: other, all_km: +allKm.toFixed(1), screened_ways_km: +screenedWaysKm.toFixed(1), not_screened_km: +(allKm - screenedWaysKm).toFixed(1) },
   believe_check: check,
   baseline: { nh: baseline.nh_deaths_per_km_year, sh: baseline.sh_deaths_per_km_year },
