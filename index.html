@@ -23,19 +23,19 @@
   <main class="layout">
     <aside class="panel" aria-label="Controls and results">
       <section class="block">
-        <label for="stretch-select" class="lbl">1. Pick a bundled stretch (real OpenStreetMap geometry)</label>
-        <select id="stretch-select"></select>
-        <p class="lbl">2. Or draw your own stretch</p>
-        <div class="row">
-          <button id="draw-btn" type="button" class="btn primary">Draw a stretch on the map</button>
-        </div>
-        <p class="hint">Click along a road, double-click (or click the last point) to finish. RoadTempo follows the OpenStreetMap road between your clicks.</p>
-        <details class="paste">
-          <summary>3. Or paste survey points / GeoJSON</summary>
-          <textarea id="stretch-input" rows="5" spellcheck="false" placeholder='GeoJSON LineString, or one "lat, lon" per line'></textarea>
-          <button id="paste-btn" type="button" class="btn">Compute pasted stretch</button>
-          <p class="hint">Pasted points are used as the exact geometry (survey mode); OpenStreetMap is read only for villages, schools, junctions and posted speeds.</p>
+        <details class="paste" open>
+          <summary>1. Paste survey points (most accurate)</summary>
+          <textarea id="stretch-input" rows="5" spellcheck="false" placeholder='One "lat, lon" per line from a GPS or total-station survey, or a GeoJSON LineString'></textarea>
+          <button id="paste-btn" type="button" class="btn primary">Compute pasted stretch</button>
+          <p class="hint">Pasted points are used as the exact geometry. OpenStreetMap is read only for villages, schools, junctions and posted speeds. Curve radii drawn from OpenStreetMap are screening grade (<a href="https://github.com/Tharun2075/roadtempo/blob/main/RADIUS-TEST.md">radius test</a>), so use survey points before acting on one curve.</p>
         </details>
+        <label for="stretch-select" class="lbl">2. Or open a bundled stretch (real OpenStreetMap geometry, screening grade)</label>
+        <select id="stretch-select"></select>
+        <p class="lbl">3. Or draw a stretch to screen it</p>
+        <div class="row">
+          <button id="draw-btn" type="button" class="btn">Draw a stretch on the map</button>
+        </div>
+        <p class="hint">Click along a road, then double-click (or click the last point) to finish. RoadTempo follows the OpenStreetMap road between your clicks.</p>
         <p id="status" class="status" role="status" aria-live="polite"></p>
         <div id="fallback-notice" class="notice" hidden></div>
       </section>

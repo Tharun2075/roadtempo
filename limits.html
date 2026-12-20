@@ -62,7 +62,7 @@ Baseline: national highways 0.4583 deaths per km per year (MoRTH Road Accidents 
 
     <h2>4. Where the method fails</h2>
     <ul>
-      <li><strong>OpenStreetMap geometry can be coarse.</strong> On roads traced with few nodes a curve becomes a corner and the three-point radius can be too small or too large. The radius kill test (<a href="https://github.com/Tharun2075/roadtempo/blob/main/RADIUS-TEST.md">RADIUS-TEST.md</a>) checks three known curves; where you have survey points, paste them (survey mode) instead of drawing.</li>
+      <li><strong>OpenStreetMap geometry can be coarse.</strong> On roads traced with few nodes a curve becomes a corner and the three-point radius can be too small or too large. The radius kill test (<a href="https://github.com/Tharun2075/roadtempo/blob/main/RADIUS-TEST.md">RADIUS-TEST.md</a>) failed: on 100 ghat curves only 28 agreed within 20% with a radius measured from the raw OSM nodes, and about half were too large, which gives a safe speed that is too high. OSM-drawn stretches are therefore screening grade; paste survey points (the first input) before acting on one curve.</li>
       <li><strong>Missing tags.</strong> Villages, schools, hospitals and speed limits that are not mapped in OSM are not seen. A missing <code>maxspeed</code> falls back to the legal limit, which may differ from the signed limit.</li>
       <li><strong>No elevation, gradient or sight distance.</strong> Stopping sight distance, vertical curves and steep descents are not modelled, so speeds on ghats may still be too high.</li>
       <li><strong>No operating speeds.</strong> RoadTempo compares safe speed with the posted speed, not with what drivers actually do.</li>

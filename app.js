@@ -85,7 +85,7 @@ function selectSegment(i) {
     <h2>Segment ${i + 1} of ${state.segments.length} <span class="pill ${s.band}">${esc(bandTxt)}</span></h2>
     <p class="big">${esc(s.safe_kmh)} km/h <small>design safe speed, posted ${esc(s.posted_kmh)}</small></p>
     <dl class="kv">
-      <dt>Radius</dt><dd>${s.radius_m ? Math.round(s.radius_m) + " m" : "straight (no measurable curve)"}</dd>
+      <dt>Radius</dt><dd>${s.radius_m ? Math.round(s.radius_m) + " m" : "straight (no measurable curve)"} <span class="muted">${state.survey ? "from your survey points" : 'from OpenStreetMap geometry: screening grade (' + link("https://github.com/Tharun2075/roadtempo/blob/main/RADIUS-TEST.md", "radius test") + ")"}</span></dd>
       <dt>Why</dt><dd>${esc(s.reason)}</dd>
       <dt>Rule</dt><dd>${r ? esc(r.source_title) + " " + link(r.source_url, "source") + ph(r) : "no rule cuts the speed here"}</dd>
       <dt>Posted</dt><dd>${esc(s.posted_source || "")}</dd>
@@ -143,6 +143,7 @@ function renderImpact() {
 
 function show(segs, label, { fit = true } = {}) {
   state.segments = segs; state.label = label; state.selected = null;
+  state.survey = /pasted/.test(label);
   state.impact = impact(segs, state.cmf, state.baseline);
   const g = drawRibbon(segs);
   if (fit) map.fitBounds(L.latLngBounds(segs.flatMap((s) => [s.from, s.to])), { padding: [30, 30] });

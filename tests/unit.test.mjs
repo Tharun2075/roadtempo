@@ -1,0 +1,159 @@
+// node --test tests/*.test.mjs   (no dependencies)
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { haversine, resample, radius3, segmentize, fitCircle } from "../lib/geometry.js";
+import { safeSpeed, curveSpeed, band } from "../lib/safespeed.js";
+import { impact } from "../lib/impact.js";
+import { analyse } from "../lib/analyse.js";
+import { fetchOverpass, osmApiToOverpass, parseOsm } from "../lib/osm.js";
+
+const rules = JSON.parse(fs.readFileSync(new URL("../data/irc-rules.json", import.meta.url)));
+const cmf = JSON.parse(fs.readFileSync(new URL("../data/cmf.json", import.meta.url)));
+const baseline = JSON.parse(fs.readFileSync(new URL("../data/baseline.json", import.meta.url)));
+const stretches = JSON.parse(fs.readFileSync(new URL("../data/stretches.json", import.meta.url)));
+
+// helpers: metres -> degrees near 12 N
+const O = [12.0, 77.0];
+const mLat = 1 / 111195, mLon = 1 / (111195 * Math.cos((12 * Math.PI) / 180));
+const pt = (x, y) => [O[0] + y * mLat, O[1] + x * mLon];
+const straight = (len, step = 25) => Array.from({ length: len / step + 1 }, (_, i) => pt(0, i * step));
+function hairpin(R) {
+  const line = [];
+  for (let y = -400; y <= 0; y += 20) line.push(pt(-R, y));
+  for (let a = 180; a >= 0; a -= 10) line.push(pt(R * Math.cos((a * Math.PI) / 180), R * Math.sin((a * Math.PI) / 180)));
+  for (let y = -20; y >= -400; y -= 20) line.push(pt(R, y));
+  return line;
+}
+
+test("haversine: 1 degree of latitude is about 111.2 km", () => {
+  assert.ok(Math.abs(haversine([12, 77], [13, 77]) - 111195) < 50);
+});
+
+test("radius3 recovers a known circle and returns Infinity on a straight line", () => {
+  const R = 95;
+  const p = (a) => pt(R * Math.cos(a), R * Math.sin(a));
+  assert.ok(Math.abs(radius3(p(0.1), p(0.6), p(1.1)) - R) < 0.5);
+  assert.equal(radius3(pt(0, 0), pt(0, 50), pt(0, 100)), Infinity);
+});
+
+test("resample gives points about 50 m apart", () => {
+  const r = resample(straight(1000), 50);
+  assert.equal(r.length, 21);
+  for (let i = 1; i < r.length; i++) assert.ok(Math.abs(haversine(r[i - 1], r[i]) - 50) < 0.5);
+});
+
+test("curve speed formula: R = 95 m -> 51.5 km/h -> 50", () => {
+  assert.equal(curveSpeed(95, 0.07, 0.15), 50);
+});
+
+test("T3a straight road gives no speed cut", () => {
+  const res = analyse(straight(2000), null, rules, { defaultPosted: 80 });
+  assert.equal(res.ok, true);
+  assert.ok(res.segments.length >= 39);
+  for (const s of res.segments) {
+    assert.equal(s.ruleId, "none");
+    assert.equal(s.safe_kmh, 80);
+    assert.equal(s.band, "ok");
+  }
+});
+
+test("T3b 60 m hairpin gives a safe speed under 40 km/h", () => {
+  const res = analyse(hairpin(60), null, rules, { defaultPosted: 80 });
+  assert.equal(res.ok, true);
+  const min = Math.min(...res.segments.map((s) => s.safe_kmh));
+  assert.ok(min < 40, `min safe speed ${min}`);
+  assert.ok(res.segments.some((s) => s.hairpin));
+  assert.ok(res.segments.some((s) => s.band === "crit"));
+  const r = Math.min(...res.segments.map((s) => s.radius_m || Infinity));
+  assert.ok(r > 40 && r < 80, `radius ${r}`);
+});
+
+test("T3c duplicate nodes: all duplicates -> readable message; mixed duplicates -> computes without NaN", () => {
+  const dup = [pt(0, 0), pt(0, 0), pt(0, 0)];
+  const r1 = segmentize(dup);
+  assert.equal(r1.ok, false);
+  assert.match(r1.error, /Cannot compute/);
+  const mixed = straight(1000).flatMap((p) => [p, p]);
+  const r2 = analyse(mixed, null, rules, {});
+  assert.equal(r2.ok, true);
+  for (const s of r2.segments) assert.ok(Number.isFinite(s.safe_kmh) && Number.isFinite(s.length_m));
+});
+
+test("T3d two nodes -> readable 'cannot compute' message, no crash", () => {
+  const r = analyse([pt(0, 0), pt(0, 1000)], null, rules, {});
+  assert.equal(r.ok, false);
+  assert.match(r.error, /Cannot compute/);
+  const tiny = analyse([pt(0, 0), pt(0, 30), pt(0, 60)], null, rules, {});
+  assert.equal(tiny.ok, false);
+  assert.match(tiny.error, /Cannot compute/);
+  assert.equal(analyse([], null, rules, {}).ok, false);
+  assert.equal(analyse(null, null, rules, {}).ok, false);
+});
+
+test("safeSpeed takes the lowest applicable rule", () => {
+  const r = safeSpeed({ radius_m: 300, village: true, junction: true, posted_kmh: 80 }, rules);
+  assert.equal(r.ruleId, "village");
+  assert.equal(r.kmh, rules.rules.find((x) => x.id === "village").safe_kmh);
+  assert.equal(band(80, 60), "warn");
+  assert.equal(band(80, 50), "crit");
+  assert.equal(band(60, 60), "ok");
+});
+
+test("T5 impact arithmetic recomputes by hand to 2 decimals on a bundled stretch", () => {
+  const st = stretches.stretches[0];
+  const segs = st.segments.map((s) => ({ ...s }));
+  for (const s of segs) { const r = safeSpeed(s, rules); s.safe_kmh = r.kmh; s.ruleId = r.ruleId; s.band = band(s.posted_kmh, s.safe_kmh); }
+  const im = impact(segs, cmf, baseline);
+  let hand = 0;
+  for (const p of im.perSegment) {
+    if (!p.countermeasure) continue;
+    const rate = p.nh ? baseline.nh_deaths_per_km_year : baseline.rural_deaths_per_km_year;
+    const share = p.countermeasure.target_share ?? 1;
+    hand += rate * (p.length_m / 1000) * share * (1 - p.countermeasure.cmf);
+    assert.match(p.countermeasure.cmf_source_url, /^https:\/\//);
+  }
+  assert.equal(hand.toFixed(2), im.totalDeathsAvoidedPerYear.toFixed(2));
+  assert.ok(im.totalDeathsAvoidedPerYear > 0);
+  assert.ok(im.arithmetic.length === im.perSegment.length + 1);
+});
+
+test("every bundled stretch has segments, way ids and a fetch date", () => {
+  assert.equal(stretches.stretches.length, 5);
+  for (const s of stretches.stretches) {
+    assert.ok(s.segments.length >= 100, s.id);
+    assert.ok(s.osm_way_ids.length > 0 && /\d{4}-\d{2}-\d{2}/.test(s.fetched_utc), s.id);
+    assert.ok(s.length_m >= 5000 && s.length_m <= 20000, s.id);
+  }
+  assert.ok(stretches.stretches.some((s) => s.segments.some((x) => x.hairpin)), "at least one ghat with hairpins");
+});
+
+test("T4 Overpass failure: fetchOverpass rejects quickly; analyse still computes curves without OSM", async () => {
+  const failing = async () => { throw new TypeError("Failed to fetch"); };
+  await assert.rejects(fetchOverpass([12, 77, 12.01, 77.01], { fetchFn: failing, timeoutMs: 2000 }));
+  const errorPage = async () => ({ ok: true, status: 200, text: async () => "<html>runtime error</html>" });
+  await assert.rejects(fetchOverpass([12, 77, 12.01, 77.01], { fetchFn: errorPage, timeoutMs: 2000 }));
+  const hang = () => new Promise(() => {});
+  const t0 = Date.now();
+  await assert.rejects(fetchOverpass([12, 77, 12.01, 77.01], { fetchFn: hang, timeoutMs: 300 }), /no Overpass answer/);
+  assert.ok(Date.now() - t0 < 2000);
+  const res = analyse(hairpin(60), null, rules, {});
+  assert.equal(res.ok, true);
+});
+
+test("OSM API answer converts to the Overpass shape", () => {
+  const api = { elements: [
+    { type: "node", id: 1, lat: 12, lon: 77 }, { type: "node", id: 2, lat: 12.001, lon: 77 }, { type: "node", id: 3, lat: 12.001, lon: 77.001 },
+    { type: "node", id: 4, lat: 12.0005, lon: 77.0005, tags: { amenity: "school", name: "ZP school" } },
+    { type: "way", id: 10, nodes: [1, 2, 3], tags: { highway: "trunk", ref: "NH44", maxspeed: "60" } },
+  ] };
+  const osm = parseOsm(osmApiToOverpass(api));
+  assert.equal(osm.roads.length, 1);
+  assert.equal(osm.schools.length, 1);
+});
+
+test("fitCircle recovers a radius from noisy-free arc points", () => {
+  const R = 120;
+  const pts = [0, 0.2, 0.4, 0.6, 0.8].map((a) => pt(R * Math.cos(a), R * Math.sin(a)));
+  assert.ok(Math.abs(fitCircle(pts) - R) < 1);
+});
