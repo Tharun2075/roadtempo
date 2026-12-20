@@ -6,7 +6,7 @@ import { lineLength, haversine } from "../lib/geometry.js";
 
 const DEFS = [
   { id: "nh766-thamarassery-ghat", name: "NH 766 Thamarassery ghat (Engapuzha to Lakkidi)", road_ref: "NH766", state: "Kerala", bbox: [11.465, 75.94, 11.53, 76.035], ref: /NH766/, wp: [[11.4845, 75.9605], [11.5155, 76.0215]], posted_kmh: 60, terrain: "hilly" },
-  { id: "nh48-khambatki-ghat", name: "NH 48 Khambatki ghat (Satara side)", road_ref: "NH48", state: "Maharashtra", bbox: [18.04, 73.88, 18.13, 74.03], ref: /(^|;)\s*NH\s?48\s*(;|$)/, highway: /^(trunk|primary)(_link)?$/, strict: true, wp: "extremes-lat", posted_kmh: 80, terrain: "hilly" },
+  { id: "nh48-khambatki-satara", name: "NH 48 near Khambatki, Satara", road_ref: "NH48", state: "Maharashtra", bbox: [18.04, 73.88, 18.13, 74.03], ref: /(^|;)\s*NH\s?48\s*(;|$)/, highway: /^(trunk|primary)(_link)?$/, strict: true, wp: "extremes-lat", posted_kmh: 80, terrain: "plain" },
   { id: "nh181-coonoor-ghat", name: "NH 181 Coonoor ghat (Kallar to Coonoor)", road_ref: "NH181", state: "Tamil Nadu", bbox: [11.30, 76.78, 11.37, 76.94], ref: /NH181|NH67/, wp: [[11.322, 76.912], [11.352, 76.797]], posted_kmh: 60, terrain: "hilly" },
   { id: "nh716g-pulivendula-villages", name: "NH 716G village stretch near Pulivendula", road_ref: "NH716G", state: "Andhra Pradesh", bbox: [14.33, 78.10, 14.50, 78.35], ref: /NH716G/, wp: "extremes-lon", posted_kmh: 80, terrain: "plain" },
   { id: "nh66-kashedi-ghat", name: "NH 66 Kashedi ghat (Konkan)", road_ref: "NH66", state: "Maharashtra", bbox: [17.84, 73.36, 17.99, 73.50], ref: /NH66/, wp: "extremes-lat", posted_kmh: 60, component: true, terrain: "hilly" },

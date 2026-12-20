@@ -80,7 +80,7 @@ function selectSegment(i) {
   const r = ruleRow(s.ruleId);
   const over = s.posted_kmh - s.safe_kmh;
   const bandTxt = { ok: "within safe speed", warn: `posted is ${over} km/h over safe`, crit: `posted is ${over} km/h over safe` }[s.band];
-  const others = (s.candidates || []).slice(1).map((c) => `<li>${esc(c.kmh)} km/h: ${esc(c.reason)} (${esc(ruleRow(c.ruleId)?.source_title?.split(" ")[0] || c.ruleId)})</li>`).join("");
+  const others = (s.candidates || []).slice(s.ruleId === "none" ? 0 : 1).map((c) => `<li>${esc(c.kmh)} km/h: ${esc(c.reason)} (${esc(ruleRow(c.ruleId)?.source_title?.split(" ")[0] || c.ruleId)})</li>`).join("");
   $("segment-card").innerHTML = `
     <h2>Segment ${i + 1} of ${state.segments.length} <span class="pill ${s.band}">${esc(bandTxt)}</span></h2>
     <p class="big">${esc(s.safe_kmh)} km/h <small>design safe speed, posted ${esc(s.posted_kmh)}</small></p>

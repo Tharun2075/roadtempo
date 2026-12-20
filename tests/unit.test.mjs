@@ -200,7 +200,7 @@ test("local deaths override replaces the national prior: rate = deaths / 3 / km"
 });
 
 test("fix1 design-speed cap: a gentle curve never shows a safe speed above 100 km/h (IRC:73 Table 2)", () => {
-  const r = safeSpeed({ radius_m: 900, posted_kmh: 70 }, rules);
+  const r = safeSpeed({ radius_m: 900, posted_kmh: 120 }, rules);
   assert.equal(r.kmh, 100);
   assert.equal(r.ruleId, "design-nh");
   assert.match(r.reason, /design-speed cap 100/);
@@ -256,4 +256,19 @@ test("fix4 one length: segment lengths are along the road and add up to the stre
   // on the hairpin the chords cut corners, so chord sum < along-road sum
   const hp = segmentize(hairpin(60), 50);
   assert.ok(hp.segments.reduce((a, s) => a + s.chord_m, 0) < hp.length_m);
+});
+
+test("shown safe speed is min(design cap 100, posted): a gentle curve under a 70 km/h limit shows 70, green", () => {
+  const r = safeSpeed({ radius_m: 900, posted_kmh: 70 }, rules);
+  assert.equal(r.kmh, 70);
+  assert.equal(r.ruleId, "none");
+  assert.equal(r.reason, "no curve limit; posted 70 km/h applies");
+  assert.equal(band(70, r.kmh), "ok");
+  const c = safeSpeed({ radius_m: 200, posted_kmh: 60 }, rules); // curve allows 75 > posted 60
+  assert.equal(c.kmh, 60);
+  assert.match(c.reason, /posted 60 km\/h applies/);
+  for (const st of stretches.stretches) for (const seg of st.segments) {
+    const k = safeSpeed(seg, rules, { terrain: st.terrain }).kmh;
+    assert.ok(k <= Math.min(100, seg.posted_kmh), `${st.id} seg ${seg.i}: ${k}`);
+  }
 });
