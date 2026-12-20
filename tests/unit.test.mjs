@@ -5,6 +5,7 @@ import fs from "node:fs";
 import { haversine, resample, radius3, segmentize, fitCircle } from "../lib/geometry.js";
 import { safeSpeed, curveSpeed, band } from "../lib/safespeed.js";
 import { impact, pickCountermeasure } from "../lib/impact.js";
+import { buildCsv, SITE_COLUMNS } from "../lib/csv.js";
 import { analyse } from "../lib/analyse.js";
 import { fetchOverpass, osmApiToOverpass, parseOsm } from "../lib/osm.js";
 
@@ -290,4 +291,19 @@ test("transverse bars are never picked or offered for a curve site", () => {
     for (const p of impact(segs, cmf, baseline).perSegment)
       if (p.type === "curve" && p.countermeasure) assert.notEqual(p.countermeasure.id, "transverse-bars", `${st.id} site ${p.site}`);
   }
+});
+
+test("CSV builder: header as shown, one row per site, quoting and formula guard", () => {
+  const cm = { name: 'Sign, "big"', cmf: 0.7 };
+  const csv = buildCsv([
+    { site: 1, type: "curve", segments: [4, 5], length_m: 99.6, posted_kmh: 70, safe_kmh: 40, countermeasure: cm, deaths_avoided: 0.12345, cost_inr: 1000.4 },
+    { site: 2, type: "village", segments: [9], length_m: 50, countermeasure: null, deaths_avoided: 0, cost_inr: 0 },
+  ]);
+  const lines = csv.trimEnd().split("\r\n");
+  assert.equal(lines[0], SITE_COLUMNS.join(","));
+  assert.equal(lines.length, 3);
+  assert.equal(lines[1], '1,curve,5-6,100,70,40,"Sign, ""big""",0.7,0.1235,1000');
+  assert.equal(lines[2], "2,village,10-10,50,,,no cited countermeasure,,0.0000,0");
+  assert.ok(buildCsv([{ site: 1, type: "=x", segments: [0], length_m: 1, countermeasure: null, deaths_avoided: 0, cost_inr: 0 }]).includes(",'=x,"));
+  assert.equal(buildCsv([]), SITE_COLUMNS.join(",") + "\r\n");
 });

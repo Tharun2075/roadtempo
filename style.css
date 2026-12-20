@@ -58,3 +58,6 @@ ul.opts { margin: 4px 0; padding-left: 18px; font-size: 13px; }
   #map { height: 60vh; order: -1; }
   .panel { border-right: 0; }
 }
+.tbl { overflow-x: auto; margin: 6px 0; }
+.tbl table { border-collapse: collapse; font-size: 12px; width: 100%; }
+.tbl th, .tbl td { border-bottom: 1px solid var(--line); padding: 3px 6px; text-align: left; white-space: nowrap; }

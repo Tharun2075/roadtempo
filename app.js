@@ -4,6 +4,7 @@ import { safeSpeed, band, ruleById } from "./lib/safespeed.js";
 import { impact, fmtINR } from "./lib/impact.js";
 import { fetchOverpass, fetchOsmApi, parseOsm, routeThrough, bboxOf, MAX_API_AREA } from "./lib/osm.js";
 import { lineLength } from "./lib/geometry.js";
+import { SITE_COLUMNS, siteRows, buildCsv } from "./lib/csv.js";
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -147,6 +148,10 @@ function renderImpact() {
     <label class="lbl" for="local-deaths">Local deaths on this stretch, last 3 years (from police FIR / iRAD records)</label>
     <div class="row"><input id="local-deaths" type="number" min="0" step="1" inputmode="numeric" value="${state.localDeaths ?? ""}" placeholder="leave empty to use the national prior">
     <button id="local-apply" type="button" class="btn">Use</button></div>
+    <details open><summary>Sites and fixes (${im.perSegment.length})</summary>
+    <div class="tbl"><table id="site-table"><thead><tr>${SITE_COLUMNS.map((c) => `<th>${esc(c)}</th>`).join("")}</tr></thead>
+    <tbody>${siteRows(im.perSegment).map((r) => `<tr>${r.map((v) => `<td>${esc(v)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
+    <button id="csv-btn" type="button" class="btn">Download CSV</button></details>
     <details><summary>Show the arithmetic</summary><div class="arith">${im.arithmetic.map(esc).join("\n")}</div></details>
     <p class="src">National-highway prior (MoRTH 2024), not a local measurement: ${esc(b.source_title || "MoRTH")} ${link(b.source_url, "source")}${ph(b)}. ${Array.isArray(b.arithmetic) ? esc(b.arithmetic[0]) : ""}</p>
     <p class="src">Countermeasure sources used: ${[...used.values()].map((c) => `${esc(c.name)} ${link(c.cmf_source_url, "CMF")} ${link(c.cost_source_url, "cost")}${ph(c)}`).join("; ") || "none"}</p>
@@ -161,6 +166,13 @@ function renderImpact() {
     if (state.selected != null) renderCountermeasure(state.selected);
   };
   $("local-apply").addEventListener("click", apply);
+  $("csv-btn").addEventListener("click", () => {
+    const url = URL.createObjectURL(new Blob([buildCsv(state.impact.perSegment)], { type: "text/csv;charset=utf-8" }));
+    const a = document.createElement("a");
+    a.href = url; a.download = `roadtempo-sites-${(state.label || "stretch").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}.csv`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
   $("local-deaths").addEventListener("keydown", (e) => { if (e.key === "Enter") apply(); });
 }
 
