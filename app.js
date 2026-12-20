@@ -208,7 +208,7 @@ async function computeLine(line, { follow, label }) {
     osm = parseOsm(json);
     if (follow) {
       const r = routeThrough(osm, line);
-      if (r && lineLength(r.coords) < 3 * lineLength(line) + 500) geom = r.coords;
+      if (r && lineLength(r.coords) < 3 * lineLength(line) + 500) { geom = r.coords; drawn.clearLayers(); } // the ribbon replaces the click-line
       else note = " Could not follow an OpenStreetMap road between your clicks, so your drawn line is used as drawn.";
     }
   } catch (err) {
