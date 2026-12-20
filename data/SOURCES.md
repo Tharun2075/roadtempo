@@ -31,6 +31,6 @@ Every number in data/*.json comes from one of these. "status" = verified (the so
 | Junction-rumble cost | proxy from the NHIDCL thermoplastic rate | assumed | marked "unconfirmed" in data/cmf.json |
 | Cost year | 2018 NHIDCL rates, not indexed to 2026 | assumed | real costs are higher |
 | Death rate 0.4583 per km per year | 2024 deaths / 2022 NH length | assumed (inputs verified) | the lengths are from different years, so it runs a little high; no ghat-level count was found |
-| Weak CMFs (speed table 132, junction rumble 9046; also 406, 1645, 2430, 9728) | as in data/cmf.json | assumed (transfer to India) | US/UK study sites; 69% of the NH 766 total rests on the two weak ones in use |
+| Weak CMFs (speed table 132, junction rumble 9046; also 406, 1645, 2430, 9728) | as in data/cmf.json | assumed (transfer to India) | US/UK study sites; 0.69 of the 1.67 NH 766 deaths (about 41%) rest on the two weak ones in use |
 | Local "9 deaths in 3 years" | 9 | assumed | sample input, not a real record |
 | Item counts per site | 6 chevrons, 2 warning signs, 20 delineators, studs at 9 m | assumed | see "Derived or assumed" below |
