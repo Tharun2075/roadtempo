@@ -1,5 +1,17 @@
 # RoadTempo
 
+## Judges: open these in 2 minutes
+
+| What | Link |
+|---|---|
+| Live tool (no login, no install) | https://tharun2075.github.io/roadtempo/ |
+| Demo video (1:51) | https://drive.google.com/file/d/1TpyINW2WF02RFXGF8G2SuMwZOqK3siW1/view |
+| Pitch deck (PDF) | https://drive.google.com/file/d/1FWr4jD4zD9-bEVRDjkCxJ1wKgu67Ubi_/view |
+| Code (repository ZIP) | https://drive.google.com/file/d/1_uHp7ojrWdJ5-4ZcrFBQi7QPWzSSrQn8/view |
+| Code (GitHub) | https://github.com/Tharun2075/roadtempo |
+
+**Headline (NH 766 Thamarassery ghat, 17.4 km, from the live impact panel):** 1.96 deaths avoided per year for INR 30.5 lakh of signs, markings and calming at 42 sites. This uses the national-highway average death rate (MoRTH 2024, 0.4583 deaths per km per year), not a local count; it is a planning estimate. Example of the local override: the demo video types 9 deaths in 3 years into "Local deaths" as a sample local record (not a real one), and the figure drops to 0.73.
+
 A planning aid for highway engineers. RoadTempo shows where speed kills on a rural road, which low-cost fix belongs there, what it costs, and how many deaths per year it avoids. Every number links to its source.
 
 Today a curve-by-curve IRC check is done by hand, and usually only after crashes cluster into a black-spot list. RoadTempo screens a whole stretch before the crashes, from its geometry, in seconds, and prices the fix.
@@ -101,7 +113,7 @@ All 12 countermeasure rows and all rules carry a source link. Labelled assumptio
   - It halves the too-large cases (24 of 100), but overall agreement is still 29 of 100.
 - So pasting survey points is the first input, and OSM-drawn stretches are labelled "screening grade". They are good for finding the tight curves and hairpins, not for setting the limit on one named curve.
 
-**Bundled stretches**, with the legal default of 70 km/h where OSM has no limit: every stretch has red segments. On the NH 766 Thamarassery ghat, 110 of 349 segments are red and 111 amber. Most red is on the plain approach near Engapuzha, where OpenStreetMap carries an 85 km/h limit through villages and junctions; the ghat itself is signed 45 km/h, so only its hairpins and tightest curves are red. For the whole stretch the impact panel estimates 1.96 deaths avoided per year for INR 30.5 lakh of signs, markings and calming at 42 sites (17.4 km, hilly terrain).
+**Bundled stretches**, with the legal default of 70 km/h where OSM has no limit: every stretch has red segments. On the NH 766 Thamarassery ghat, 110 of 349 segments are red and 111 amber. Most red is on the plain approach near Engapuzha, where OpenStreetMap carries an 85 km/h limit through villages and junctions; the ghat itself is signed 45 km/h, so only its hairpins and tightest curves are red. For the whole stretch the impact panel estimates 1.96 deaths avoided per year for INR 30.5 lakh of signs, markings and calming at 42 sites (17.4 km, hilly terrain), on the national-highway average death rate (MoRTH 2024). Example: typing 9 deaths in 3 years into "Local deaths" (a sample local record, as in the demo video, not a real count) drops it to 0.73.
 
 **Death baseline:** 0.4583 deaths per km per year is a national-highway prior (MoRTH 2024), not a local measurement. We found no published ghat-level death count for the bundled stretches ([docs/LOCAL-CHECK.md](docs/LOCAL-CHECK.md)). The impact panel takes "Local deaths on this stretch, last 3 years (from police FIR / iRAD records)"; when filled, that count replaces the prior (deaths per year = count / 3), and the arithmetic says which baseline was used.
 
@@ -119,7 +131,10 @@ All 12 countermeasure rows and all rules carry a source link. Labelled assumptio
 
 - Live app: https://tharun2075.github.io/roadtempo/
 - Method, limits and law: https://tharun2075.github.io/roadtempo/limits.html
-VIDEO: TBD / DECK: TBD
+- Demo video (1:51): https://drive.google.com/file/d/1TpyINW2WF02RFXGF8G2SuMwZOqK3siW1/view
+- Pitch deck (PDF): https://drive.google.com/file/d/1FWr4jD4zD9-bEVRDjkCxJ1wKgu67Ubi_/view
+- Code as one ZIP: https://drive.google.com/file/d/1_uHp7ojrWdJ5-4ZcrFBQi7QPWzSSrQn8/view
+- Repository: https://github.com/Tharun2075/roadtempo
 
 ## 8. Team
 
