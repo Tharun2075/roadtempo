@@ -56,7 +56,7 @@ Safe speed of a segment = the lowest of the rules that apply; none apply -> no c
     <pre>Site = a run of consecutive amber/red segments with the same trigger (curve, village, school, junction)
 Deaths avoided per year = baseline deaths per km-year x site length (km) x target share x (1 - CMF)
 Cost (INR) = unit cost x quantity (per km -> site km; per curve / site / junction / village -> 1)
-Baseline: national highways 0.4583 deaths per km per year (MoRTH Road Accidents in India 2024: 64,772 deaths / 1,41,344 km);
+Baseline (a national prior, not a local measurement): national highways 0.4583 deaths per km per year (MoRTH Road Accidents in India 2024: 64,772 deaths / 1,41,344 km);
           other roads 0.0272 (rural-area deaths / rural road length)</pre>
     <p>The target share is the share of deaths of the crash type the CMF was measured on (for example 0.70 for speed-related, from MoRTH 2024 para 3.3; 0.206 for pedestrians). One countermeasure per site: the one with the largest expected reduction. CMFs are never multiplied together. The impact panel prints every line of this arithmetic.</p>
 
@@ -67,7 +67,7 @@ Baseline: national highways 0.4583 deaths per km per year (MoRTH Road Accidents 
       <li><strong>No elevation, gradient or sight distance.</strong> Stopping sight distance, vertical curves and steep descents are not modelled, so speeds on ghats may still be too high.</li>
       <li><strong>No operating speeds.</strong> RoadTempo compares safe speed with the posted speed, not with what drivers actually do.</li>
       <li><strong>CMFs come mostly from studies outside India</strong> (FHWA CMF Clearinghouse, US and UK sites). Traffic mix in India (two-wheelers, pedestrians, animals) differs; each card shows the study's crash type and a weak-evidence note when there is one.</li>
-      <li><strong>Network-average death rates.</strong> Deaths per km are national averages; real black spots have more deaths, straight empty roads fewer. The figure is for ranking and budgeting, not a forecast for a named site.</li>
+      <li><strong>Network-average death rates.</strong> Deaths per km are national averages; real black spots have more deaths, straight empty roads fewer. The figure is for ranking and budgeting, not a forecast for a named site. No published ghat-level death count was found for the bundled stretches (<a href="https://github.com/Tharun2075/roadtempo/blob/main/docs/LOCAL-CHECK.md">LOCAL-CHECK</a>). Enter the local deaths from police FIR / iRAD records in the impact panel to replace the prior: rate = (deaths in 3 years / 3) / stretch km.</li>
       <li><strong>Night, rain and fog are not modelled.</strong> Side friction f = 0.15 is a design value from IRC:73; worn surfaces and heavy rain can give less grip than that.</li>
       <li><strong>Heavy vehicles.</strong> Safe speeds are for cars; IRC:99 gives 20 km/h for heavy vehicles in village zones.</li>
       <li><strong>Public data services.</strong> The Overpass API and the OpenStreetMap API are free public services and are sometimes busy. Then RoadTempo computes curves on the line as drawn and shows a notice; the five bundled stretches always work.</li>

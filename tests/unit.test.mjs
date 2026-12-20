@@ -115,7 +115,9 @@ test("T5 impact arithmetic recomputes by hand to 2 decimals on a bundled stretch
   }
   assert.equal(hand.toFixed(2), im.totalDeathsAvoidedPerYear.toFixed(2));
   assert.ok(im.totalDeathsAvoidedPerYear > 0);
-  assert.ok(im.arithmetic.length === im.perSegment.length + 1);
+  assert.ok(im.arithmetic.length === im.perSegment.length + 2);
+  assert.match(im.arithmetic[0], /national prior/);
+  assert.equal(im.baseline_used, "prior");
 });
 
 test("every bundled stretch has segments, way ids and a fetch date", () => {
@@ -172,4 +174,27 @@ test("turn-span radius recovers a sparse 150 m curve that the 3-point resample m
   const gps = Array.from({ length: 300 }, (_, i) => pt(rnd(), i * 5));
   const r = Math.min(...segmentize(gps).segments.map((s) => s.radius_m || Infinity));
   assert.ok(r > 300, `noisy straight gave R ${r}`);
+});
+
+test("local deaths override replaces the national prior: rate = deaths / 3 / km", () => {
+  const st = stretches.stretches[0];
+  const segs = st.segments.map((s) => ({ ...s }));
+  for (const s of segs) { const r = safeSpeed(s, rules); s.safe_kmh = r.kmh; s.ruleId = r.ruleId; s.band = band(s.posted_kmh, s.safe_kmh); }
+  const km = 15;
+  const prior = impact(segs, cmf, baseline);
+  const im = impact(segs, cmf, baseline, { localDeaths3y: 9, stretchKm: km });
+  assert.equal(im.baseline_used, "local");
+  assert.equal(im.local_rate, 9 / 3 / km);
+  assert.match(im.arithmetic[0], /LOCAL, 9 deaths in 3 years/);
+  let hand = 0;
+  for (const p of im.perSegment) if (p.countermeasure) {
+    assert.equal(p.baseline_rate, +(0.2).toFixed(4));
+    assert.match(p.baseline_kind, /^local/);
+    hand += 0.2 * (p.length_m / 1000) * (p.countermeasure.target_share ?? 1) * (1 - p.countermeasure.cmf);
+  }
+  assert.equal(hand.toFixed(4), im.totalDeathsAvoidedPerYear.toFixed(4));
+  assert.ok(im.totalDeathsAvoidedPerYear < prior.totalDeathsAvoidedPerYear);
+  // zero local deaths -> zero avoided; bad input -> prior kept
+  assert.equal(impact(segs, cmf, baseline, { localDeaths3y: 0, stretchKm: km }).totalDeathsAvoidedPerYear, 0);
+  assert.equal(impact(segs, cmf, baseline, { localDeaths3y: NaN, stretchKm: km }).baseline_used, "prior");
 });

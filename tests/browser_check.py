@@ -23,6 +23,12 @@ with sync_playwright() as p:
     pg.screenshot(path=f"{shots}/t1-bundled.png")
     results["T1"] = {"seconds": round(t1, 2), "errors": errs[:], "pass": t1 < 5 and not errs,
                      "impact": pg.inner_text("#impact-panel")[:300], "card": pg.inner_text("#segment-card")[:300]}
+    before = pg.inner_text("#impact-panel .big")
+    pg.fill("#local-deaths", "9"); pg.click("#local-apply"); time.sleep(0.5)
+    pg.locator("#impact-panel").screenshot(path=f"{shots}/t5-local-deaths.png")
+    after = pg.inner_text("#impact-panel")
+    results["T5_local"] = {"before": before, "after": after[:120], "arith0": pg.evaluate("window.__roadtempo.state.impact.arithmetic[0]"),
+                           "pass": "local record, 9 deaths" in after and pg.evaluate("window.__roadtempo.state.impact.baseline_used") == "local" and not errs}
     pg.select_option("#stretch-select", "3"); time.sleep(1.2); pg.screenshot(path=f"{shots}/t1-village-stretch.png")
     ctx.close()
     # T2: compute a new ~2 km stretch (follow OSM road) via the same path as drawing

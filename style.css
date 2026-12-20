@@ -19,10 +19,11 @@ a { color: var(--accent); }
 #map { height: 100%; min-height: 420px; }
 .block { margin-bottom: 12px; }
 .lbl { display: block; font-weight: 600; margin: 8px 0 4px; font-size: 14px; }
-select, textarea { width: 100%; font: inherit; color: var(--ink); background: var(--bg);
+select, textarea, input[type=number] { width: 100%; font: inherit; color: var(--ink); background: var(--bg);
   border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; }
 textarea { font: 13px/1.4 "JetBrains Mono", monospace; }
-.row { display: flex; gap: 8px; flex-wrap: wrap; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.row input[type=number] { flex: 1 1 160px; width: auto; }
 .btn { font: 600 14px "IBM Plex Sans", sans-serif; padding: 8px 12px; border-radius: 6px; cursor: pointer;
   border: 1px solid var(--line); background: var(--bg); color: var(--ink); margin-top: 6px; }
 .btn.primary { background: var(--accent); border-color: var(--accent); color: var(--bg); }

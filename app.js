@@ -118,12 +118,18 @@ function renderCountermeasure(i) {
       <dt>Cost</dt><dd>INR ${fmtINR(site.cost_inr)} (${esc(site.quantity)} x INR ${fmtINR(c.cost_inr_per_unit)} ${esc(c.unit)}) ${link(c.cost_source_url, "cost source")}</dd>
       <dt>Deaths avoided</dt><dd>${site.deaths_avoided.toFixed(4)} per year</dd>
     </dl>
-    <p class="arith">${esc(b.nh_deaths_per_km_year && site.nh ? b.nh_deaths_per_km_year : b.rural_deaths_per_km_year)} ${site.nh ? "NH" : "rural"} deaths/km/yr x ${(site.length_m / 1000).toFixed(3)} km x ${esc(site.target_share)} x (1 - ${esc(c.cmf)}) = ${site.deaths_avoided.toFixed(4)}</p>
+    <p class="arith">${esc(site.baseline_rate)} deaths/km/yr (${esc(site.baseline_kind)}) x ${(site.length_m / 1000).toFixed(3)} km x ${esc(site.target_share)} x (1 - ${esc(c.cmf)}) = ${site.deaths_avoided.toFixed(4)}</p>
     ${c.weak ? `<p class="weak">Weak evidence: ${esc(c.weak)}</p>` : ""}
     ${c.quote ? `<p class="muted">"${esc(c.quote)}"</p>` : ""}
     ${opts ? `<p class="muted">Other options for this site:</p><ul class="opts">${opts}</ul>` : ""}`;
 }
 
+function stretchKm() {
+  return lineLength(state.segments.map((s) => s.from).concat([state.segments[state.segments.length - 1].to])) / 1000;
+}
+function computeImpact() {
+  return impact(state.segments, state.cmf, state.baseline, state.localDeaths != null ? { localDeaths3y: state.localDeaths, stretchKm: stretchKm() } : {});
+}
 function renderImpact() {
   const im = state.impact; const b = state.baseline;
   const sites = im.perSegment.filter((p) => p.countermeasure);
@@ -136,16 +142,32 @@ function renderImpact() {
     <p class="big">${im.totalDeathsAvoidedPerYear.toFixed(2)} <small>deaths avoided per year if every flagged site gets its fix</small></p>
     <p class="big">INR ${fmtINR(im.totalCostINR)} <small>one-time cost, ${sites.length} sites</small></p>
     <p class="muted">${(lineLength(state.segments.map((s) => s.from).concat([state.segments[state.segments.length - 1].to])) / 1000).toFixed(1)} km, ${state.segments.length} segments of about 50 m: ${counts.crit} red, ${counts.warn} amber, ${counts.ok} green.</p>
+    <p class="muted">${im.baseline_used === "local" ? `Baseline: local record, ${esc(state.localDeaths)} deaths in 3 years (${im.local_rate.toFixed(4)} deaths/km/yr).` : `Baseline: national-highway prior (MoRTH 2024), not a local measurement.`}</p>
+    <label class="lbl" for="local-deaths">Local deaths on this stretch, last 3 years (from police FIR / iRAD records)</label>
+    <div class="row"><input id="local-deaths" type="number" min="0" step="1" inputmode="numeric" value="${state.localDeaths ?? ""}" placeholder="leave empty to use the national prior">
+    <button id="local-apply" type="button" class="btn">Use</button></div>
     <details><summary>Show the arithmetic</summary><div class="arith">${im.arithmetic.map(esc).join("\n")}</div></details>
     <p class="src">Baseline: ${esc(b.source_title || "MoRTH")} ${link(b.source_url, "source")}${ph(b)}. ${Array.isArray(b.arithmetic) ? esc(b.arithmetic[0]) : ""}</p>
     <p class="src">Countermeasure sources used: ${[...used.values()].map((c) => `${esc(c.name)} ${link(c.cmf_source_url, "CMF")} ${link(c.cost_source_url, "cost")}${ph(c)}`).join("; ") || "none"}</p>
-    <p class="muted">One fix per site, CMFs never stacked. Network-average death rates; see <a href="limits.html">limits</a>.</p>`;
+    <p class="muted">One fix per site, CMFs never stacked. Without local records the death rate is a network average; see <a href="limits.html">limits</a>.</p>`;
+  const apply = () => {
+    const v = $("local-deaths").value.trim();
+    const n = v === "" ? null : Number(v);
+    if (n != null && (!Number.isFinite(n) || n < 0)) { setStatus("Local deaths must be a number of 0 or more.", true); return; }
+    state.localDeaths = n;
+    state.impact = computeImpact();
+    renderImpact();
+    if (state.selected != null) renderCountermeasure(state.selected);
+  };
+  $("local-apply").addEventListener("click", apply);
+  $("local-deaths").addEventListener("keydown", (e) => { if (e.key === "Enter") apply(); });
 }
 
 function show(segs, label, { fit = true } = {}) {
   state.segments = segs; state.label = label; state.selected = null;
   state.survey = /pasted/.test(label);
-  state.impact = impact(segs, state.cmf, state.baseline);
+  state.localDeaths = null;
+  state.impact = computeImpact();
   const g = drawRibbon(segs);
   if (fit) map.fitBounds(L.latLngBounds(segs.flatMap((s) => [s.from, s.to])), { padding: [30, 30] });
   renderImpact();
