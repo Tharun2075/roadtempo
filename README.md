@@ -20,7 +20,7 @@ Live: **https://tharun2075.github.io/roadtempo/** (static page; no login, no ins
 
 ## 1. Theme and problem
 
-Theme: safer roads through better road engineering. India recorded 1,77,175 road deaths in 2024 (MoRTH, Road Accidents in India 2024); 64,772 of them were on national highways, which form about 2% of the road length. Over-speeding is the cause given for about 70% of deaths. Posted limits on rural highways are often the legal default (70 km/h on most roads) and do not follow the road: a 40 m ghat curve, a village street and a school gate get the same limit as the straight. Road engineers who want to find these spots must walk or drive the road and look up the standards by hand.
+Theme: Safer Speeds on Rural Roads and Highways. India recorded 1,77,175 road deaths in 2024 (MoRTH, Road Accidents in India 2024); 64,772 of them were on national highways, which form about 2% of the road length. Over-speeding is the cause given for about 70% of deaths. Posted limits on rural highways are often the legal default (70 km/h on most roads) and do not follow the road: a 40 m ghat curve, a village street and a school gate get the same limit as the straight. Road engineers who want to find these spots must walk or drive the road and look up the standards by hand.
 
 ## 2. Solution overview
 
@@ -86,7 +86,7 @@ All 12 countermeasure rows and all rules carry a source link. Labelled assumptio
 
 | Test | Condition | Result |
 |---|---|---|
-| Unit tests, `node --test` | 22 tests: haversine, resample, three-point radius, curve formula, straight road gives no cut (T3a), 60 m hairpin gives under 40 km/h (T3b), duplicate nodes (T3c), 2-node line gives a "Cannot compute" message (T3d), lowest-rule choice, impact recomputed by hand to 2 decimals (T5), bundled data, OpenStreetMap down (T4), OSM API conversion, turn-span radius on sparse curves and no invented curves on noisy GPS, route snapping prefers the highway and drops out-and-back spurs, local-deaths override of the prior, 100 km/h design-speed cap, hilly superelevation, one along-road length, split-site merge | 22 of 22 pass |
+| Unit tests, `node --test` | 23 tests: haversine, resample, three-point radius, curve formula, straight road gives no cut (T3a), 60 m hairpin gives under 40 km/h (T3b), duplicate nodes (T3c), 2-node line gives a "Cannot compute" message (T3d), lowest-rule choice, impact recomputed by hand to 2 decimals (T5), bundled data, OpenStreetMap down (T4), OSM API conversion, turn-span radius on sparse curves and no invented curves on noisy GPS, route snapping prefers the highway and drops out-and-back spurs, local-deaths override of the prior, 100 km/h design-speed cap, hilly superelevation, one along-road length, split-site merge | 23 of 23 pass |
 | T1, live site in headless Chrome | First load to ribbon and cards | 0.53 s, 0 console errors |
 | T2, new stretch | 2.6 km of NH 766 near Kalpetta, 3 clicks | 52 segments, 42 red, 0.7 s |
 | T4, all OpenStreetMap hosts blocked | Draw a stretch | Notice shown, 39 segments computed on the drawn line, bundled stretches still work |
