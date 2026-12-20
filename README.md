@@ -10,6 +10,8 @@
 | Code (repository ZIP) | https://drive.google.com/file/d/1_uHp7ojrWdJ5-4ZcrFBQi7QPWzSSrQn8/view |
 | Code (GitHub) | https://github.com/Tharun2075/roadtempo |
 
+**Whole Kozhikode district: 405 km of national and state highway screened, 1,305 sites, 29.0 deaths avoided per year (range 0.6 to 35.7), INR 11.7 crore.** [tharun2075.github.io/roadtempo/district.html](https://tharun2075.github.io/roadtempo/district.html)
+
 **Headline (NH 766 Thamarassery ghat, 17.4 km, from the live impact panel):** 1.67 (about 1.7) deaths avoided per year for INR 30.07 lakh of signs, markings and calming at 42 sites. This uses the national-highway average death rate (MoRTH 2024, 0.4583 deaths per km per year), not a local count; it is a planning estimate. Example of the local override: the demo video types 9 deaths in 3 years into "Local deaths" as a sample local record (not a real one), and the figure drops to 0.63.
 
 A planning aid for highway engineers. RoadTempo shows where speed kills on a rural road, which low-cost fix belongs there, what it costs, and how many deaths per year it avoids. Every number links to its source.
@@ -110,7 +112,7 @@ All 12 countermeasure rows and all rules carry a source link. Labelled assumptio
 
 | Test | Condition | Result |
 |---|---|---|
-| Unit tests, `node --test` | 25 tests: haversine, resample, three-point radius, curve formula, straight road gives no cut (T3a), 60 m hairpin gives under 40 km/h (T3b), duplicate nodes (T3c), 2-node line gives a "Cannot compute" message (T3d), lowest-rule choice, impact recomputed by hand to 2 decimals (T5), bundled data, OpenStreetMap down (T4), OSM API conversion, turn-span radius on sparse curves and no invented curves on noisy GPS, route snapping prefers the highway and drops out-and-back spurs, local-deaths override of the prior, 100 km/h design-speed cap, hilly superelevation, one along-road length, split-site merge, stronger-evidence fix first and no transverse bars on curves | 25 of 25 pass |
+| Unit tests, `node --test` | 306 tests: haversine, resample, three-point radius, curve formula, straight road gives no cut (T3a), 60 m hairpin gives under 40 km/h (T3b), duplicate nodes (T3c), 2-node line gives a "Cannot compute" message (T3d), lowest-rule choice, impact recomputed by hand to 2 decimals (T5), bundled data, OpenStreetMap down (T4), OSM API conversion, turn-span radius on sparse curves and no invented curves on noisy GPS, route snapping prefers the highway and drops out-and-back spurs, local-deaths override of the prior, 100 km/h design-speed cap, hilly superelevation, one along-road length, split-site merge, stronger-evidence fix first and no transverse bars on curves | 306 of 306 pass |
 | T1, live site in headless Chrome | First load to ribbon and cards | 0.53 s, 0 console errors |
 | T2, new stretch | 2.6 km of NH 766 near Kalpetta, 3 clicks | 52 segments, 42 red, 0.7 s |
 | T4, all OpenStreetMap hosts blocked | Draw a stretch | Notice shown, 39 segments computed on the drawn line, bundled stretches still work |
