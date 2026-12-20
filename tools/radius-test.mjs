@@ -1,4 +1,4 @@
-// Gate 2 radius kill test (node tools/radius-test.mjs).
+// Curve-radius validation (node tools/radius-test.mjs).
 // App radius: 3-point circumradius on the 50 m resample (what RoadTempo shows).
 // Independent radius: surveying identity R = arc length / total deflection (radians),
 // measured on the RAW OpenStreetMap nodes of the same curve (no resampling).

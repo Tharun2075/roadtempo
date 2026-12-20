@@ -74,7 +74,7 @@ There is no build step and nothing to install.
 git clone https://github.com/Tharun2075/roadtempo && cd roadtempo
 python3 -m http.server 8000        # then open http://localhost:8000
 node --test tests/*.test.mjs       # unit tests (Node 18 or newer, no packages)
-node tools/radius-test.mjs         # radius kill test
+node tools/radius-test.mjs         # curve-radius validation
 OSM_CACHE=/tmp/osm node tools/build-stretches.mjs   # rebuild the bundled stretches from OpenStreetMap
 ```
 
@@ -104,7 +104,7 @@ All 12 countermeasure rows and all rules carry a source link. Labelled assumptio
 | T4, all OpenStreetMap hosts blocked | Draw a stretch | Notice shown, 39 segments computed on the drawn line, bundled stretches still work |
 | Phone width (390 px) | Layout | No horizontal scroll |
 
-**Radius kill test ([RADIUS-TEST.md](RADIUS-TEST.md)): not passed.**
+**Curve-radius validation ([RADIUS-TEST.md](RADIUS-TEST.md)): not passed.**
 
 - Round 1: the three-point radius on the 50 m resample agreed within 20% with a radius measured on the raw OSM nodes for only 28 of 100 ghat curves, and 52 were too large, which gives a safe speed that is too high.
 - Round 2: a turn-span estimator fits a circle to each run of raw nodes that turn the same way.

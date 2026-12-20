@@ -1,4 +1,4 @@
-# Gate 2: radius kill test
+# Curve-radius validation
 
 Run: `node tools/radius-test.mjs` (2026-12-20, data/stretches.json as bundled).
 

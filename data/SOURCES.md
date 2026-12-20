@@ -1,4 +1,4 @@
-# RoadTempo data sources (rt-data, read 2026-12-20)
+# RoadTempo data sources (read 2026-12-20)
 
 Every number in data/*.json comes from one of these. "Confirmed" = the number was read in the fetched document itself.
 

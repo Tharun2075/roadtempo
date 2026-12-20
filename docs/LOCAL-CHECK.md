@@ -1,5 +1,5 @@
 # LOCAL-CHECK: model baseline vs published local records (2026-12-20)
-Model: 0.4583 deaths/km/yr (MoRTH 2024 NH average). Searched with WebSearch/WebFetch; nothing below is guessed.
+Model: 0.4583 deaths/km/yr (MoRTH 2024 NH average). Published sources only; nothing below is guessed.
 
 ## 1. NH 766 Thamarassery ghat (Adivaram/Engapuzha to Lakkidi), ~14 km, 9 hairpins
 Model baseline: 0.4583 x 14 = 6.4 deaths/yr (about 6 to 7).
