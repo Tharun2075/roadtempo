@@ -147,7 +147,7 @@ function renderImpact() {
     <div class="row"><input id="local-deaths" type="number" min="0" step="1" inputmode="numeric" value="${state.localDeaths ?? ""}" placeholder="leave empty to use the national prior">
     <button id="local-apply" type="button" class="btn">Use</button></div>
     <details><summary>Show the arithmetic</summary><div class="arith">${im.arithmetic.map(esc).join("\n")}</div></details>
-    <p class="src">Baseline: ${esc(b.source_title || "MoRTH")} ${link(b.source_url, "source")}${ph(b)}. ${Array.isArray(b.arithmetic) ? esc(b.arithmetic[0]) : ""}</p>
+    <p class="src">National-highway prior (MoRTH 2024), not a local measurement: ${esc(b.source_title || "MoRTH")} ${link(b.source_url, "source")}${ph(b)}. ${Array.isArray(b.arithmetic) ? esc(b.arithmetic[0]) : ""}</p>
     <p class="src">Countermeasure sources used: ${[...used.values()].map((c) => `${esc(c.name)} ${link(c.cmf_source_url, "CMF")} ${link(c.cost_source_url, "cost")}${ph(c)}`).join("; ") || "none"}</p>
     <p class="muted">One fix per site, CMFs never stacked. Without local records the death rate is a network average; see <a href="limits.html">limits</a>.</p>`;
   const apply = () => {
