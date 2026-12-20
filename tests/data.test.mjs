@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { safeSpeed, band } from "../lib/safespeed.js";
 import { impact, fmtINR } from "../lib/impact.js";
+import { deathsRange } from "../lib/range.js";
 
 const J = (f) => JSON.parse(fs.readFileSync(new URL(`../data/${f}`, import.meta.url)));
 const cmf = J("cmf.json"), baseline = J("baseline.json"), stretches = J("stretches.json"), rules = J("irc-rules.json");
@@ -122,6 +123,12 @@ test("NH 766: the stored bands/speeds give the same headline as recomputing them
   assert.equal(runStored(nh766).totalCostINR, run(nh766).totalCostINR);
 });
 test("NH 766 headline: 1.67 deaths avoided per year", () => assert.equal(run(nh766).totalDeathsAvoidedPerYear.toFixed(2), "1.67"));
+test("NH 766 headline range: 0.08 to 2.56 deaths a year (lib/range.js, same method as the district range)", () => {
+  const r = deathsRange(run(nh766).perSegment);
+  assert.equal(r.low.toFixed(2), "0.08");
+  assert.equal(r.high.toFixed(2), "2.56");
+  assert.equal(r.point.toFixed(2), "1.67");
+});
 test("NH 766 headline: cost INR 30,07,200 and 42 sites", () => {
   const r = run(nh766);
   assert.equal(r.totalCostINR, 3007200);
