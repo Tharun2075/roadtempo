@@ -7,6 +7,7 @@ import path from "node:path";
 import { parseOsm } from "../lib/osm.js";
 import { analyse } from "../lib/analyse.js";
 import { impact } from "../lib/impact.js";
+import { rankCity } from "../lib/citymode.js";
 import { deathsRange } from "../lib/range.js";
 import { lineLength } from "../lib/geometry.js";
 import { buildCsv } from "../lib/csv.js";
@@ -18,8 +19,10 @@ const MAIN_HW = /^(trunk|primary|secondary)(_link)?$/;
 const SCOPE = process.env.SCOPE === "all" ? "all" : "core";
 // SPEED irc86 (default): untagged road -> IRC:86-2018 design speed of its class (data/speed-blr.json);
 // municipal70: untagged road -> 70 km/h (run-1 rule); tagged: only roads with an OSM maxspeed tag are screened
-const SPEED = ["municipal70", "tagged"].includes(process.env.SPEED) ? process.env.SPEED : "irc86";
-const speedRule = SPEED === "irc86" ? JSON.parse(fs.readFileSync(new URL("../data/speed-blr.json", import.meta.url), "utf8")) : null;
+// SPEED city: irc86 posted speeds plus city mode (RULE.md: village rule off, one site per school/hospital zone, risk-score rank).
+const SPEED = ["municipal70", "tagged", "city"].includes(process.env.SPEED) ? process.env.SPEED : "irc86";
+const CITY = SPEED === "city";
+const speedRule = SPEED === "irc86" || CITY ? JSON.parse(fs.readFileSync(new URL("../data/speed-blr.json", import.meta.url), "utf8")) : null;
 const ORR = /outer ring road/i;
 
 const load = (f) => JSON.parse(fs.readFileSync(new URL(`../data/${f}`, import.meta.url)));
@@ -57,13 +60,17 @@ for (const [ref, ways] of [...byKey.entries()].sort()) {
     const sub = { ...osm, roads: osm.roads.filter((r) => inBox(r.geom, b)), places: osm.places.filter((x) => inBox(x.pts, b)),
       schools: osm.schools.filter((x) => inBox(x.pts, b)), hospitals: osm.hospitals.filter((x) => inBox(x.pts, b)),
       residential: osm.residential.filter((x) => inBox(x.pts, b)), junctions: osm.junctions.filter((j) => inBox([j.pt], b)) };
-    const res = analyse(part, sub, rules, { municipal: true, speedRule, taggedOnly: SPEED === "tagged" });
+    const res = analyse(part, sub, rules, { municipal: true, speedRule, taggedOnly: SPEED === "tagged", city: CITY });
     if (!res.ok) { shortKm += lineLength(part) / 1000; continue; }
     const im = impact(res.segments, cmf, baseline);
     pieces.push({ id: `${ref}-${++k}`, ref, kind: /^NH/.test(ref) ? "NH" : /^SH/.test(ref) ? "SH" : "other", length_m: res.length_m, terrain: res.terrain, segments: res.segments, impact: im, range: deathsRange(im.perSegment) });
   }
 }
-const { totals, sites } = aggregateDistrict(pieces);
+const agg = aggregateDistrict(pieces);
+const { totals } = agg;
+const segsOfPiece = new Map(pieces.map((p) => [p.id, p.segments]));
+const sites = CITY ? rankCity(agg.sites, (s) => segsOfPiece.get(s.piece)) : agg.sites;
+if (CITY) totals.sites = sites.length;
 const sum = (a, f) => a.reduce((x, y) => x + f(y), 0);
 const kmKind = (k) => +(sum(pieces.filter((p) => p.kind === k), (p) => p.length_m) / 1000).toFixed(1);
 const allSegs = pieces.flatMap((p) => p.segments);
@@ -79,7 +86,7 @@ const out = {
   speed_rule: speedRule && { id: speedRule.id, source: speedRule.source, url: speedRule.url, by_highway: speedRule.by_highway, fallback_kmh: speedRule.fallback_kmh },
   source: "OpenStreetMap, Geofabrik southern-zone extract; (c) OpenStreetMap contributors, ODbL 1.0",
   osm_source: raw.source, built_utc: new Date().toISOString(),
-  method: `${SCOPE === "core" ? "Outer Ring Road plus every trunk/primary/secondary way with an NH or SH ref" : "Every trunk/primary/secondary way"}, clipped to the Bengaluru boundary (OSM relation ${REL}), ramps (_link) left out, grouped by NH/SH ref, else road name, twin carriageways dropped, built into ordered paths, cut into pieces of at most 18 km, then the unchanged stretch method (lib/analyse.js with ${SPEED === "irc86" ? "untagged roads at the IRC:86-2018 design speed of their class" : SPEED === "tagged" ? "only OSM-maxspeed-tagged roads screened" : "untagged roads at 70 km/h"}, lib/impact.js, lib/range.js).`,
+  method: `${SCOPE === "core" ? "Outer Ring Road plus every trunk/primary/secondary way with an NH or SH ref" : "Every trunk/primary/secondary way"}, clipped to the Bengaluru boundary (OSM relation ${REL}), ramps (_link) left out, grouped by NH/SH ref, else road name, twin carriageways dropped, built into ordered paths, cut into pieces of at most 18 km, then the unchanged stretch method (lib/analyse.js with ${SPEED === "irc86" || CITY ? `untagged roads at the IRC:86-2018 design speed of their class${CITY ? "; city mode per RULE.md: village rule off, one site per school/hospital zone, sites ranked by the cited risk score" : ""}` : SPEED === "tagged" ? "only OSM-maxspeed-tagged roads screened" : "untagged roads at 70 km/h"}, lib/impact.js, lib/range.js).`,
   totals: { ...totals, tagged_segments: tagged.length, tagged_red: tagged.filter((g) => g.band === "crit").length, km_nh: kmKind("NH"), km_sh: kmKind("SH"), km_other: kmKind("other"), km: +totals.km.toFixed(1) },
   dropped: { twin_carriageway_km: +droppedTwinKm.toFixed(1), too_short_km: +shortKm.toFixed(2), link_km: +linkKm.toFixed(1), outside_boundary_km: +outsideKm.toFixed(1), backtrack_cuts: backtrackCuts, branch_joins: branchJoins },
   segments_by: { posted_source: segBy((g) => String(g.posted_source || "?").replace(/ on way \d+/, "")), posted_kmh: segBy((g) => g.posted_kmh), red_rule: segBy((g) => (g.band === "crit" ? g.ruleId : "not-red")),
@@ -89,7 +96,7 @@ const out = {
     pts: [...p.segments.map((s) => r5(s.from)), r5(p.segments[p.segments.length - 1].to)], bands: p.segments.map((s) => B[s.band] || "g").join("") })),
   sites: sites.slice(0, 200).map((s) => ({ site: s.site, ref: s.ref, piece: s.piece, type: s.type, segments: s.segments, length_m: s.length_m, posted_kmh: s.posted_kmh, safe_kmh: s.safe_kmh,
     countermeasure: s.countermeasure && { id: s.countermeasure.id, name: s.countermeasure.name, cmf: s.countermeasure.cmf }, baseline_rate: s.baseline_rate,
-    deaths_avoided: +s.deaths_avoided.toFixed(5), cost_inr: Math.round(s.cost_inr), at: s.at, highway: s.highway })),
+    deaths_avoided: +s.deaths_avoided.toFixed(5), cost_inr: Math.round(s.cost_inr), at: s.at, highway: s.highway, ...(CITY ? { risk: +s.risk.toFixed(5), zone_parts: s.zone_parts || 1 } : {}) })),
 };
 const base = (SCOPE === "all" ? "city-bengaluru" : "city-bengaluru-core") + (SPEED === "irc86" ? "" : `-${SPEED}`);
 // OUT_DIR: write a sensitivity run somewhere other than data/
