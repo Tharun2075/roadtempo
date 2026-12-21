@@ -1,0 +1,25 @@
+{
+  "id": "irc86-2018-plain",
+  "decided_utc": "2026-12-21T12:40Z",
+  "decided_before_backtest": true,
+  "use": "posted speed for a Bengaluru road segment whose nearest OSM way has no maxspeed tag; a maxspeed tag always wins",
+  "source": "IRC:86-2018 Geometric Design Standards for Urban Roads and Streets, Table 3.1 Proposed Design Speeds (km/h), Plain terrain column",
+  "url": "https://law.resource.org/pub/in/bis/irc/irc.gov.in.086.2018.pdf",
+  "quote": "Table 3.1 Proposed Design Speeds (km/h) ... Plain: Urban Expressway 80, Arterial Road 60, Sub Arterial Road 60, Collector Street 40, Local Street 30. ... In view of administrative difficulties in classifying arterial and sub-arterial as distinct function, same speeds are proposed for both these classes.",
+  "terrain": "plain (Bengaluru sits on the Deccan plateau; no hairpin terrain inside the city)",
+  "class_map_note": "OSM highway class -> IRC:86 urban class, by the IRC:86 definitions (arterial = through traffic across the city; sub-arterial = less mobility than arterial; collector = collects from local streets). Mapping is ours (assumed), fixed before the backtest. _link ways take their parent class.",
+  "by_highway": {
+    "motorway": { "kmh": 80, "irc_class": "Urban Expressway" },
+    "trunk": { "kmh": 60, "irc_class": "Arterial Road" },
+    "primary": { "kmh": 60, "irc_class": "Arterial Road" },
+    "secondary": { "kmh": 60, "irc_class": "Sub Arterial Road" },
+    "tertiary": { "kmh": 40, "irc_class": "Collector Street" },
+    "unclassified": { "kmh": 30, "irc_class": "Local Street" },
+    "residential": { "kmh": 30, "irc_class": "Local Street" },
+    "living_street": { "kmh": 30, "irc_class": "Local Street" }
+  },
+  "fallback_kmh": 60,
+  "fallback_note": "a road class not in the map (or no road within 30 m) takes the arterial/sub-arterial value, since the screen covers only trunk/primary/secondary",
+  "limits": "IRC:86 gives DESIGN speeds, not notified legal limits; IRC:86 section 3.3 says a lower posted speed may be adopted. No Bengaluru Traffic Police notification of city-wide limits by road class was found (only corridor limits such as 80 km/h on Airport Road / Ballari Road elevated, which OSM may tag).",
+  "sensitivity": ["municipal70: every untagged road 70 km/h (MoRTH S.O. 1522(E), 2018), the run-1 rule", "tagged: only segments whose nearest road has an OSM maxspeed tag are screened"]
+}

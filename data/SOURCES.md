@@ -14,6 +14,7 @@ Every number in data/*.json comes from one of these. "status" = verified (the so
 | 8 | Bushell et al. 2013, Costs for Pedestrian and Bicyclist Infrastructure Improvements (summary) | https://www.pedbikeinfo.org/downloads/Countermeasure_Costs_Summary_Oct2013.pdf | Speed table median US$ 2,090 each (5 obs); speed hump US$ 2,130 | confirmed (US, 2012 USD) | verified |
 | 9 | RBI Table 223, Daily Exchange Rate of the Indian Rupee | https://www.rbi.org.in/Scripts/PublicationsView.aspx?id=24048 | Rs 94.5975 per USD on 30-Jun-26 | confirmed | verified |
 | 10 | IRC:38-1988 Horizontal Curves (fetched) | https://law.resource.org/pub/in/bis/irc/irc.gov.in.038.1988.pdf | nothing: text layer unreadable; IRC:73 and IRC:52 used instead | not used | not used |
+| 11 | IRC:86-2018 Geometric Design Standards for Urban Roads and Streets, Table 3.1 (fetched 2026-12-21) | https://law.resource.org/pub/in/bis/irc/irc.gov.in.086.2018.pdf | "Table 3.1 Proposed Design Speeds (km/h)", Plain: Urban Expressway 80, Arterial Road 60, Sub Arterial Road 60, Collector Street 40, Local Street 30 | confirmed (design speed, not a notified limit) | verified; used for untagged Bengaluru roads (data/speed-blr.json, rule fixed 2026-12-21T12:40Z before the backtest) |
 
 ## Derived or assumed (labelled in the JSON)
 - Counts per site are assumptions: 6 chevrons, 2 warning signs, 20 delineators per curve; road studs at 9 m on 3 lines (333/km); curve legend 12 sqm.
@@ -41,3 +42,4 @@ Every number in data/*.json comes from one of these. "status" = verified (the so
 | District: deaths per INR 1 lakh | deaths avoided per year / (total cost INR / 1,00,000) | assumed (derived) | a ratio of our two totals, no outside source |
 | District: not-screened km | Overpass length() of whole ways in the district area, so ways crossing the boundary count at full length | assumed (OSM) | OSM coverage of village roads is incomplete; the true figure is likely higher |
 | District: context box | places, schools, hospitals and side roads taken within the piece's box padded by 0.01 degree (about 1.1 km) | assumed | wider than every tagging radius (max 350 m), so it does not change the tags |
+| Bengaluru: OSM class -> IRC:86 class | motorway = expressway 80; trunk, primary = arterial 60; secondary = sub-arterial 60; tertiary = collector 40; residential/unclassified = local 30 | assumed (mapping) | IRC:86 gives classes by function, OSM tags by its own scheme; mapping fixed before the backtest. IRC:86 values are design speeds: a notified Bengaluru limit by class was not found |
