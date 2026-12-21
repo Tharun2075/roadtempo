@@ -4,290 +4,263 @@
  "data_url": "https://datawrapper.dwcdn.net/whOOj/4/dataset.csv",
  "list_date": "2026-02-09",
  "definition": "a 500 m stretch with 3 or more fatal crashes in 3 years",
- "geocoder": "OpenStreetMap Nominatim, place names from the list",
- "random": "20 draws of N screened 50 m segment midpoints, seed 20261221",
- "scopes": {
-  "core": {
-   "official_total": 64,
-   "geocoded": 32,
-   "point_like": 10,
-   "sites_available": 200,
-   "segments_screened": 2981,
-   "rows": [
-    {
-     "set": "all_geocoded",
-     "N": 50,
-     "top_n_used": 50,
-     "radius_m": 100,
-     "ours": 0.0625,
-     "random_mean": 0.0140625,
-     "random_min": 0.0,
-     "random_max": 0.0625,
-     "random_ge_ours": 1
+ "geocoder": "OpenStreetMap features named in the list (landmark snapped to the named road, or the midpoint of a named stretch), else OpenStreetMap Nominatim accepted only within 300 m of the named road; see data/blackspots-bengaluru-geocoded.csv",
+ "random_all": "1,000 draws of N screened 50 m segment midpoints from all screened roads, seed 20261221+N",
+ "random_same_class": "1,000 draws of N midpoints with the same count per OSM road class (trunk/primary/secondary) as our top N, seed 20261221+N",
+ "p": "one-sided: share of draws with a hit rate at or above ours",
+ "city": "data/city-bengaluru.json",
+ "speed": "irc86",
+ "official_total": 64,
+ "placed": 46,
+ "placed_or_approx": 56,
+ "sites_available": 200,
+ "segments_screened": 16967,
+ "draws": 1000,
+ "seed": 20261221,
+ "results": {
+  "placed_or_approx": [
+   {
+    "N": 50,
+    "top_n_used": 50,
+    "radius_m": 100,
+    "spots": 56,
+    "ours": 0.017857142857142856,
+    "hits": 1,
+    "random_all": {
+     "mean": 0.00876785714285718,
+     "p05": 0,
+     "p95": 0.03571428571428571,
+     "p": 0.395
     },
-    {
-     "set": "all_geocoded",
-     "N": 50,
-     "top_n_used": 50,
-     "radius_m": 250,
-     "ours": 0.09375,
-     "random_mean": 0.0546875,
-     "random_min": 0.0,
-     "random_max": 0.1875,
-     "random_ge_ours": 5
-    },
-    {
-     "set": "all_geocoded",
-     "N": 100,
-     "top_n_used": 100,
-     "radius_m": 100,
-     "ours": 0.0625,
-     "random_mean": 0.040625,
-     "random_min": 0.0,
-     "random_max": 0.09375,
-     "random_ge_ours": 9
-    },
-    {
-     "set": "all_geocoded",
-     "N": 100,
-     "top_n_used": 100,
-     "radius_m": 250,
-     "ours": 0.09375,
-     "random_mean": 0.09375,
-     "random_min": 0.0,
-     "random_max": 0.21875,
-     "random_ge_ours": 10
-    },
-    {
-     "set": "all_geocoded",
-     "N": 200,
-     "top_n_used": 200,
-     "radius_m": 100,
-     "ours": 0.09375,
-     "random_mean": 0.0734375,
-     "random_min": 0.0,
-     "random_max": 0.1875,
-     "random_ge_ours": 7
-    },
-    {
-     "set": "all_geocoded",
-     "N": 200,
-     "top_n_used": 200,
-     "radius_m": 250,
-     "ours": 0.21875,
-     "random_mean": 0.16875,
-     "random_min": 0.0625,
-     "random_max": 0.25,
-     "random_ge_ours": 5
-    },
-    {
-     "set": "point_like",
-     "N": 50,
-     "top_n_used": 50,
-     "radius_m": 100,
-     "ours": 0.0,
-     "random_mean": 0.005,
-     "random_min": 0.0,
-     "random_max": 0.1,
-     "random_ge_ours": 20
-    },
-    {
-     "set": "point_like",
-     "N": 50,
-     "top_n_used": 50,
-     "radius_m": 250,
-     "ours": 0.0,
-     "random_mean": 0.02,
-     "random_min": 0.0,
-     "random_max": 0.1,
-     "random_ge_ours": 20
-    },
-    {
-     "set": "point_like",
-     "N": 100,
-     "top_n_used": 100,
-     "radius_m": 100,
-     "ours": 0.0,
-     "random_mean": 0.0,
-     "random_min": 0.0,
-     "random_max": 0.0,
-     "random_ge_ours": 20
-    },
-    {
-     "set": "point_like",
-     "N": 100,
-     "top_n_used": 100,
-     "radius_m": 250,
-     "ours": 0.0,
-     "random_mean": 0.04,
-     "random_min": 0.0,
-     "random_max": 0.1,
-     "random_ge_ours": 20
-    },
-    {
-     "set": "point_like",
-     "N": 200,
-     "top_n_used": 200,
-     "radius_m": 100,
-     "ours": 0.0,
-     "random_mean": 0.005,
-     "random_min": 0.0,
-     "random_max": 0.1,
-     "random_ge_ours": 20
-    },
-    {
-     "set": "point_like",
-     "N": 200,
-     "top_n_used": 200,
-     "radius_m": 250,
-     "ours": 0.1,
-     "random_mean": 0.06000000000000001,
-     "random_min": 0.0,
-     "random_max": 0.2,
-     "random_ge_ours": 10
+    "random_same_class": {
+     "mean": 0.031160714285714017,
+     "p05": 0,
+     "p95": 0.07142857142857142,
+     "p": 0.829
     }
-   ]
-  },
-  "all": {
-   "official_total": 64,
-   "geocoded": 32,
-   "point_like": 10,
-   "sites_available": 200,
-   "segments_screened": 16967,
-   "rows": [
-    {
-     "set": "all_geocoded",
-     "N": 50,
-     "top_n_used": 50,
-     "radius_m": 100,
-     "ours": 0.0625,
-     "random_mean": 0.003125,
-     "random_min": 0.0,
-     "random_max": 0.0625,
-     "random_ge_ours": 1
+   },
+   {
+    "N": 50,
+    "top_n_used": 50,
+    "radius_m": 250,
+    "spots": 56,
+    "ours": 0.017857142857142856,
+    "hits": 1,
+    "random_all": {
+     "mean": 0.027071428571428382,
+     "p05": 0,
+     "p95": 0.07142857142857142,
+     "p": 0.788
     },
-    {
-     "set": "all_geocoded",
-     "N": 50,
-     "top_n_used": 50,
-     "radius_m": 250,
-     "ours": 0.0625,
-     "random_mean": 0.0171875,
-     "random_min": 0.0,
-     "random_max": 0.09375,
-     "random_ge_ours": 4
-    },
-    {
-     "set": "all_geocoded",
-     "N": 100,
-     "top_n_used": 100,
-     "radius_m": 100,
-     "ours": 0.0625,
-     "random_mean": 0.0109375,
-     "random_min": 0.0,
-     "random_max": 0.03125,
-     "random_ge_ours": 0
-    },
-    {
-     "set": "all_geocoded",
-     "N": 100,
-     "top_n_used": 100,
-     "radius_m": 250,
-     "ours": 0.09375,
-     "random_mean": 0.034375,
-     "random_min": 0.0,
-     "random_max": 0.09375,
-     "random_ge_ours": 1
-    },
-    {
-     "set": "all_geocoded",
-     "N": 200,
-     "top_n_used": 200,
-     "radius_m": 100,
-     "ours": 0.09375,
-     "random_mean": 0.021875,
-     "random_min": 0.0,
-     "random_max": 0.0625,
-     "random_ge_ours": 0
-    },
-    {
-     "set": "all_geocoded",
-     "N": 200,
-     "top_n_used": 200,
-     "radius_m": 250,
-     "ours": 0.15625,
-     "random_mean": 0.065625,
-     "random_min": 0.0,
-     "random_max": 0.15625,
-     "random_ge_ours": 1
-    },
-    {
-     "set": "point_like",
-     "N": 50,
-     "top_n_used": 50,
-     "radius_m": 100,
-     "ours": 0.0,
-     "random_mean": 0.005,
-     "random_min": 0.0,
-     "random_max": 0.1,
-     "random_ge_ours": 20
-    },
-    {
-     "set": "point_like",
-     "N": 50,
-     "top_n_used": 50,
-     "radius_m": 250,
-     "ours": 0.0,
-     "random_mean": 0.02,
-     "random_min": 0.0,
-     "random_max": 0.1,
-     "random_ge_ours": 20
-    },
-    {
-     "set": "point_like",
-     "N": 100,
-     "top_n_used": 100,
-     "radius_m": 100,
-     "ours": 0.0,
-     "random_mean": 0.0,
-     "random_min": 0.0,
-     "random_max": 0.0,
-     "random_ge_ours": 20
-    },
-    {
-     "set": "point_like",
-     "N": 100,
-     "top_n_used": 100,
-     "radius_m": 250,
-     "ours": 0.0,
-     "random_mean": 0.01,
-     "random_min": 0.0,
-     "random_max": 0.1,
-     "random_ge_ours": 20
-    },
-    {
-     "set": "point_like",
-     "N": 200,
-     "top_n_used": 200,
-     "radius_m": 100,
-     "ours": 0.0,
-     "random_mean": 0.005,
-     "random_min": 0.0,
-     "random_max": 0.1,
-     "random_ge_ours": 20
-    },
-    {
-     "set": "point_like",
-     "N": 200,
-     "top_n_used": 200,
-     "radius_m": 250,
-     "ours": 0.0,
-     "random_mean": 0.030000000000000006,
-     "random_min": 0.0,
-     "random_max": 0.1,
-     "random_ge_ours": 20
+    "random_same_class": {
+     "mean": 0.07789285714285707,
+     "p05": 0.03571428571428571,
+     "p95": 0.125,
+     "p": 0.994
     }
-   ]
-  }
+   },
+   {
+    "N": 100,
+    "top_n_used": 100,
+    "radius_m": 100,
+    "spots": 56,
+    "ours": 0.03571428571428571,
+    "hits": 2,
+    "random_all": {
+     "mean": 0.01866071428571423,
+     "p05": 0,
+     "p95": 0.05357142857142857,
+     "p": 0.274
+    },
+    "random_same_class": {
+     "mean": 0.057160714285714384,
+     "p05": 0.017857142857142856,
+     "p95": 0.10714285714285714,
+     "p": 0.854
+    }
+   },
+   {
+    "N": 100,
+    "top_n_used": 100,
+    "radius_m": 250,
+    "spots": 56,
+    "ours": 0.08928571428571429,
+    "hits": 5,
+    "random_all": {
+     "mean": 0.05419642857142862,
+     "p05": 0.017857142857142856,
+     "p95": 0.10714285714285714,
+     "p": 0.183
+    },
+    "random_same_class": {
+     "mean": 0.14164285714285715,
+     "p05": 0.07142857142857142,
+     "p95": 0.21428571428571427,
+     "p": 0.935
+    }
+   },
+   {
+    "N": 200,
+    "top_n_used": 200,
+    "radius_m": 100,
+    "spots": 56,
+    "ours": 0.125,
+    "hits": 7,
+    "random_all": {
+     "mean": 0.03566071428571409,
+     "p05": 0,
+     "p95": 0.07142857142857142,
+     "p": 0.001
+    },
+    "random_same_class": {
+     "mean": 0.10839285714285697,
+     "p05": 0.05357142857142857,
+     "p95": 0.17857142857142858,
+     "p": 0.408
+    }
+   },
+   {
+    "N": 200,
+    "top_n_used": 200,
+    "radius_m": 250,
+    "spots": 56,
+    "ours": 0.23214285714285715,
+    "hits": 13,
+    "random_all": {
+     "mean": 0.1024285714285713,
+     "p05": 0.03571428571428571,
+     "p95": 0.17857142857142858,
+     "p": 0.003
+    },
+    "random_same_class": {
+     "mean": 0.2351250000000002,
+     "p05": 0.16071428571428573,
+     "p95": 0.30357142857142855,
+     "p": 0.606
+    }
+   }
+  ],
+  "placed_only": [
+   {
+    "N": 50,
+    "top_n_used": 50,
+    "radius_m": 100,
+    "spots": 46,
+    "ours": 0.021739130434782608,
+    "hits": 1,
+    "random_all": {
+     "mean": 0.009978260869565207,
+     "p05": 0,
+     "p95": 0.043478260869565216,
+     "p": 0.379
+    },
+    "random_same_class": {
+     "mean": 0.037913043478260744,
+     "p05": 0,
+     "p95": 0.08695652173913043,
+     "p": 0.829
+    }
+   },
+   {
+    "N": 50,
+    "top_n_used": 50,
+    "radius_m": 250,
+    "spots": 46,
+    "ours": 0.021739130434782608,
+    "hits": 1,
+    "random_all": {
+     "mean": 0.029217391304347716,
+     "p05": 0,
+     "p95": 0.06521739130434782,
+     "p": 0.761
+    },
+    "random_same_class": {
+     "mean": 0.09210869565217351,
+     "p05": 0.043478260869565216,
+     "p95": 0.15217391304347827,
+     "p": 0.994
+    }
+   },
+   {
+    "N": 100,
+    "top_n_used": 100,
+    "radius_m": 100,
+    "spots": 46,
+    "ours": 0.043478260869565216,
+    "hits": 2,
+    "random_all": {
+     "mean": 0.021304347826086922,
+     "p05": 0,
+     "p95": 0.06521739130434782,
+     "p": 0.251
+    },
+    "random_same_class": {
+     "mean": 0.06939130434782614,
+     "p05": 0.021739130434782608,
+     "p95": 0.13043478260869565,
+     "p": 0.853
+    }
+   },
+   {
+    "N": 100,
+    "top_n_used": 100,
+    "radius_m": 250,
+    "spots": 46,
+    "ours": 0.10869565217391304,
+    "hits": 5,
+    "random_all": {
+     "mean": 0.05952173913043483,
+     "p05": 0,
+     "p95": 0.13043478260869565,
+     "p": 0.137
+    },
+    "random_same_class": {
+     "mean": 0.1667391304347817,
+     "p05": 0.08695652173913043,
+     "p95": 0.2608695652173913,
+     "p": 0.924
+    }
+   },
+   {
+    "N": 200,
+    "top_n_used": 200,
+    "radius_m": 100,
+    "spots": 46,
+    "ours": 0.15217391304347827,
+    "hits": 7,
+    "random_all": {
+     "mean": 0.04043478260869554,
+     "p05": 0,
+     "p95": 0.08695652173913043,
+     "p": 0.001
+    },
+    "random_same_class": {
+     "mean": 0.13115217391304382,
+     "p05": 0.06521739130434782,
+     "p95": 0.21739130434782608,
+     "p": 0.401
+    }
+   },
+   {
+    "N": 200,
+    "top_n_used": 200,
+    "radius_m": 250,
+    "spots": 46,
+    "ours": 0.2826086956521739,
+    "hits": 13,
+    "random_all": {
+     "mean": 0.1102826086956521,
+     "p05": 0.043478260869565216,
+     "p95": 0.1956521739130435,
+     "p": 0.001
+    },
+    "random_same_class": {
+     "mean": 0.27456521739130535,
+     "p05": 0.17391304347826086,
+     "p95": 0.3695652173913043,
+     "p": 0.52
+    }
+   }
+  ]
  }
 }

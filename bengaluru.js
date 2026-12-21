@@ -68,21 +68,19 @@ function renderLimits(d) {
   $("limits").innerHTML = `<h2>Assumed speed limits (assumption)</h2>
     <div class="tbl"><table><thead><tr><th>Posted speed taken from</th><th>Segments</th></tr></thead><tbody>
     ${src.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${num(v)}</td></tr>`).join("")}</tbody></table></div>
-    <p class="muted">By road class: every trunk, primary or secondary road without a maxspeed tag is assumed to be posted at 70 km/h, the legal car limit inside a municipal area (MoRTH S.O. 1522(E), 2018). Roads with an OpenStreetMap maxspeed tag use that tag. Few Bengaluru roads are tagged, so most results rest on this assumption. Posted speeds used: ${kmh.map(([k, v]) => `${esc(k)} km/h ${num(v)}`).join(", ")} segments.</p>`;
+    <p class="muted">Roads with an OpenStreetMap maxspeed tag use that tag. A road without a tag is given the design speed of its class from IRC:86-2018, Table 3.1, plain terrain (arterial and sub-arterial 60 km/h, collector 40, local 30, urban expressway 80). This is a design speed, not a notified limit, so it is an assumption. Posted speeds used: ${kmh.map(([k, v]) => `${esc(k)} km/h ${num(v)}`).join(", ")} segments.</p>`;
 }
 
 function renderBacktest(b) {
-  const row = (r) => `<tr><td>${r.set === "point_like" ? "point-like only" : "all geocoded"}</td><td>${r.N}</td><td>${r.radius_m} m</td><td>${pct(r.ours)}</td><td>${pct(r.random_mean)} (${pct(r.random_min)} to ${pct(r.random_max)})</td><td>${r.random_ge_ours} of 20</td></tr>`;
-  const scope = (name, s) => `<h3>${name}</h3>
-    <div class="tbl"><table><thead><tr><th>Spots</th><th>Top N</th><th>Within</th><th>Ours</th><th>Random N (mean, min to max)</th><th>Random draws at or above ours</th></tr></thead><tbody>
-    ${s.rows.map(row).join("")}</tbody></table></div>`;
-  const a = b.scopes.all;
+  const p = (x) => (x < 0.001 ? "<0.001" : x.toFixed(3));
+  const row = (set) => (r) => `<tr><td>${set === "placed_only" ? "placed only" : "placed or approximate"}</td><td>${r.N}</td><td>${r.radius_m} m</td><td>${pct(r.ours)} (${r.hits} of ${r.spots})</td><td>${pct(r.random_all.mean)}</td><td>${p(r.random_all.p)}</td><td>${pct(r.random_same_class.mean)}</td><td>${p(r.random_same_class.p)}</td></tr>`;
+  const rows = Object.entries(b.results).flatMap(([set, rs]) => rs.map(row(set)));
   $("backtest").innerHTML = `<h2>Backtest: official black spots</h2>
-    <p>Share of official black spots that lie within 100 m or 250 m of one of our top N sites, against N random screened 50 m segments (${esc(b.random)}).</p>
-    <p class="muted">Source: <a href="${esc(b.source_url)}">${esc(b.source)}</a>, published ${esc(b.list_date)} (<a href="${esc(b.data_url)}">data</a>). A black spot is ${esc(b.definition)}. ${a.geocoded} of ${a.official_total} spots could be placed by ${esc(b.geocoder)}; ${a.point_like} of those are point-like places (not a whole road). The list names a place, not coordinates, so placement can be off by hundreds of metres.</p>
-    ${scope(`All trunk/primary/secondary roads (${num(a.segments_screened)} segments)`, a)}
-    ${scope(`Outer Ring Road and NH/SH radials (${num(b.scopes.core.segments_screened)} segments)`, b.scopes.core)}
-    <p class="muted">Read: our top sites catch a few more official spots than random sites, but the counts are small (one spot is ${pct(1 / a.geocoded)}) and the screen ranks speed risk, not crash history.</p>`;
+    <p>Share of official black spots within 100 m or 250 m of one of our top N sites, against ${num(b.draws)} random draws of N screened 50 m segments: from all screened roads, and from the same road classes as our top N. p is the share of random draws that did at least as well as ours.</p>
+    <p class="muted">Source: <a href="${esc(b.source_url)}">${esc(b.source)}</a>, published ${esc(b.list_date)} (<a href="${esc(b.data_url)}">data</a>). A black spot is ${esc(b.definition)}. ${b.placed} of ${b.official_total} spots were placed on the named road and ${b.placed_or_approx - b.placed} more approximately (${esc(b.geocoder)}). The list names a place, not coordinates, so placement can be off by hundreds of metres.</p>
+    <div class="tbl"><table><thead><tr><th>Spots</th><th>Top N</th><th>Within</th><th>Ours</th><th>Random, all roads</th><th>p</th><th>Random, same road class</th><th>p</th></tr></thead><tbody>
+    ${rows.join("")}</tbody></table></div>
+    <p class="muted">Read: at N = 200 our sites catch more official spots than random sites on any screened road (p about 0.001), but no more than random sites on the same road classes (p 0.4 to 0.6). So the screen picks the right kind of road, but within those roads it does not yet rank crash spots better than chance. At N = 50 and 100 it is no better than random. The screen ranks speed risk, not crash history.</p>`;
 }
 
 try {

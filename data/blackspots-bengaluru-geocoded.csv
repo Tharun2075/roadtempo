@@ -1,0 +1,65 @@
+id,station,road_type,location,status,lat,lon,method,source_id
+1,Banaswadi,Other Roads,"Outer Ring Road, near Croma showroom",approx,13.031887,77.569860,nominatim shop/appliance road_d=1597,nominatim:n8544071048
+2,Banaswadi,Other Roads,"Outer Ring Road, Babusapalya bus stand",not-found,,,no OSM match; nominatim no answer,
+3,Banaswadi,Other Roads,"Ramamurthynagar ASR Kalyana Mantapa, Outer Ring Road",placed,13.013279,77.662195,osm-landmark-on-road d=6m,w1302234806
+4,Banaswadi,Other Roads,"Tin Factory skywalk to hanging bridge Madeena Masjid, Old Madras Road",placed,13.007345,77.689358,stretch-midpoint (osm-landmark-on-road d=16m; osm-landmark-on-road d=265m),w1314589639;w1535753486
+5,Halsuru,Others Roads,"Dell to airview Junction, Kormangala Inner Ring Road",placed,12.950989,77.639535,osm-landmark-on-road d=0m,n9930197127
+6,JB Nagar,Other Roads,"Golden Enclave Apartment, Old Airport Road",approx,12.959475,77.651773,osm-landmark-near-road d=156m area/place,w30800487
+7,JB Nagar,Other Roads,Old Byappanahalli flyover - Kalpahalli Main Road,placed,12.991649,77.643148,osm-point n=6,n2407073228
+8,JB Nagar,Other Roads,"Near SNS Apartment, Old Air Port Road, Murugeshpalya",placed,12.959160,77.657665,stretch-midpoint (osm-landmark-on-road d=35m; osm-landmark-on-road d=29m),w303494087;w323745544
+9,KG Halli,Outer Ring Road,"Outer Ring Road, Bheema Jewellers",not-found,,,no OSM match; nominatim no answer,
+10,KG Halli,Outer Ring Road,"Outer Ring Road, near Forest Office",approx,12.893476,77.593082,nominatim office/government road_d=1415,nominatim:r9716964
+11,KR Pura,NH-75,Bhattarahally Jn to Medahalli bridge,placed,13.020226,77.709508,osm-point n=3,n2475297664
+12,KR Pura,Highway,Bescome office KR Pura to bus depo Jn Old Madras Road,placed,13.005753,77.686277,osm-landmark-on-road d=38m,n4236988291
+13,KR Pura,NH-75,"Avalahalli, opposite Toyoto showroom",approx,12.945946,77.540935,nominatim boundary/administrative road_d=n/a,nominatim:r19884577
+14,KR Pura,NH-75,Katam Nallur Cross,not-found,,,no OSM match; nominatim no answer,
+15,HAL Airport,Other Roads,"Outer Ring Road, Karthik Nagara Kalamandir",placed,12.960039,77.701281,osm-landmark-on-road d=4m,n2483704196
+16,HAL Airport,Other Roads,"Outer Ring Road, JP Morgan to New Horizen College",placed,12.938396,77.694172,stretch-midpoint (osm-landmark-on-road d=9m; osm-landmark-on-road d=4m),n3170006932;n3170437443
+17,HAL Airport,Other Roads,HAL Public School to Suranjan Das Road,not-found,,,no OSM match; nominatim no answer,
+18,Whitefield,SH,Varthur Lake road near Sterling Project office,approx,12.982160,77.596775,nominatim office/company road_d=n/a,nominatim:n12019057842
+19,Whitefield,SH,"Whitefield Main Road, Whitefield Jn to Svastha Hospital Jn",placed,12.974902,77.750669,stretch-midpoint (osm-landmark-on-road d=0m; osm-landmark-on-road d=34m),w133631821;w674106057
+20,Mahadevapuara,Other Roads,"ITPL Main Road, Container Yard entry gate",approx,12.995822,77.741945,nominatim highway/service road_d=1752,nominatim:w103778692
+21,Mahadevapuara,Other Roads,"Bagmane Tech Park, EMC Square building, Outer Ring Road",placed,12.985907,77.690739,osm-landmark-on-road d=2m,n9918955253
+22,Mahadevapuara,Other Roads,"More Super Market Mahadevapura, Outer Ring Road",placed,12.991058,77.687690,osm-landmark-on-road d=1m,w1302234796
+23,Upparpet,Others Road,TB Road (Elite Jn to Laxmanapuri bridge),placed,13.047189,77.501281,osm-landmark-on-road d=181m,w352935003
+24,Chamarajpet,Other Road,Tollgate Junction To BGS flyover down ramp,placed,12.958267,77.554539,stretch-midpoint (osm-landmark-on-road d=4m; osm-landmark-on-road d=0m),n2402205190;w525778227
+25,City Market,Other Roads,Mysore Road BGS flyover (ASR Street Junction To Jamiya Masjid 500 m),placed,12.963684,77.578507,osm-landmark-on-road d=44m,w131487436
+26,Byatarayanapura,Other Road,KSRTC Junction (Hosa Guddahalli Jn to Bapujinagar Jn),placed,12.953329,77.542175,stretch-midpoint (osm-landmark-on-road d=11m; osm-landmark-on-road d=170m),n699684331;n7164440801
+27,Byatarayanapura,Other Road,Nayandanahalli Junction (Bajaj showroom to Pantharapalya Jn),placed,12.945360,77.528188,stretch-midpoint (osm-landmark-on-road d=0m; osm-landmark-on-road d=0m),n6899554648;n6952164911
+28,Byatarayanapura,Other Road,Ring Road Suvarana Layout Junction (Nagarabhavi Ring Road To Suvarna Layout Jn),placed,12.951465,77.521132,osm-landmark-on-road d=129m,n12921290214
+29,Kengeri,NH-275,Madhu Petrol Bunk Junction (Jairam Das Jn to Madhu Petrol Bunk),placed,12.912800,77.485693,osm-point n=1,w437563236
+30,Kengeri,NH-275,Doddabele Junction (Doddabele Jn to NICE Road bridge),placed,12.888839,77.477555,osm-point n=3,n1414325935
+31,Kengeri,Other Road,"Gayathri Cruser, NICE Road (Ramasandra NICE Road bridge to Gayatri Cruser, NICE Road)",placed,12.946986,77.470259,osm-landmark-on-road d=81m,w675685126
+32,Kengeri,Other Road,Vrushabhavathi bridge (Ramachandra bridge to Vrushabhavathi bridge),placed,12.985760,77.570017,osm-point n=9,w38538359
+33,Kamakshipalay,Others Road,"Chowdeshwari bus stop to Summnahalli upper ramp, Outer Ring Road",placed,13.046722,77.567114,osm-landmark-on-road d=0m,n446865383
+34,Jnanabharathi,Other Road,"Nagarabhavi Ring Road, near Renewalble Energy office to Nammura Thindi hotel turning",placed,12.979553,77.510648,osm-landmark-on-road d=0m,n62053636
+35,Yelahanka,BB Road NH-44,"Jakkur, on flyover, Ballari Road",placed,13.073458,77.592569,osm-landmark-on-road d=4m,w1284167429
+36,Yelahanka,BB Road NH-44,"Coffey Day, Ballari Road",placed,12.959300,77.655012,osm-landmark-on-road d=9m,n3761463626
+37,Yelahanka,BB Road NH-44,"Palanahalli Gate, Ballari Road",placed,13.116904,77.608137,osm-landmark-on-road d=18m,n7106084421
+38,Yelahanka,BB Road NH-44,"IAF, Ballari Road",placed,13.131432,77.615387,osm-landmark-on-road d=25m,n332954390
+39,Chikkajala,BB Road NH-44,"Hunasamaranahalli, Ballari Road",placed,13.143997,77.617764,osm-landmark-on-road d=3m,n2451993956
+40,Chikkajala,BB Road NH-44,"MVIT, Ballari Road",placed,13.151207,77.620196,osm-landmark-on-road d=0m,n11819640659
+41,Chikkajala,BB Road NH-44,"Bettalahalasuru, Ballari Road",placed,13.156363,77.623409,osm-landmark-on-road d=8m,n2452390353
+42,Chikkajala,BB Road NH-44,"Meenukunte Hosuru, Ballari Road",approx,13.184478,77.640275,nominatim boundary/administrative road_d=105,nominatim:r17417831
+43,Chikkajala,BB Road NH-44,"Sadahalli Gate, Ballari Road",placed,13.193729,77.649730,osm-landmark-on-road d=0m,n5480054956
+44,Devanahalli,BB Road NH-44,"Kannamangalapalya Gate, Ballari Road",not-found,,,no OSM match; nominatim no answer,
+45,Hebbal,Other Road,Yogishwarangar Cross,not-found,,,no OSM match; nominatim no answer,
+46,Sanjaynagar,Other Road,Devinagar Cross,approx,13.048337,77.569025,nominatim highway/residential road_d=n/a,nominatim:w674699444
+47,Yeshwantpur,Other Road,Tumakuru Road (RMC Yard To MEI Junction),placed,13.025503,77.546159,stretch-midpoint (osm-landmark-on-road d=0m; osm-landmark-on-road d=0m),n6631828588;n6631824084
+48,Peenya,NH-4 Tumkuru Road,SM Circle (Jalahalli Cross To Chokkasandra Junction),placed,13.039888,77.518360,osm-point n=9,n308072451
+49,Peenya,NH-4 Tumkuru Road,8th Mile Junction to Navayug toll plaza,placed,13.047356,77.501023,stretch-midpoint (osm-landmark-on-road d=0m; osm-landmark-on-road d=0m),n7104383858;n1632847671
+50,Talaghattapura,Other Roads,"Nagegowdanapalya bridge, NICE Road",approx,12.868330,77.514297,osm-landmark-near-road d=519m area/place,n3983485478
+51,Talaghattapura,Other Roads,"Puravankara bridge, NICE Road",placed,12.852791,77.544713,osm-landmark-on-road d=32m,n14241268086
+52,Madiwala,National Highway,Roopena Agrahara Bus Stop,placed,12.911712,77.625854,osm-point n=7,n1723780075
+53,Madiwala,National Highway,Hongasandra Metro Station (2025),placed,12.890023,77.625077,osm-point n=11,n1469643969
+54,Hulimavu,Other Road,"Near T John College, NICE Road (2025)",placed,12.849960,77.588287,osm-landmark-on-road d=69m,n11602243209
+55,Hulimavu,National Highway,Chikka Begur Gate Hosuru Road (2025),placed,12.880464,77.645162,osm-landmark-on-road d=7m,n13046007568
+56,HSR Layout,Other Road,Auto Mart Junction,not-found,,,no OSM match; nominatim no answer,
+57,HSR Layout,NH 44,Garebhavi Palya Junction,not-found,,,no OSM match; nominatim no answer,
+58,Bellandur,Other Road,Shani Mahatma Temple,approx,13.019314,77.682166,nominatim highway/residential road_d=n/a,nominatim:w788533089
+59,Bellandur,Other Road,Ibblur Junction,placed,12.920660,77.665197,osm-point n=3,n1775972263
+60,Bellandur,Other Road,Kaikondrahalli Junction,placed,12.910423,77.670398,osm-point n=6,n4470676091
+61,Electronics City,National Highway,Konappana Agrahara,placed,12.854131,77.666109,osm-point n=8,n1726116452
+62,Electronics City,National Highway,Veerasandra Junction,placed,12.839157,77.677372,osm-point n=8,n5760198122
+63,Electronics City,National Highway,Electronics City Bus Stop EC-1 Junction,placed,12.838645,77.661731,osm-point n=2,n2397376416
+64,Electronics City,National Highway,Naganathapura Junction,placed,12.871773,77.671414,osm-point n=3,n6745433500

@@ -1,0 +1,643 @@
+Site,Type,Segments,Length (m),Posted (km/h),Safe (km/h),Fix,CMF,Deaths avoided per year,Cost (INR),Road,Lat,Lon
+1,school,31-51,1050,80,30,Speed table / hump at village or school section,0.6,0.1925,197709,NH44,13.0977,77.59879
+2,village,1-22,1046,40,25,Speed table / hump at village or school section,0.6,0.1917,197709,NH44,13.03398,77.62903
+3,school,3-19,850,80,30,Speed table / hump at village or school section,0.6,0.1558,197709,Bellary Road,13.05267,77.59376
+4,village,1-17,810,50,25,Speed table / hump at village or school section,0.6,0.1485,197709,NH44,13.02143,77.64973
+5,school,1-16,800,80,25,Speed table / hump at village or school section,0.6,0.1467,197709,NH44,12.86689,77.65582
+6,village,6-20,755,60,25,Speed table / hump at village or school section,0.6,0.1384,197709,NH44,12.99837,77.67284
+7,school,1-15,750,80,25,Speed table / hump at village or school section,0.6,0.1375,197709,NH44,12.86705,77.6555
+8,village,8-22,750,60,25,Speed table / hump at village or school section,0.6,0.1375,197709,NH44,12.99871,77.67284
+9,school,80-93,700,80,25,Speed table / hump at village or school section,0.6,0.1283,197709,NH44,12.87809,77.64662
+10,village,2-15,700,60,25,Speed table / hump at village or school section,0.6,0.1283,197709,NH44,12.99626,77.68369
+11,village,18-30,663,40,25,Speed table / hump at village or school section,0.6,0.1215,197709,NH44,12.96992,77.70061
+12,school,12-24,650,80,30,Speed table / hump at village or school section,0.6,0.1192,197709,NH44,13.10735,77.60243
+13,school,3-14,620,60,25,Speed table / hump at village or school section,0.6,0.1137,197709,NH275,12.91033,77.48288
+14,school,1-12,612,30,25,Speed table / hump at village or school section,0.6,0.1122,197709,NH48,13.01484,77.57584
+15,village,46-57,600,80,25,Speed table / hump at village or school section,0.6,0.1100,197709,NH44,13.07851,77.59292
+16,school,3-15,600,60,25,Speed table / hump at village or school section,0.6,0.1100,197709,NH44,12.90778,77.62835
+17,village,18-28,552,50,25,Speed table / hump at village or school section,0.6,0.1012,197709,Outer Ring Road,13.00864,77.52672
+18,village,16-26,550,60,25,Speed table / hump at village or school section,0.6,0.1008,197709,Bellary Road,13.06657,77.59307
+19,village,3-13,550,60,25,Speed table / hump at village or school section,0.6,0.1008,197709,Hebbal Service Road towards Bengaluru,13.07831,77.59307
+20,school,1-11,550,60,25,Speed table / hump at village or school section,0.6,0.1008,197709,Mysore Road,12.94097,77.52464
+21,school,18-28,550,60,25,Speed table / hump at village or school section,0.6,0.1008,197709,NH275,12.92498,77.49892
+22,village,21-31,550,80,25,Speed table / hump at village or school section,0.6,0.1008,197709,NH44,13.06685,77.5931
+23,village,36-46,550,60,25,Speed table / hump at village or school section,0.6,0.1008,197709,NH44,12.89583,77.63571
+24,village,6-16,550,60,25,Speed table / hump at village or school section,0.6,0.1008,197709,way964981234,13.07831,77.59284
+25,school,100-110,541,80,25,Speed table / hump at village or school section,0.6,0.0992,197709,NH44,12.87176,77.65176
+26,school,70-79,500,80,25,Speed table / hump at village or school section,0.6,0.0917,197709,NH44,13.0884,77.5957
+27,village,8-17,500,60,25,Speed table / hump at village or school section,0.6,0.0917,197709,NH44,12.91733,77.62663
+28,village,2-11,500,60,25,Speed table / hump at village or school section,0.6,0.0917,197709,NH44,13.04192,77.61395
+29,village,1-10,500,50,25,Speed table / hump at village or school section,0.6,0.0917,197709,NH44,13.01716,77.6599
+30,village,9-18,500,60,25,Speed table / hump at village or school section,0.6,0.0917,197709,NH48,13.0215,77.55197
+31,village,2-11,500,50,25,Speed table / hump at village or school section,0.6,0.0917,197709,Outer Ring Road,13.0017,77.52535
+32,village,1-10,500,50,25,Speed table / hump at village or school section,0.6,0.0917,197709,Outer Ring Road,12.96714,77.51245
+33,school,6-15,488,60,30,Speed table / hump at village or school section,0.6,0.0895,197709,NH48,13.03475,77.58861
+34,village,3-12,483,60,25,Speed table / hump at village or school section,0.6,0.0886,197709,Outer Ring Road,12.9166,77.6123
+35,school,1-9,452,60,25,Speed table / hump at village or school section,0.6,0.0828,197709,Outer Ring Road,12.90635,77.5897
+36,school,7-15,450,60,30,Speed table / hump at village or school section,0.6,0.0825,197709,Bellary Road,13.06208,77.59328
+37,school,12-20,450,80,30,Speed table / hump at village or school section,0.6,0.0825,197709,NH44,13.06236,77.59332
+38,school,6-14,450,60,25,Speed table / hump at village or school section,0.6,0.0825,197709,NH44,13.00628,77.66297
+39,school,7-15,450,80,30,Speed table / hump at village or school section,0.6,0.0825,197709,NH44,13.11823,77.60889
+40,school,9-17,450,40,25,Speed table / hump at village or school section,0.6,0.0825,197709,NH44,12.96537,77.70217
+41,school,1-9,450,60,30,Speed table / hump at village or school section,0.6,0.0825,197709,NH44,12.97497,77.69744
+42,school,18-26,450,60,30,Speed table / hump at village or school section,0.6,0.0825,197709,NH48,13.04572,77.50631
+43,school,1-9,450,60,30,Speed table / hump at village or school section,0.6,0.0825,197709,NH48,13.02727,77.54308
+44,village,3-11,450,50,25,Speed table / hump at village or school section,0.6,0.0825,197709,Outer Ring Road,13.02773,77.53573
+45,village,1-9,450,60,25,Speed table / hump at village or school section,0.6,0.0825,197709,Outer Ring Road,12.91638,77.61927
+46,village,17-25,447,60,25,Speed table / hump at village or school section,0.6,0.0819,197709,NH75,13.04569,77.56431
+47,village,7-15,430,50,25,Speed table / hump at village or school section,0.6,0.0789,197709,Bannerghatta Road,12.91241,77.59986
+48,village,9-17,425,60,25,Speed table / hump at village or school section,0.6,0.0779,197709,NH44,12.95166,77.69973
+49,village,4-11,417,60,25,Speed table / hump at village or school section,0.6,0.0764,197709,NH44,12.89588,77.63587
+50,school,3-10,412,60,25,Speed table / hump at village or school section,0.6,0.0756,197709,NH44,12.92441,77.6514
+51,school,12-19,410,60,25,Speed table / hump at village or school section,0.6,0.0752,197709,NH44,12.92423,77.67274
+52,school,11-18,405,60,25,Speed table / hump at village or school section,0.6,0.0743,197709,NH75,13.04364,77.55303
+53,village,1-8,400,60,25,Speed table / hump at village or school section,0.6,0.0734,197709,Outer Ring Road,12.92667,77.54798
+54,village,8-15,400,40,25,Speed table / hump at village or school section,0.6,0.0733,197709,Mysore Road,12.95624,77.54688
+55,village,1-8,400,40,25,Speed table / hump at village or school section,0.6,0.0733,197709,Mysore Road,12.95812,77.55446
+56,village,1-8,400,40,25,Speed table / hump at village or school section,0.6,0.0733,197709,NH44,12.96181,77.70167
+57,school,1-8,400,60,30,Speed table / hump at village or school section,0.6,0.0733,197709,NH48,13.04217,77.51557
+58,school,19-37,875,50,30,Speed table / hump at village or school section,0.6,0.0710,197709,SH85,12.98248,77.53097
+59,school,1-7,363,60,25,Speed table / hump at village or school section,0.6,0.0666,197709,NH275,12.90961,77.47966
+60,school,2-8,362,60,30,Speed table / hump at village or school section,0.6,0.0663,197709,NH44,12.92604,77.67689
+61,school,1-7,355,60,30,Speed table / hump at village or school section,0.6,0.0650,197709,NH48,13.03116,77.53576
+62,village,16-22,353,60,25,Speed table / hump at village or school section,0.6,0.0647,197709,NH44,12.92326,77.6462
+63,village,2-8,352,60,25,Speed table / hump at village or school section,0.6,0.0645,197709,NH44,12.91608,77.63914
+64,school,60-66,350,80,25,Speed table / hump at village or school section,0.6,0.0642,197709,NH44,13.08339,77.59364
+65,school,1-7,350,60,25,Speed table / hump at village or school section,0.6,0.0642,197709,NH44,12.92192,77.66773
+66,village,1-8,350,60,25,Speed table / hump at village or school section,0.6,0.0642,197709,NH44,12.9958,77.66507
+67,school,14-20,350,60,25,Speed table / hump at village or school section,0.6,0.0642,197709,NH44,13.04093,77.61837
+68,village,4-10,350,60,25,Speed table / hump at village or school section,0.6,0.0642,197709,NH44,12.90466,77.6305
+69,school,1-7,350,60,25,Speed table / hump at village or school section,0.6,0.0642,197709,Outer Ring Road,12.9227,77.55704
+70,village,1-7,350,50,25,Speed table / hump at village or school section,0.6,0.0642,197709,Outer Ring Road,12.97752,77.51452
+71,village,1-7,347,60,25,Speed table / hump at village or school section,0.6,0.0635,197709,NH44,12.91642,77.63398
+72,village,1-7,331,60,25,Speed table / hump at village or school section,0.6,0.0607,197709,NH44,12.99139,77.68721
+73,village,4-10,326,50,25,Speed table / hump at village or school section,0.6,0.0598,197709,Outer Ring Road,12.90642,77.5977
+74,village,36-42,326,40,25,Speed table / hump at village or school section,0.6,0.0598,197709,Ragigudda-Silk Board Integrated Flyover,12.91633,77.61873
+75,junction,61-70,450,80,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0598,68192,NH44,12.88658,77.64141
+76,village,4-9,311,60,25,Speed table / hump at village or school section,0.6,0.0570,197709,NH44,13.02585,77.64005
+77,school,12-27,700,80,25,Speed table / hump at village or school section,0.6,0.0568,197709,SH9,13.10382,77.58428
+78,village,3-8,309,60,25,Speed table / hump at village or school section,0.6,0.0566,197709,NH48,13.02974,77.58669
+79,village,1-7,308,50,25,Speed table / hump at village or school section,0.6,0.0564,197709,Outer Ring Road,12.99276,77.5212
+80,village,1-6,303,60,25,Speed table / hump at village or school section,0.6,0.0556,197709,NH44,13.02719,77.63447
+81,village,16-21,300,60,25,Speed table / hump at village or school section,0.6,0.0550,197709,NH44,12.90432,77.63049
+82,village,6-11,300,80,25,Speed table / hump at village or school section,0.6,0.0550,197709,NH44,13.11084,77.60453
+83,school,1-6,300,60,25,Speed table / hump at village or school section,0.6,0.0550,197709,NH44,12.91816,77.6417
+84,village,1-6,300,60,25,Speed table / hump at village or school section,0.6,0.0550,197709,NH48,13.0146,77.58191
+85,village,1-6,300,60,25,Speed table / hump at village or school section,0.6,0.0550,197709,NH75,13.04714,77.57187
+86,village,1-6,300,60,25,Speed table / hump at village or school section,0.6,0.0550,197709,Outer Ring Road,12.91679,77.60172
+87,school,7-12,300,60,25,Speed table / hump at village or school section,0.6,0.0550,197709,Outer Ring Road,12.91677,77.60449
+88,school,8-13,299,60,25,Speed table / hump at village or school section,0.6,0.0549,197709,NH48,13.01749,77.55985
+89,school,17-22,292,60,30,Speed table / hump at village or school section,0.6,0.0535,197709,NH44,12.93147,77.68661
+90,junction,27-35,400,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0532,68192,NH48,13.04402,77.51055
+91,village,1-6,289,60,25,Speed table / hump at village or school section,0.6,0.0529,197709,NH44,12.95524,77.70075
+92,school,1-6,282,80,30,Speed table / hump at village or school section,0.6,0.0517,197709,NH44,13.05222,77.5935
+93,school,2-7,281,60,30,Speed table / hump at village or school section,0.6,0.0515,197709,NH48,13.02985,77.53809
+94,village,1-6,277,60,25,Speed table / hump at village or school section,0.6,0.0508,197709,NH44,12.95871,77.70116
+95,junction,5-11,364,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0484,68192,NH275,12.90369,77.47007
+96,school,5-16,581,100,25,Speed table / hump at village or school section,0.6,0.0471,197709,SH9,13.09693,77.59261
+97,junction,6-14,349,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0463,68192,NH48,13.0214,77.58412
+98,village,16-20,252,60,25,Speed table / hump at village or school section,0.6,0.0461,197709,NH44,13.00271,77.66336
+99,school,31-35,250,60,30,Speed table / hump at village or school section,0.6,0.0458,197709,NH44,12.89892,77.63381
+100,school,56-60,250,60,25,Speed table / hump at village or school section,0.6,0.0458,197709,NH44,12.88928,77.63975
+101,village,1-5,250,60,25,Speed table / hump at village or school section,0.6,0.0458,197709,NH44,13.0094,77.66257
+102,school,1-6,250,80,25,Speed table / hump at village or school section,0.6,0.0458,197709,NH44,13.12941,77.61443
+103,school,7-11,250,60,25,Speed table / hump at village or school section,0.6,0.0458,197709,NH48,13.03598,77.5258
+104,village,12-16,250,60,25,Speed table / hump at village or school section,0.6,0.0458,197709,NH48,13.03522,77.52796
+105,village,1-5,250,60,25,Speed table / hump at village or school section,0.6,0.0458,197709,NH48,13.03822,77.58936
+106,school,1-5,250,60,30,Speed table / hump at village or school section,0.6,0.0458,197709,NH48,13.01567,77.56303
+107,school,1-5,250,60,30,Speed table / hump at village or school section,0.6,0.0458,197709,NH48,13.0272,77.58559
+108,village,1-5,250,60,25,Speed table / hump at village or school section,0.6,0.0458,197709,NH75,13.047,77.58004
+109,village,6-10,250,60,25,Speed table / hump at village or school section,0.6,0.0458,197709,NH75,13.04267,77.54995
+110,school,13-17,250,50,25,Speed table / hump at village or school section,0.6,0.0458,197709,Outer Ring Road,13.00505,77.52663
+111,village,1-5,250,50,25,Speed table / hump at village or school section,0.6,0.0458,197709,Outer Ring Road,12.90882,77.57011
+112,village,1-5,250,60,25,Speed table / hump at village or school section,0.6,0.0458,197709,Outer Ring Road,12.92486,77.55101
+113,village,11-15,247,60,25,Speed table / hump at village or school section,0.6,0.0453,197709,Sumanahalli Flyover,12.99023,77.52032
+114,village,1-12,550,50,25,Speed table / hump at village or school section,0.6,0.0446,197709,SH85,12.98577,77.52279
+115,village,1-10,523,80,25,Speed table / hump at village or school section,0.6,0.0424,197709,SH9,13.11221,77.57961
+116,school,3-7,230,40,25,Speed table / hump at village or school section,0.6,0.0422,197709,NH44,13.04081,77.62356
+117,junction,1-6,313,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0416,68192,NH75,13.0424,77.59233
+118,school,1-4,221,60,25,Speed table / hump at village or school section,0.6,0.0404,197709,NH75,13.04405,77.5559
+119,junction,1-6,303,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0403,68192,NH44,12.92785,77.68067
+120,village,1-4,219,60,25,Speed table / hump at village or school section,0.6,0.0402,197709,NH44,13.0285,77.63168
+121,junction,5-11,300,80,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0399,68192,NH44,13.05922,77.5934
+122,junction,37-42,300,80,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0399,68192,NH44,13.07313,77.59264
+123,junction,3-8,300,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0399,68192,Sumanahalli Flyover,12.98722,77.51937
+124,village,1-4,214,60,25,Speed table / hump at village or school section,0.6,0.0393,197709,Hosur Road,12.92004,77.62083
+125,school,19-22,209,50,25,Speed table / hump at village or school section,0.6,0.0383,197709,Outer Ring Road,12.97383,77.51318
+126,village,3-6,206,50,25,Speed table / hump at village or school section,0.6,0.0378,197709,Outer Ring Road,12.90729,77.57135
+127,village,1-4,205,60,25,Speed table / hump at village or school section,0.6,0.0377,197709,NH44,12.94061,77.69584
+128,village,1-4,201,60,25,Speed table / hump at village or school section,0.6,0.0368,197709,NH75,13.0475,77.57714
+129,school,1-4,200,60,30,Speed table / hump at village or school section,0.6,0.0367,197709,Outer Ring Road,12.92882,77.54527
+130,school,3-6,200,50,25,Speed table / hump at village or school section,0.6,0.0367,197709,Bannerghatta Road,12.90972,77.60007
+131,village,1-4,200,60,25,Speed table / hump at village or school section,0.6,0.0367,197709,NH275,12.91949,77.4918
+132,school,47-50,200,60,30,Speed table / hump at village or school section,0.6,0.0367,197709,NH44,12.89275,77.6376
+133,village,1-4,200,60,25,Speed table / hump at village or school section,0.6,0.0367,197709,NH44,12.9166,77.63114
+134,school,1-4,200,80,30,Speed table / hump at village or school section,0.6,0.0367,197709,NH44,13.0497,77.59287
+135,village,1-4,200,80,25,Speed table / hump at village or school section,0.6,0.0367,197709,NH44,12.91167,77.62614
+136,village,1-4,200,50,25,Speed table / hump at village or school section,0.6,0.0367,197709,Outer Ring Road,12.9064,77.57908
+137,village,3-6,200,60,25,Speed table / hump at village or school section,0.6,0.0367,197709,Outer Ring Road,12.93262,77.54071
+138,school,1-4,193,60,30,Speed table / hump at village or school section,0.6,0.0354,197709,Outer Ring Road,12.92183,77.56059
+139,junction,23-27,262,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0348,68192,NH44,12.99672,77.66872
+140,village,4-7,185,40,25,Speed table / hump at village or school section,0.6,0.0338,197709,NH44,12.92077,77.6642
+141,junction,7-11,250,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0332,68192,NH275,12.92147,77.49364
+142,junction,8-14,250,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0332,68192,NH75,13.04687,77.56865
+143,junction,1-5,250,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0332,68192,NH75,13.04193,77.54778
+144,village,2-5,177,80,25,Speed table / hump at village or school section,0.6,0.0325,197709,NH44,12.91437,77.62433
+145,village,1-8,400,80,25,Speed table / hump at village or school section,0.6,0.0324,197709,SH9,13.10926,77.58041
+146,village,1-4,175,50,25,Speed table / hump at village or school section,0.6,0.0322,197709,Kaderanahali Underpass,12.91334,77.56642
+147,school,9-12,175,40,30,Speed table / hump at village or school section,0.6,0.0321,197709,Mysore Road,12.95993,77.55641
+148,school,36-38,175,60,30,Speed table / hump at village or school section,0.6,0.0321,197709,NH48,13.04314,77.51268
+149,village,6-13,393,50,25,Speed table / hump at village or school section,0.6,0.0318,197709,SH85,12.97864,77.54198
+150,junction,1-6,235,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0312,68192,NH48,13.04101,77.58984
+151,junction,5-9,234,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0310,68192,Hebbal Flyover,13.04641,77.59146
+152,school,4-6,162,30,25,Speed table / hump at village or school section,0.6,0.0296,197709,NH48,13.01853,77.55759
+153,junction,1-4,220,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0292,68192,Outer Ring Road,12.93479,77.53725
+154,school,4-10,357,40,25,Speed table / hump at village or school section,0.6,0.0289,197709,SH85,12.97381,77.54984
+155,village,1-7,351,80,25,Speed table / hump at village or school section,0.6,0.0285,197709,SH9,13.11623,77.57834
+156,school,8-10,155,50,25,Speed table / hump at village or school section,0.6,0.0284,197709,Outer Ring Road,12.9754,77.51373
+157,school,13-19,350,80,30,Speed table / hump at village or school section,0.6,0.0284,197709,SH9,13.12401,77.57495
+158,school,23-29,350,80,25,Speed table / hump at village or school section,0.6,0.0284,197709,SH9,13.11993,77.57688
+159,school,5-7,150,40,30,Speed table / hump at village or school section,0.6,0.0275,197709,Mysore Road,12.95679,77.54958
+160,school,1-3,150,80,30,Speed table / hump at village or school section,0.6,0.0275,197709,NH44,13.05607,77.59334
+161,school,5-7,150,60,25,Speed table / hump at village or school section,0.6,0.0275,197709,NH44,12.91667,77.62976
+162,school,1-3,150,60,30,Speed table / hump at village or school section,0.6,0.0275,197709,NH44,12.89819,77.63445
+163,school,1-3,150,60,25,Speed table / hump at village or school section,0.6,0.0275,197709,NH44,13.02632,77.6378
+164,school,3-5,150,80,25,Speed table / hump at village or school section,0.6,0.0275,197709,NH44,13.12933,77.61426
+165,school,1-3,150,60,25,Speed table / hump at village or school section,0.6,0.0275,197709,NH44,12.92093,77.66597
+166,school,1-3,150,60,25,Speed table / hump at village or school section,0.6,0.0275,197709,NH44,12.90659,77.62932
+167,village,1-3,150,60,25,Speed table / hump at village or school section,0.6,0.0275,197709,NH44,12.93869,77.69473
+168,school,1-3,150,60,30,Speed table / hump at village or school section,0.6,0.0275,197709,NH75,13.02958,77.53911
+169,school,1-3,150,60,25,Speed table / hump at village or school section,0.6,0.0275,197709,Sumanahalli Flyover,12.98109,77.5169
+170,school,1-8,339,50,25,Speed table / hump at village or school section,0.6,0.0275,197709,SH85,12.97658,77.54696
+171,village,1-3,150,40,25,Speed table / hump at village or school section,0.6,0.0274,197709,NH44,12.98971,77.68863
+172,junction,3-6,200,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0266,68192,Bellary Road,13.05938,77.59336
+173,junction,13-17,200,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0266,68192,Mysore Road,12.93783,77.5214
+174,junction,94-97,200,80,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0266,68192,NH44,12.87487,77.6491
+175,junction,18-21,200,80,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0266,68192,NH44,12.86277,77.65888
+176,junction,8-12,200,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0266,68192,NH44,12.9342,77.68967
+177,junction,20-23,200,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0266,68192,NH75,13.04281,77.5875
+178,junction,13-16,200,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0265,68192,Outer Ring Road,12.91668,77.60679
+179,junction,8-11,196,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0260,68192,NH48,13.01473,77.57914
+180,junction,1-5,194,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0258,68192,CNR Rao Underpass,13.01416,77.56602
+181,school,6-8,138,80,25,Speed table / hump at village or school section,0.6,0.0253,197709,NH948,12.85098,77.5223
+182,school,1-3,136,60,30,Speed table / hump at village or school section,0.6,0.0249,197709,NH48,13.0284,77.54074
+183,school,1-3,130,60,30,Speed table / hump at village or school section,0.6,0.0239,197709,NH48,13.01558,77.55522
+184,village,14-16,128,60,25,Speed table / hump at village or school section,0.6,0.0235,197709,NH44,12.9999,77.66344
+185,village,4-6,128,60,25,Speed table / hump at village or school section,0.6,0.0235,197709,NH44,12.99824,77.68259
+186,village,3-4,124,60,25,Speed table / hump at village or school section,0.6,0.0228,197709,Outer Ring Road,12.93608,77.53488
+187,school,1-7,279,60,25,Speed table / hump at village or school section,0.6,0.0226,197709,SH35,12.98468,77.75286
+188,junction,27-29,167,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0222,68192,NH48,13.03254,77.53375
+189,junction,10-12,166,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0220,68192,NH48,13.0406,77.51779
+190,village,1-2,118,50,25,Speed table / hump at village or school section,0.6,0.0217,197709,NH44,13.02649,77.63621
+191,junction,1-3,163,80,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0217,68192,NH44,13.04716,77.59166
+192,school,1-6,264,60,25,Speed table / hump at village or school section,0.6,0.0214,197709,SH35,12.98541,77.75305
+193,village,1-2,117,60,25,Speed table / hump at village or school section,0.6,0.0214,197709,NH44,13.03884,77.62542
+194,junction,1-4,160,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0213,68192,NH44,13.00032,77.67971
+195,curve,1-3,150,60,40,In-lane curve warning pavement markings (arrow/SLOW legend before curve),0.693,0.0211,32472,NH48,13.04874,77.49761
+196,village,5-9,260,40,25,Speed table / hump at village or school section,0.6,0.0211,197709,SH39,13.05797,77.50714
+197,school,3-4,115,50,30,Speed table / hump at village or school section,0.6,0.0210,197709,NH44,13.01966,77.65424
+198,village,1-5,250,50,25,Speed table / hump at village or school section,0.6,0.0203,197709,SH35C,12.91224,77.68146
+199,school,1-5,250,50,30,Speed table / hump at village or school section,0.6,0.0203,197709,SH85,12.97979,77.53898
+200,village,11-12,109,40,25,Speed table / hump at village or school section,0.6,0.0201,197709,Silkboard Double Decker Flyover,12.91895,77.6216
+201,junction,22-24,150,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0199,68192,NH44,12.90277,77.63144
+202,junction,27-30,150,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0199,68192,NH44,12.90085,77.63262
+203,junction,26-28,150,80,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0199,68192,NH44,12.86029,77.66086
+204,junction,7-9,150,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0199,68192,NH44,12.91959,77.64282
+205,junction,2-5,150,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0199,68192,NH44,12.93636,77.69202
+206,junction,7-9,150,80,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0199,68192,NH44,13.12778,77.61365
+207,junction,1-4,150,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0199,68192,NH44,13.04116,77.621
+208,junction,1-3,150,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0199,68192,NH48,13.03752,77.52299
+209,junction,16-18,150,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0199,68192,NH48,13.02454,77.54786
+210,junction,10-12,150,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0199,68192,Outer Ring Road,12.91634,77.61651
+211,junction,8-10,150,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0199,68192,Outer Ring Road,12.91833,77.56427
+212,school,1-2,109,80,25,Speed table / hump at village or school section,0.6,0.0199,197709,NH948,12.84931,77.52228
+213,junction,2-5,149,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0198,68192,NH275,12.89816,77.46261
+214,village,30-34,243,80,25,Speed table / hump at village or school section,0.6,0.0197,197709,SH9,13.11744,77.57794
+215,school,13-17,243,60,25,Speed table / hump at village or school section,0.6,0.0197,197709,SH35,12.99367,77.75745
+216,school,7-11,240,80,30,Speed table / hump at village or school section,0.6,0.0194,197709,SH9,13.09397,77.59422
+217,junction,10-13,146,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0194,68192,NH48,13.01422,77.56752
+218,village,1-2,105,60,25,Speed table / hump at village or school section,0.6,0.0192,197709,Silk Board Flyover,12.91918,77.62144
+219,junction,33-36,143,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0190,68192,Bellary Road,13.0724,77.59264
+220,village,1-2,100,40,25,Speed table / hump at village or school section,0.6,0.0183,197709,Chord Road Flyover,12.95297,77.53763
+221,village,1-2,100,60,25,Speed table / hump at village or school section,0.6,0.0183,197709,NH44,12.91088,77.62647
+222,school,21-22,100,80,30,Speed table / hump at village or school section,0.6,0.0183,197709,NH44,13.12206,77.61094
+223,village,1-2,100,60,25,Speed table / hump at village or school section,0.6,0.0183,197709,NH44,12.94198,77.69669
+224,village,1-2,100,60,25,Speed table / hump at village or school section,0.6,0.0183,197709,NH44,12.92447,77.6491
+225,village,1-2,100,40,25,Speed table / hump at village or school section,0.6,0.0183,197709,NH44,13.03981,77.62447
+226,school,2-3,100,80,30,Speed table / hump at village or school section,0.6,0.0183,197709,NH44,12.9157,77.62339
+227,village,1-2,100,50,25,Speed table / hump at village or school section,0.6,0.0183,197709,NH44,13.02005,77.65334
+228,school,1-2,100,60,30,Speed table / hump at village or school section,0.6,0.0183,197709,NH44,12.93018,77.68536
+229,school,7-8,100,60,25,Speed table / hump at village or school section,0.6,0.0183,197709,NH48,13.01906,77.55316
+230,school,1-2,100,60,25,Speed table / hump at village or school section,0.6,0.0183,197709,NH48,13.01839,77.55346
+231,school,1-2,100,60,30,Speed table / hump at village or school section,0.6,0.0183,197709,NH48,13.0165,77.55636
+232,school,6-7,100,60,30,Speed table / hump at village or school section,0.6,0.0183,197709,NH75,13.03032,77.54031
+233,school,13-14,100,50,30,Speed table / hump at village or school section,0.6,0.0183,197709,Outer Ring Road,12.97073,77.51267
+234,school,1-2,100,50,30,Speed table / hump at village or school section,0.6,0.0183,197709,Outer Ring Road,13.02969,77.53686
+235,school,5-6,100,50,25,Speed table / hump at village or school section,0.6,0.0183,197709,Outer Ring Road,12.90642,77.57769
+236,school,1-2,100,60,25,Speed table / hump at village or school section,0.6,0.0183,197709,Outer Ring Road,12.93182,77.54182
+237,school,1-2,100,50,30,Speed table / hump at village or school section,0.6,0.0183,197709,Outer Ring Road,12.90656,77.57246
+238,village,4-5,100,60,25,Speed table / hump at village or school section,0.6,0.0183,197709,Sumanahalli Flyover,12.97999,77.51611
+239,village,3-34,1550,40,25,Speed table / hump at village or school section,0.6,0.0169,197709,Vidyaranyapura Road,13.0722,77.55636
+240,school,1-4,200,40,25,Speed table / hump at village or school section,0.6,0.0162,197709,SH39,13.05977,77.507
+241,junction,8-9,120,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0159,68192,Outer Ring Road,12.92344,77.55476
+242,school,14-15,82,60,30,Speed table / hump at village or school section,0.6,0.0151,197709,NH275,12.90858,77.4773
+243,school,7-8,81,50,25,Speed table / hump at village or school section,0.6,0.0148,197709,Sumanahalli Flyover,12.9819,77.51748
+244,village,2-5,181,50,25,Speed table / hump at village or school section,0.6,0.0147,197709,SH85,12.97812,77.54422
+245,junction,1-2,110,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0146,68192,Outer Ring Road,12.9238,77.55361
+246,village,1-4,175,50,25,Speed table / hump at village or school section,0.6,0.0142,197709,SH35C,12.91309,77.67982
+247,curve,18-19,100,60,40,In-lane curve warning pavement markings (arrow/SLOW legend before curve),0.693,0.0141,32472,Mysore Road,12.93692,77.52039
+248,curve,3-4,100,60,40,In-lane curve warning pavement markings (arrow/SLOW legend before curve),0.693,0.0141,32472,NH275,12.90222,77.46903
+249,curve,6-7,100,60,45,In-lane curve warning pavement markings (arrow/SLOW legend before curve),0.693,0.0141,32472,NH44,13.0003,77.67615
+250,curve,3-4,100,60,40,In-lane curve warning pavement markings (arrow/SLOW legend before curve),0.693,0.0141,32472,NH44,13.00008,77.67659
+251,curve,4-5,100,60,15,In-lane curve warning pavement markings (arrow/SLOW legend before curve),0.693,0.0141,32472,NH75,13.02943,77.54014
+252,curve,2-3,100,60,35,In-lane curve warning pavement markings (arrow/SLOW legend before curve),0.693,0.0141,32472,Outer Ring Road,12.92022,77.5624
+253,school,5-6,75,60,30,Speed table / hump at village or school section,0.6,0.0138,197709,NH44,13.04121,77.62227
+254,junction,28-33,233,100,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0137,68192,SH9,13.10063,77.58815
+255,junction,28-29,100,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0133,68192,Bellary Road,13.07015,77.59278
+256,junction,4-5,100,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0133,68192,CNR Rao Underpass,13.01402,77.56578
+257,junction,10-11,100,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0133,68192,NH275,12.90762,77.47584
+258,junction,32-33,100,80,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0133,68192,NH44,13.06999,77.59284
+259,junction,58-59,100,80,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0133,68192,NH44,13.08165,77.5932
+260,junction,68-69,100,80,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0133,68192,NH44,13.08591,77.59462
+261,junction,54-55,100,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0133,68192,NH44,12.89044,77.63903
+262,junction,27-28,100,80,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0133,68192,NH44,13.10333,77.60039
+263,junction,8-9,100,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0133,68192,NH44,12.92289,77.66981
+264,junction,15-16,100,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0133,68192,NH44,12.93266,77.68799
+265,junction,4-5,100,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0133,68192,NH44,12.94812,77.69907
+266,junction,11-12,100,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0133,68192,NH44,12.99856,77.66356
+267,junction,8-9,100,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0133,68192,NH44,12.94485,77.69798
+268,junction,4-5,100,80,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0133,68192,NH44,12.91651,77.62299
+269,junction,10-11,100,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0133,68192,NH48,13.04734,77.50151
+270,junction,15-16,100,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0133,68192,NH48,13.04657,77.50368
+271,junction,18-19,100,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0133,68192,NH48,13.03459,77.53018
+272,junction,5-6,100,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0133,68192,NH48,13.0182,77.5534
+273,junction,1-2,100,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0133,68192,NH48,13.01739,77.58388
+274,junction,11-12,100,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0133,68192,NH75,13.03253,77.54071
+275,junction,4-5,100,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0133,68192,Outer Ring Road,12.91973,77.56316
+276,junction,1-2,100,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0133,68192,Outer Ring Road,12.9356,77.53578
+277,village,20-20,70,50,25,Speed table / hump at village or school section,0.6,0.0128,197709,Outer Ring Road,13.01104,77.52816
+278,junction,3-4,96,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0128,68192,NH44,12.92972,77.68459
+279,school,14-14,70,40,30,Speed table / hump at village or school section,0.6,0.0128,197709,NH275,12.89754,77.46236
+280,junction,19-20,92,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0122,68192,NH44,12.91739,77.62349
+281,school,6-8,148,50,30,Speed table / hump at village or school section,0.6,0.0120,197709,SH35C,12.9114,77.68309
+282,school,5-5,65,80,25,Speed table / hump at village or school section,0.6,0.0120,197709,NH44,12.91084,77.62665
+283,school,15-15,64,60,30,Speed table / hump at village or school section,0.6,0.0118,197709,NH44,13.0188,77.65603
+284,junction,5-9,200,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0118,68192,SH35,12.99107,77.75572
+285,junction,1-5,200,80,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0118,68192,SH9,13.08679,77.59374
+286,village,13-13,63,60,25,Speed table / hump at village or school section,0.6,0.0115,197709,Outer Ring Road,12.91643,77.61553
+287,school,23-23,62,60,25,Speed table / hump at village or school section,0.6,0.0114,197709,Sarjapur Road,12.92457,77.65018
+288,junction,22-23,84,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0111,68192,Mysore Road,12.93638,77.51872
+289,junction,5-6,78,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0104,68192,NH44,12.9375,77.69349
+290,village,1-19,950,50,25,Speed table / hump at village or school section,0.6,0.0103,197709,New BEL Road,13.03297,77.56929
+291,school,19-19,56,60,25,Speed table / hump at village or school section,0.6,0.0102,197709,27th Main Road,12.92416,77.65176
+292,junction,8-9,77,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0102,68192,NH48,13.03978,77.51851
+293,village,9-9,56,40,25,Speed table / hump at village or school section,0.6,0.0102,197709,Silk Board Flyover,12.91534,77.62392
+294,junction,17-17,75,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0099,68192,Hebbal Service Road towards Bengaluru,13.07416,77.59278
+295,junction,11-11,75,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0099,68192,NH44,12.90301,77.63148
+296,school,8-8,54,80,25,Speed table / hump at village or school section,0.6,0.0098,197709,NH44,13.13098,77.61504
+297,school,29-46,900,40,25,Speed table / hump at village or school section,0.6,0.0098,197709,Begur Road,12.89087,77.62584
+298,village,7-24,900,40,25,Speed table / hump at village or school section,0.6,0.0098,197709,Mount Joy Road,12.93899,77.56372
+299,curve,21-21,69,80,70,In-lane curve warning pavement markings (arrow/SLOW legend before curve),0.693,0.0098,32472,Bellary Road,13.04828,77.59244
+300,junction,18-18,73,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0097,68192,way964981234,13.08155,77.5931
+301,school,25-25,52,80,25,Speed table / hump at village or school section,0.6,0.0096,197709,NH44,13.12083,77.61035
+302,curve,13-15,150,50,40,In-lane curve warning pavement markings (arrow/SLOW legend before curve),0.693,0.0093,32472,SH85,12.98593,77.52599
+303,village,8-8,50,40,25,Speed table / hump at village or school section,0.6,0.0092,197709,Chord Road Flyover,12.95303,77.53977
+304,school,1-1,50,60,25,Speed table / hump at village or school section,0.6,0.0092,197709,Kengeri Flyover,12.90969,77.48023
+305,village,1-1,50,60,25,Speed table / hump at village or school section,0.6,0.0092,197709,NH275,12.91752,77.49064
+306,school,2-2,50,40,25,Speed table / hump at village or school section,0.6,0.0092,197709,NH275,12.90061,77.46703
+307,school,1-1,50,60,30,Speed table / hump at village or school section,0.6,0.0092,197709,NH275,12.89763,77.46187
+308,school,4-4,50,40,25,Speed table / hump at village or school section,0.6,0.0092,197709,NH44,13.03074,77.63065
+309,school,1-1,50,60,25,Speed table / hump at village or school section,0.6,0.0092,197709,NH44,12.99332,77.68583
+310,school,1-1,50,60,25,Speed table / hump at village or school section,0.6,0.0092,197709,NH44,12.91592,77.63733
+311,village,1-1,50,80,25,Speed table / hump at village or school section,0.6,0.0092,197709,NH44,12.91492,77.62385
+312,school,1-1,50,80,30,Speed table / hump at village or school section,0.6,0.0092,197709,NH44,12.91322,77.62504
+313,school,17-17,50,60,25,Speed table / hump at village or school section,0.6,0.0092,197709,NH48,13.03489,77.52931
+314,school,2-2,50,60,25,Speed table / hump at village or school section,0.6,0.0092,197709,Outer Ring Road,12.91664,77.60953
+315,school,6-6,50,60,30,Speed table / hump at village or school section,0.6,0.0092,197709,Outer Ring Road,12.92432,77.55228
+316,village,1-1,50,40,25,Speed table / hump at village or school section,0.6,0.0092,197709,Silk Board Flyover,12.91847,77.62206
+317,school,8-8,50,40,30,Speed table / hump at village or school section,0.6,0.0092,197709,Silk Board Flyover,12.91575,77.62368
+318,school,1-1,50,30,25,Speed table / hump at village or school section,0.6,0.0092,197709,Tumkur Road,13.01874,77.55793
+319,village,10-10,49,60,25,Speed table / hump at village or school section,0.6,0.0091,197709,NH44,12.97303,77.69859
+320,junction,10-12,150,80,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0088,68192,SH9,13.12597,77.57382
+321,village,6-22,800,40,25,Speed table / hump at village or school section,0.6,0.0087,197709,GKVK Road,13.08692,77.56214
+322,junction,3-3,65,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0087,68192,CNR Rao Underpass,13.0132,77.56726
+323,curve,19-19,61,60,50,In-lane curve warning pavement markings (arrow/SLOW legend before curve),0.693,0.0086,32472,NH44,13.00007,77.68118
+324,junction,9-9,64,100,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0085,68192,way1348422921,12.90089,77.46691
+325,village,16-30,750,50,25,Speed table / hump at village or school section,0.6,0.0082,197709,Yelahanka Road,13.09772,77.56694
+326,village,6-6,45,60,25,Speed table / hump at village or school section,0.6,0.0082,197709,NH48,13.02846,77.58603
+327,junction,8-8,60,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0080,68192,NH75,13.04369,77.55748
+328,junction,81-81,57,80,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0076,68192,NH44,13.09097,77.59662
+329,curve,4-4,51,50,35,In-lane curve warning pavement markings (arrow/SLOW legend before curve),0.693,0.0072,32472,way1095119407,13.02465,77.5338
+330,school,1-14,650,40,25,Speed table / hump at village or school section,0.6,0.0071,197709,19th Main Road,12.91541,77.64478
+331,village,1-13,650,50,25,Speed table / hump at village or school section,0.6,0.0071,197709,Hennur Bagalur Road,13.05737,77.64852
+332,village,20-32,650,40,25,Speed table / hump at village or school section,0.6,0.0071,197709,Ragigudda-Silk Board Integrated Flyover,12.91655,77.61274
+333,curve,1-1,50,60,25,In-lane curve warning pavement markings (arrow/SLOW legend before curve),0.693,0.0070,32472,Bellary Road,13.05759,77.59329
+334,curve,1-1,50,80,35,In-lane curve warning pavement markings (arrow/SLOW legend before curve),0.693,0.0070,32472,Bellary Road,13.05714,77.59359
+335,curve,12-12,50,60,40,In-lane curve warning pavement markings (arrow/SLOW legend before curve),0.693,0.0070,32472,Mysore Road,12.93892,77.52286
+336,curve,5-5,50,60,45,In-lane curve warning pavement markings (arrow/SLOW legend before curve),0.693,0.0070,32472,NH275,12.90671,77.47326
+337,curve,1-1,50,60,50,In-lane curve warning pavement markings (arrow/SLOW legend before curve),0.693,0.0070,32472,NH275,12.91246,77.48517
+338,curve,4-4,50,60,50,In-lane curve warning pavement markings (arrow/SLOW legend before curve),0.693,0.0070,32472,NH275,12.91652,77.48971
+339,curve,8-8,50,60,55,In-lane curve warning pavement markings (arrow/SLOW legend before curve),0.693,0.0070,32472,NH275,12.91549,77.4882
+340,curve,12-12,50,60,30,In-lane curve warning pavement markings (arrow/SLOW legend before curve),0.693,0.0070,32472,NH275,12.91429,77.48684
+341,curve,4-4,50,60,50,In-lane curve warning pavement markings (arrow/SLOW legend before curve),0.693,0.0070,32472,NH44,12.99553,77.66543
+342,curve,1-1,50,60,20,In-lane curve warning pavement markings (arrow/SLOW legend before curve),0.693,0.0070,32472,NH48,13.02896,77.53967
+343,curve,27-27,50,60,50,In-lane curve warning pavement markings (arrow/SLOW legend before curve),0.693,0.0070,32472,NH75,13.04297,77.58976
+344,village,11-23,636,40,25,Speed table / hump at village or school section,0.6,0.0069,197709,Ragigudda-Silk Board Integrated Flyover,12.91695,77.59106
+345,village,1-12,618,40,25,Speed table / hump at village or school section,0.6,0.0067,197709,Richmond Road,12.96574,77.60372
+346,junction,2-2,50,80,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,Bellary Road,13.0567,77.59364
+347,junction,1-1,50,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,Hebbal Flyover,13.04379,77.59085
+348,junction,16-16,50,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,NH275,12.92305,77.49641
+349,junction,1-1,50,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,NH275,12.90564,77.47177
+350,junction,4-4,50,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,NH275,12.90645,77.47288
+351,junction,1-1,50,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,NH275,12.90145,77.4679
+352,junction,8-8,50,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,NH44,12.90855,77.62787
+353,junction,51-51,50,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,NH44,12.89198,77.63808
+354,junction,78-78,50,80,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,NH44,12.88157,77.64449
+355,junction,1-1,50,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,NH44,13.0004,77.67889
+356,junction,4-4,50,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,NH44,13.0004,77.67751
+357,junction,15-15,50,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,NH44,12.92203,77.64486
+358,junction,2-2,50,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,NH44,13.00027,77.67746
+359,junction,5-5,50,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,NH44,12.99987,77.67619
+360,junction,18-18,50,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,NH44,12.99971,77.68152
+361,junction,4-4,50,80,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,NH44,13.1155,77.60728
+362,junction,8-8,50,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,NH44,12.94945,77.69934
+363,junction,1-1,50,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,NH44,13.04263,77.61129
+364,junction,23-23,50,80,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,NH44,13.12166,77.61075
+365,junction,11-11,50,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,NH44,13.01805,77.65777
+366,junction,14-14,50,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,NH44,13.0186,77.65651
+367,junction,2-2,50,80,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,NH44,13.12852,77.61387
+368,junction,1-1,50,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,NH44,12.99979,77.68165
+369,junction,19-19,50,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,NH48,13.02296,77.55027
+370,junction,10-10,50,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,NH48,13.02612,77.54506
+371,junction,1-1,50,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,NH48,13.01458,77.57212
+372,junction,1-1,50,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,NH48,13.03805,77.52162
+373,junction,1-1,50,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,NH75,13.0436,77.56075
+374,junction,1-1,50,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,Outer Ring Road,12.91666,77.60907
+375,junction,1-1,50,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,Outer Ring Road,12.92098,77.56195
+376,junction,7-7,50,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,Outer Ring Road,12.93316,77.53997
+377,junction,4-4,50,80,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,Silkboard Double Decker Flyover,12.91632,77.62353
+378,junction,1-1,50,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,way964981234,13.07382,77.59256
+379,junction,5-5,50,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,way964981234,13.07562,77.5926
+380,school,52-63,607,50,25,Speed table / hump at village or school section,0.6,0.0066,197709,Yelahanka Road,13.0885,77.55579
+381,junction,1-3,112,80,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,SH9,13.0897,77.59397
+382,village,1-12,600,30,25,Speed table / hump at village or school section,0.6,0.0065,197709,Hanumantha Nagar Main Road / 50 Feet Road,12.94172,77.56209
+383,village,1-12,584,30,25,Speed table / hump at village or school section,0.6,0.0064,197709,Race Course Road,12.98376,77.58461
+384,junction,3-3,47,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0062,68192,NH48,13.01797,77.55357
+385,village,2-12,550,40,25,Speed table / hump at village or school section,0.6,0.0060,197709,16th B Cross Road,13.09672,77.57843
+386,school,52-62,550,40,25,Speed table / hump at village or school section,0.6,0.0060,197709,Begur Road,12.88243,77.62478
+387,village,5-16,550,50,25,Speed table / hump at village or school section,0.6,0.0060,197709,Hennur Bagalur Road,13.04817,77.64525
+388,village,7-17,550,50,25,Speed table / hump at village or school section,0.6,0.0060,197709,Margosa Road,13.00272,77.56931
+389,village,1-11,550,40,25,Speed table / hump at village or school section,0.6,0.0060,197709,Richmond Road,12.96974,77.61643
+390,village,17-27,550,50,25,Speed table / hump at village or school section,0.6,0.0060,197709,Sarjapura Road,12.90754,77.69462
+391,school,2-12,550,60,25,Speed table / hump at village or school section,0.6,0.0060,197709,Siddapura Road,12.94594,77.58692
+392,junction,56-56,44,80,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0059,68192,NH44,13.09128,77.59681
+393,junction,1-2,100,80,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0059,68192,SH9,13.09083,77.59404
+394,junction,5-6,100,80,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0059,68192,SH9,13.09262,77.59413
+395,junction,10-11,100,80,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0059,68192,SH9,13.1068,77.58147
+396,junction,8-9,100,80,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0059,68192,SH9,13.08455,77.59358
+397,village,18-27,513,50,25,Speed table / hump at village or school section,0.6,0.0056,197709,GKVK Road,13.06927,77.58487
+398,village,1-10,503,40,25,Speed table / hump at village or school section,0.6,0.0055,197709,Vidyaranyapura Main Road,13.08504,77.55805
+399,school,2-11,500,40,25,Speed table / hump at village or school section,0.6,0.0054,197709,14th Main Road,12.91904,77.6383
+400,village,19-28,500,40,25,Speed table / hump at village or school section,0.6,0.0054,197709,Begur Road,12.8971,77.62621
+401,school,15-24,500,40,25,Speed table / hump at village or school section,0.6,0.0054,197709,Kodigehalli Road,13.0658,77.57066
+402,school,1-10,500,40,25,Speed table / hump at village or school section,0.6,0.0054,197709,Ragigudda-Silk Board Integrated Flyover,12.91686,77.59613
+403,village,33-42,500,50,25,Speed table / hump at village or school section,0.6,0.0054,197709,Yelahanka Road,13.09516,77.56162
+404,village,4-13,499,40,25,Speed table / hump at village or school section,0.6,0.0054,197709,Old Mysuru Road,12.98186,77.56626
+405,school,1-10,497,60,30,Speed table / hump at village or school section,0.6,0.0054,197709,8th Road,12.98255,77.72794
+406,village,2-11,496,60,25,Speed table / hump at village or school section,0.6,0.0054,197709,2nd Road,12.97674,77.72472
+407,village,13-22,478,60,25,Speed table / hump at village or school section,0.6,0.0052,197709,Siddapura Road,12.9477,77.59143
+408,school,1-9,450,50,30,Speed table / hump at village or school section,0.6,0.0049,197709,Doctor M H Marigowda Road,12.9396,77.59778
+409,village,4-12,450,45,25,Speed table / hump at village or school section,0.6,0.0049,197709,Mangammapalaya Road,12.90671,77.63297
+410,village,2-10,450,50,25,Speed table / hump at village or school section,0.6,0.0049,197709,Yelahanka Road,13.09885,77.57467
+411,school,11-19,444,50,25,Speed table / hump at village or school section,0.6,0.0048,197709,Sarjapura Road,12.91786,77.67163
+412,junction,10-10,36,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0048,68192,NH75,13.0326,77.5408
+413,school,1-9,439,40,25,Speed table / hump at village or school section,0.6,0.0048,197709,19th Main Road,12.90666,77.64443
+414,junction,3-3,35,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0047,68192,NH75,13.04375,77.56149
+415,village,4-11,415,40,25,Speed table / hump at village or school section,0.6,0.0045,197709,Patalamma Temple Road,12.93431,77.58257
+416,village,2-9,400,40,25,Speed table / hump at village or school section,0.6,0.0044,197709,CBI Road,13.02638,77.58822
+417,school,1-8,400,50,25,Speed table / hump at village or school section,0.6,0.0044,197709,Doctor M H Marigowda Road,12.93584,77.60789
+418,village,1-8,400,50,25,Speed table / hump at village or school section,0.6,0.0044,197709,Doctor M H Marigowda Road,12.9331,77.61182
+419,village,47-54,400,40,25,Speed table / hump at village or school section,0.6,0.0044,197709,GKVK Road,13.07535,77.56796
+420,village,1-8,400,30,25,Speed table / hump at village or school section,0.6,0.0044,197709,Inner Ring Road,12.95606,77.64146
+421,village,17-24,400,40,25,Speed table / hump at village or school section,0.6,0.0044,197709,Namjoshi Road,12.9631,77.68189
+422,village,1-8,384,60,25,Speed table / hump at village or school section,0.6,0.0042,197709,2nd Road,12.97799,77.71211
+423,junction,28-28,31,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0042,68192,NH75,13.04304,77.59013
+424,village,2-2,50,60,25,Speed table / hump at village or school section,0.6,0.0041,197709,SH35,12.98593,77.75338
+425,village,34-34,50,50,25,Speed table / hump at village or school section,0.6,0.0041,197709,SH85,12.98184,77.53358
+426,school,1-1,50,40,30,Speed table / hump at village or school section,0.6,0.0041,197709,SH85,12.9748,77.55221
+427,school,1-1,50,50,30,Speed table / hump at village or school section,0.6,0.0041,197709,SH85,12.97759,77.54549
+428,village,15-15,50,80,25,Speed table / hump at village or school section,0.6,0.0041,197709,SH9,13.10543,77.58267
+429,school,10-10,50,80,25,Speed table / hump at village or school section,0.6,0.0041,197709,SH9,13.0841,77.59355
+430,village,1-7,368,30,25,Speed table / hump at village or school section,0.6,0.0040,197709,Commissariat Road,12.96865,77.61078
+431,village,1-8,363,40,25,Speed table / hump at village or school section,0.6,0.0039,197709,Richmond Road,12.96828,77.6127
+432,village,2-8,358,30,25,Speed table / hump at village or school section,0.6,0.0039,197709,Mahatma Gandhi Road,12.9732,77.61595
+433,village,1-7,356,40,25,Speed table / hump at village or school section,0.6,0.0039,197709,14th Main Road,12.91391,77.63817
+434,school,1-8,350,30,25,Speed table / hump at village or school section,0.6,0.0038,197709,Begur Road,12.90587,77.62778
+435,school,6-12,350,30,25,Speed table / hump at village or school section,0.6,0.0038,197709,Cottonpete Main Road,12.97274,77.57029
+436,school,17-23,350,50,25,Speed table / hump at village or school section,0.6,0.0038,197709,Hennur Bagalur Road,13.04458,77.6435
+437,school,7-13,350,30,25,Speed table / hump at village or school section,0.6,0.0038,197709,Hosur Road,12.9612,77.60663
+438,village,4-10,350,50,25,Speed table / hump at village or school section,0.6,0.0038,197709,Sarjapura Road,12.91921,77.66822
+439,curve,56-65,450,40,20,In-lane curve warning pavement markings (arrow/SLOW legend before curve),0.693,0.0038,32472,GKVK Road,13.07389,77.57151
+440,village,1-7,345,30,25,Speed table / hump at village or school section,0.6,0.0038,197709,Richmond Circle Flyover,12.96104,77.59411
+441,junction,8-8,28,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0037,68192,Outer Ring Road,12.92406,77.55306
+442,school,1-7,336,40,25,Speed table / hump at village or school section,0.6,0.0037,197709,Cunningham Road,12.98578,77.59601
+443,village,18-24,331,60,25,Speed table / hump at village or school section,0.6,0.0036,197709,Hosur Road,12.93569,77.61169
+444,village,37-43,329,40,25,Speed table / hump at village or school section,0.6,0.0036,197709,Vidyaranyapura Road,13.0815,77.5597
+445,village,7-12,321,30,25,Speed table / hump at village or school section,0.6,0.0035,197709,Banaswadi Main Road,13.01552,77.64992
+446,village,1-6,317,60,25,Speed table / hump at village or school section,0.6,0.0034,197709,Hosur Road,12.92263,77.61931
+447,school,13-18,300,40,25,Speed table / hump at village or school section,0.6,0.0033,197709,Begur Road,12.9006,77.62705
+448,school,65-71,300,40,30,Speed table / hump at village or school section,0.6,0.0033,197709,Begur Road,12.87746,77.62565
+449,village,10-15,300,50,25,Speed table / hump at village or school section,0.6,0.0033,197709,Doctor M H Marigowda Road,12.94314,77.59724
+450,village,6-11,300,40,25,Speed table / hump at village or school section,0.6,0.0033,197709,GKVK Road,13.06805,77.57977
+451,school,12-17,300,40,25,Speed table / hump at village or school section,0.6,0.0033,197709,GKVK Road,13.06727,77.5818
+452,school,1-6,300,40,25,Speed table / hump at village or school section,0.6,0.0033,197709,Hoodi Main Road,12.98646,77.70864
+453,village,1-6,300,60,25,Speed table / hump at village or school section,0.6,0.0033,197709,Hosur Road,12.94249,77.60811
+454,village,1-6,300,30,25,Speed table / hump at village or school section,0.6,0.0033,197709,Hosur Road,12.96389,77.60678
+455,school,1-6,300,50,25,Speed table / hump at village or school section,0.6,0.0033,197709,Margosa Road,13.00631,77.56922
+456,school,18-23,300,50,25,Speed table / hump at village or school section,0.6,0.0033,197709,Margosa Road,12.99867,77.56941
+457,village,29-34,300,40,25,Speed table / hump at village or school section,0.6,0.0033,197709,Namjoshi Road,12.96775,77.68262
+458,school,5-10,300,40,25,Speed table / hump at village or school section,0.6,0.0033,197709,Ragigudda-Silk Board Integrated Flyover,12.91673,77.60444
+459,village,1-7,300,30,25,Speed table / hump at village or school section,0.6,0.0033,197709,Richmond Circle Flyover,12.96489,77.59738
+460,village,1-6,300,30,25,Speed table / hump at village or school section,0.6,0.0033,197709,Richmond Circle Flyover,12.96502,77.59693
+461,village,1-6,300,40,25,Speed table / hump at village or school section,0.6,0.0033,197709,T. Mariyappa Road,12.94001,77.5852
+462,village,1-6,300,50,25,Speed table / hump at village or school section,0.6,0.0033,197709,Sarjapura Road,12.91277,77.68019
+463,village,3-8,294,50,25,Speed table / hump at village or school section,0.6,0.0032,197709,Doctor M H Marigowda Road,12.9478,77.59394
+464,school,14-19,289,40,25,Speed table / hump at village or school section,0.6,0.0031,197709,Residency Road,12.97148,77.6061
+465,school,5-10,289,50,25,Speed table / hump at village or school section,0.6,0.0031,197709,Sarjapura Road,12.91583,77.6739
+466,curve,3-3,50,60,20,In-lane curve warning pavement markings (arrow/SLOW legend before curve),0.693,0.0031,32472,SH35,12.98499,77.75288
+467,village,1-6,279,50,25,Speed table / hump at village or school section,0.6,0.0030,197709,Sarjapura Road,12.92094,77.66334
+468,school,4-8,274,50,30,Speed table / hump at village or school section,0.6,0.0030,197709,Dairy Circle Flyover,12.93739,77.60029
+469,village,1-5,270,40,25,Speed table / hump at village or school section,0.6,0.0029,197709,Richmond Road,12.96509,77.59835
+470,junction,1-1,50,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0029,68192,SH35,12.9883,77.75424
+471,junction,12-12,50,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0029,68192,SH35,12.99253,77.7568
+472,junction,1-1,50,80,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0029,68192,SH9,13.12988,77.57153
+473,junction,20-20,50,80,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0029,68192,SH9,13.12242,77.57582
+474,junction,1-1,50,100,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0029,68192,SH9,13.09996,77.5892
+475,village,1-6,269,60,25,Speed table / hump at village or school section,0.6,0.0029,197709,Hosur Road,12.93298,77.61317
+476,school,1-5,267,50,30,Speed table / hump at village or school section,0.6,0.0029,197709,New BEL Road,13.03808,77.56514
+477,village,1-5,265,30,25,Speed table / hump at village or school section,0.6,0.0029,197709,Richmond Circle Flyover,12.9622,77.59347
+478,school,6-10,264,40,25,Speed table / hump at village or school section,0.6,0.0029,197709,Hosa Road,12.87065,77.65925
+479,village,1-5,251,40,25,Speed table / hump at village or school section,0.6,0.0027,197709,way1458899350,12.91679,77.59982
+480,school,7-11,250,40,25,Speed table / hump at village or school section,0.6,0.0027,197709,CQAL Road,13.01359,77.59361
+481,village,2-6,250,40,25,Speed table / hump at village or school section,0.6,0.0027,197709,Kodigehalli Road,13.07221,77.56738
+482,school,13-17,250,45,25,Speed table / hump at village or school section,0.6,0.0027,197709,Mangammapalaya Road,12.90697,77.63603
+483,school,1-6,250,40,25,Speed table / hump at village or school section,0.6,0.0027,197709,Mount Joy Road,12.9435,77.56626
+484,school,35-39,250,40,25,Speed table / hump at village or school section,0.6,0.0027,197709,Namjoshi Road,12.96993,77.68222
+485,school,1-6,250,50,25,Speed table / hump at village or school section,0.6,0.0027,197709,New BEL Road,13.01627,77.57273
+486,village,1-5,250,40,25,Speed table / hump at village or school section,0.6,0.0027,197709,Outer Ring Road,12.92434,77.64846
+487,village,1-5,250,40,25,Speed table / hump at village or school section,0.6,0.0027,197709,Ramp A,12.91737,77.6209
+488,school,7-11,244,40,25,Speed table / hump at village or school section,0.6,0.0027,197709,T. Mariyappa Road,12.93776,77.58516
+489,school,14-18,240,60,30,Speed table / hump at village or school section,0.6,0.0026,197709,Kundalahalli Main Road,12.97925,77.70919
+490,school,1-5,235,40,30,Speed table / hump at village or school section,0.6,0.0026,197709,way1134272296,12.98733,77.7325
+491,village,13-17,231,40,25,Speed table / hump at village or school section,0.6,0.0025,197709,14th Main Road,12.92246,77.63928
+492,village,1-4,225,50,25,Speed table / hump at village or school section,0.6,0.0024,197709,Sarjapura Road,12.91391,77.67793
+493,village,1-4,223,30,25,Speed table / hump at village or school section,0.6,0.0024,197709,HAL Old Airport Road,12.96122,77.63712
+494,school,2-5,222,40,30,Speed table / hump at village or school section,0.6,0.0024,197709,Mother Dairy Circle Flyover,13.09947,77.57712
+495,school,1-4,219,40,30,Speed table / hump at village or school section,0.6,0.0024,197709,way737176784,12.98727,77.73233
+496,junction,9-16,300,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0024,68192,Hosur Road,12.93848,77.61019
+497,village,4-7,212,40,25,Speed table / hump at village or school section,0.6,0.0023,197709,Cunningham Road,12.98909,77.59338
+498,village,1-4,212,40,25,Speed table / hump at village or school section,0.6,0.0023,197709,T. Mariyappa Road,12.94243,77.58523
+499,village,1-4,200,60,25,Speed table / hump at village or school section,0.6,0.0022,197709,Hosur Road,12.93052,77.6144
+500,village,1-4,200,60,25,Speed table / hump at village or school section,0.6,0.0022,197709,2nd Road,12.97682,77.72275
+501,village,1-4,200,60,25,Speed table / hump at village or school section,0.6,0.0022,197709,Brigade Road,12.96731,77.60645
+502,village,1-4,200,40,25,Speed table / hump at village or school section,0.6,0.0022,197709,CQAL Road,13.01544,77.59195
+503,village,1-4,200,40,25,Speed table / hump at village or school section,0.6,0.0022,197709,Chord Road Flyover,12.95338,77.5375
+504,school,1-4,200,30,25,Speed table / hump at village or school section,0.6,0.0022,197709,Commissariat Road,12.97234,77.61069
+505,school,33-36,200,40,25,Speed table / hump at village or school section,0.6,0.0022,197709,GKVK Road,13.07965,77.5628
+506,school,1-4,200,50,25,Speed table / hump at village or school section,0.6,0.0022,197709,Hennur Bagalur Road,13.05164,77.64584
+507,village,1-4,200,60,25,Speed table / hump at village or school section,0.6,0.0022,197709,Hosur Road,12.94514,77.60724
+508,school,5-8,200,60,30,Speed table / hump at village or school section,0.6,0.0022,197709,Hosur Road,12.92706,77.61669
+509,school,2-5,200,60,30,Speed table / hump at village or school section,0.6,0.0022,197709,Hosur Road,12.92734,77.61638
+510,village,1-4,200,50,25,Speed table / hump at village or school section,0.6,0.0022,197709,Magrath Road,12.96995,77.61135
+511,school,1-4,200,30,25,Speed table / hump at village or school section,0.6,0.0022,197709,Mahatma Gandhi Road,12.97639,77.60299
+512,village,1-4,200,30,25,Speed table / hump at village or school section,0.6,0.0022,197709,Mahayogi Vemana Road,12.92505,77.61903
+513,village,13-16,200,40,25,Speed table / hump at village or school section,0.6,0.0022,197709,Nanjappa - Thindlu Road,13.0723,77.56629
+514,village,1-4,200,40,25,Speed table / hump at village or school section,0.6,0.0022,197709,Ragigudda-Silk Board Integrated Flyover,12.91675,77.60214
+515,village,1-4,200,30,25,Speed table / hump at village or school section,0.6,0.0022,197709,Richmond Road,12.96684,77.60973
+516,village,1-4,200,50,25,Speed table / hump at village or school section,0.6,0.0022,197709,Sarjapura Road,12.91452,77.67575
+517,village,15-18,196,40,25,Speed table / hump at village or school section,0.6,0.0021,197709,16th B Cross Road,13.09378,77.58186
+518,school,16-20,192,50,25,Speed table / hump at village or school section,0.6,0.0021,197709,Doctor M H Marigowda Road,12.94549,77.59621
+519,school,1-4,188,40,25,Speed table / hump at village or school section,0.6,0.0020,197709,Saint Mark's Road,12.97596,77.6017
+520,village,7-10,188,50,25,Speed table / hump at village or school section,0.6,0.0020,197709,Magrath Road,12.96864,77.61369
+521,village,1-4,183,40,25,Speed table / hump at village or school section,0.6,0.0020,197709,Indian Oil Flyover,13.00403,77.63634
+522,school,20-22,172,50,30,Speed table / hump at village or school section,0.6,0.0019,197709,New BEL Road,13.03678,77.56608
+523,village,1-3,171,40,25,Speed table / hump at village or school section,0.6,0.0019,197709,Hoodi Main Road,12.9917,77.71549
+524,junction,13-17,235,55,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0019,68192,Vidyaranyapura Road,13.06635,77.56007
+525,village,8-10,169,30,25,Speed table / hump at village or school section,0.6,0.0018,197709,Millers Road,12.9904,77.59323
+526,school,12-14,168,30,25,Speed table / hump at village or school section,0.6,0.0018,197709,Kasturba Road,12.97301,77.59479
+527,village,1-3,167,60,25,Speed table / hump at village or school section,0.6,0.0018,197709,Madiwala Underpass,12.92545,77.61762
+528,village,1-3,164,40,25,Speed table / hump at village or school section,0.6,0.0018,197709,RT Nagar Main Road,13.02564,77.59307
+529,school,16-18,163,40,25,Speed table / hump at village or school section,0.6,0.0018,197709,Arkavathy Layout Main Road,13.07302,77.60045
+530,village,1-3,162,30,25,Speed table / hump at village or school section,0.6,0.0018,197709,Hosur Road,12.96543,77.60676
+531,school,1-3,154,40,25,Speed table / hump at village or school section,0.6,0.0017,197709,way798381375,12.89305,77.61188
+532,school,1-3,154,40,25,Speed table / hump at village or school section,0.6,0.0017,197709,way179122866,12.89305,77.61198
+533,school,1-3,150,40,25,Speed table / hump at village or school section,0.6,0.0016,197709,Cunningham Road,12.98767,77.59451
+534,village,1-3,150,40,25,Speed table / hump at village or school section,0.6,0.0016,197709,GKVK Road,13.07039,77.5783
+535,school,7-10,150,60,25,Speed table / hump at village or school section,0.6,0.0016,197709,Hosur Road,12.94087,77.60891
+536,village,1-3,150,30,25,Speed table / hump at village or school section,0.6,0.0016,197709,Hosur Road,12.95682,77.60589
+537,school,2-4,150,50,25,Speed table / hump at village or school section,0.6,0.0016,197709,Mahatma Gandhi Road,12.97416,77.6123
+538,school,28-30,150,50,30,Speed table / hump at village or school section,0.6,0.0016,197709,New BEL Road,13.02744,77.57168
+539,school,1-3,150,40,30,Speed table / hump at village or school section,0.6,0.0016,197709,Old Mysuru Road,12.98057,77.56442
+540,school,1-3,150,40,25,Speed table / hump at village or school section,0.6,0.0016,197709,Patalamma Temple Road,12.93624,77.58063
+541,school,1-3,150,30,25,Speed table / hump at village or school section,0.6,0.0016,197709,Puttanna Chetty Road,12.95722,77.57134
+542,village,15-17,150,40,25,Speed table / hump at village or school section,0.6,0.0016,197709,Ragigudda-Silk Board Integrated Flyover,12.91663,77.60813
+543,school,1-3,150,50,25,Speed table / hump at village or school section,0.6,0.0016,197709,Sarjapura Road,12.92024,77.66617
+544,village,1-3,150,40,25,Speed table / hump at village or school section,0.6,0.0016,197709,Silkboard Double Decker Flyover,12.91552,77.62394
+545,school,1-3,149,40,25,Speed table / hump at village or school section,0.6,0.0016,197709,Residency Road,12.96654,77.59858
+546,school,75-77,146,40,30,Speed table / hump at village or school section,0.6,0.0016,197709,GKVK Road,13.07131,77.57712
+547,junction,1-4,200,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0016,68192,Whitefield Road,12.98628,77.74512
+548,village,5-7,143,30,25,Speed table / hump at village or school section,0.6,0.0016,197709,Commissariat Road,12.97102,77.61039
+549,village,15-17,136,30,25,Speed table / hump at village or school section,0.6,0.0015,197709,Hosur Road,12.95854,77.60619
+550,school,1-3,134,40,25,Speed table / hump at village or school section,0.6,0.0015,197709,Saint Mark's Road,12.97393,77.60142
+551,village,1-3,133,60,25,Speed table / hump at village or school section,0.6,0.0014,197709,Madiwala Underpass,12.92388,77.61859
+552,junction,17-21,183,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0014,68192,Whitefield Road,12.98753,77.73744
+553,village,1-3,132,40,25,Speed table / hump at village or school section,0.6,0.0014,197709,Vidyaranyapura - Nanjangud Road,13.08351,77.5602
+554,school,1-2,123,40,25,Speed table / hump at village or school section,0.6,0.0013,197709,Kengeri Main Road,12.95123,77.49954
+555,school,2-3,117,40,25,Speed table / hump at village or school section,0.6,0.0013,197709,19th Main Road,12.90941,77.64456
+556,curve,23-25,150,40,25,In-lane curve warning pavement markings (arrow/SLOW legend before curve),0.693,0.0013,32472,GKVK Road,13.08404,77.5648
+557,school,1-2,113,40,25,Speed table / hump at village or school section,0.6,0.0012,197709,19th Main Road,12.91108,77.64464
+558,junction,5-7,150,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0012,68192,2nd Road,12.97694,77.72137
+559,school,9-10,104,50,25,Speed table / hump at village or school section,0.6,0.0011,197709,Doctor M H Marigowda Road,12.93449,77.60999
+560,school,1-2,103,30,25,Speed table / hump at village or school section,0.6,0.0011,197709,Commissariat Road,12.97394,77.61144
+561,school,13-14,100,40,25,Speed table / hump at village or school section,0.6,0.0011,197709,16th B Cross Road,13.09449,77.58069
+562,school,1-2,100,50,25,Speed table / hump at village or school section,0.6,0.0011,197709,Doctor M H Marigowda Road,12.94637,77.59502
+563,village,26-27,100,40,25,Speed table / hump at village or school section,0.6,0.0011,197709,GKVK Road,13.08284,77.56421
+564,school,45-46,100,40,25,Speed table / hump at village or school section,0.6,0.0011,197709,GKVK Road,13.07641,77.56593
+565,village,1-2,100,40,25,Speed table / hump at village or school section,0.6,0.0011,197709,Hoodi Main Road,12.99056,77.7142
+566,school,5-6,100,60,25,Speed table / hump at village or school section,0.6,0.0011,197709,Hosur Road,12.94643,77.60685
+567,school,30-31,100,40,25,Speed table / hump at village or school section,0.6,0.0011,197709,Kodigehalli Road,13.06209,77.57388
+568,school,1-2,100,60,30,Speed table / hump at village or school section,0.6,0.0011,197709,Kundalahalli Main Road,12.98209,77.70839
+569,school,5-6,100,50,25,Speed table / hump at village or school section,0.6,0.0011,197709,Magrath Road,12.96924,77.61248
+570,school,25-26,100,40,25,Speed table / hump at village or school section,0.6,0.0011,197709,Namjoshi Road,12.9652,77.68266
+571,school,1-2,100,40,25,Speed table / hump at village or school section,0.6,0.0011,197709,Vidyaranyapura Road,13.0685,77.55969
+572,school,35-36,100,40,25,Speed table / hump at village or school section,0.6,0.0011,197709,Vidyaranyapura Road,13.07976,77.55925
+573,school,7-8,94,40,30,Speed table / hump at village or school section,0.6,0.0010,197709,8th Road,12.98438,77.72917
+574,school,10-11,88,40,25,Speed table / hump at village or school section,0.6,0.0010,197709,5th Main Road,12.88682,77.61061
+575,village,6-7,78,50,25,Speed table / hump at village or school section,0.6,0.0008,197709,New BEL Road,13.03952,77.56398
+576,curve,9-11,100,30,20,In-lane curve warning pavement markings (arrow/SLOW legend before curve),0.693,0.0008,32472,Begur Road,12.90281,77.62743
+577,curve,80-82,100,30,15,In-lane curve warning pavement markings (arrow/SLOW legend before curve),0.693,0.0008,32472,Begur Road,12.87473,77.62555
+578,curve,5-6,100,40,25,In-lane curve warning pavement markings (arrow/SLOW legend before curve),0.693,0.0008,32472,CQAL Road,13.01461,77.59293
+579,curve,41-42,100,40,35,In-lane curve warning pavement markings (arrow/SLOW legend before curve),0.693,0.0008,32472,GKVK Road,13.07711,77.56424
+580,curve,25-26,100,40,35,In-lane curve warning pavement markings (arrow/SLOW legend before curve),0.693,0.0008,32472,Kodigehalli Road,13.0635,77.57209
+581,curve,5-6,100,30,15,In-lane curve warning pavement markings (arrow/SLOW legend before curve),0.693,0.0008,32472,Mahayogi Vemana Road,12.92578,77.62015
+582,curve,2-3,100,45,20,In-lane curve warning pavement markings (arrow/SLOW legend before curve),0.693,0.0008,32472,Mangammapalaya Road,12.90653,77.63068
+583,curve,8-9,100,40,35,In-lane curve warning pavement markings (arrow/SLOW legend before curve),0.693,0.0008,32472,Nanjappa - Thindlu Road,13.07003,77.56492
+584,curve,31-32,100,50,20,In-lane curve warning pavement markings (arrow/SLOW legend before curve),0.693,0.0008,32472,Yelahanka Road,13.09753,77.5629
+585,village,24-24,73,50,25,Speed table / hump at village or school section,0.6,0.0008,197709,Margosa Road,12.99722,77.56944
+586,junction,1-2,100,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0008,68192,2nd Road,12.97733,77.71813
+587,junction,5-6,100,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0008,68192,2nd Road,12.97751,77.7163
+588,junction,6-7,100,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0008,68192,Kundalahalli Main Road,12.98432,77.7082
+589,junction,12-13,100,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0008,68192,Whitefield Road,12.98742,77.74066
+590,school,83-83,63,30,25,Speed table / hump at village or school section,0.6,0.0007,197709,Begur Road,12.87515,77.62581
+591,school,11-11,60,30,25,Speed table / hump at village or school section,0.6,0.0007,197709,Banaswadi Main Road,13.0168,77.65106
+592,school,4-4,59,40,25,Speed table / hump at village or school section,0.6,0.0006,197709,Kengeri Main Road,12.91074,77.4802
+593,curve,13-13,73,60,45,In-lane curve warning pavement markings (arrow/SLOW legend before curve),0.693,0.0006,32472,Hosur Road,12.94955,77.60592
+594,school,6-6,56,30,25,Speed table / hump at village or school section,0.6,0.0006,197709,Brigade Road,12.97257,77.60716
+595,village,9-9,55,60,25,Speed table / hump at village or school section,0.6,0.0006,197709,Hosur Road,12.92626,77.61716
+596,junction,6-6,74,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0006,68192,Hosur Road,12.92821,77.61585
+597,village,1-1,50,40,25,Speed table / hump at village or school section,0.6,0.0005,197709,14th Main Road,12.91634,77.63817
+598,school,1-1,50,40,30,Speed table / hump at village or school section,0.6,0.0005,197709,16th B Cross Road,13.09913,77.57722
+599,school,1-1,50,40,25,Speed table / hump at village or school section,0.6,0.0005,197709,"1st Main, 6th Cross",12.87122,77.66065
+600,school,1-1,50,40,30,Speed table / hump at village or school section,0.6,0.0005,197709,8th Road,12.98635,77.73161
+601,village,5-5,50,30,25,Speed table / hump at village or school section,0.6,0.0005,197709,Begur Road,12.90543,77.62768
+602,school,10-10,50,30,25,Speed table / hump at village or school section,0.6,0.0005,197709,Begur Road,12.90324,77.62735
+603,village,12-12,50,40,25,Speed table / hump at village or school section,0.6,0.0005,197709,Begur Road,12.90236,77.6274
+604,school,1-1,50,40,30,Speed table / hump at village or school section,0.6,0.0005,197709,CBI Road,13.02694,77.58598
+605,village,1-1,50,60,25,Speed table / hump at village or school section,0.6,0.0005,197709,Hosur Road,12.92617,77.61708
+606,village,1-1,50,50,25,Speed table / hump at village or school section,0.6,0.0005,197709,Mahatma Gandhi Road,12.97287,77.61784
+607,village,1-1,50,45,25,Speed table / hump at village or school section,0.6,0.0005,197709,Mangammapalaya Road,12.9064,77.62977
+608,village,40-40,50,40,25,Speed table / hump at village or school section,0.6,0.0005,197709,Namjoshi Road,12.97118,77.68179
+609,school,1-1,50,40,25,Speed table / hump at village or school section,0.6,0.0005,197709,Nanjappa - Thindlu Road,13.06903,77.56143
+610,village,4-4,50,40,25,Speed table / hump at village or school section,0.6,0.0005,197709,Okalipuram Flyover,12.98199,77.56448
+611,school,19-19,50,40,25,Speed table / hump at village or school section,0.6,0.0005,197709,Ragigudda-Silk Board Integrated Flyover,12.91661,77.60951
+612,school,14-14,50,30,25,Speed table / hump at village or school section,0.6,0.0005,197709,Raj Bhavan Road,12.98447,77.58902
+613,school,1-1,50,30,25,Speed table / hump at village or school section,0.6,0.0005,197709,Residency Road,12.97219,77.60755
+614,school,6-6,50,40,25,Speed table / hump at village or school section,0.6,0.0005,197709,Richmond Road,12.96797,77.61186
+615,school,1-1,50,30,25,Speed table / hump at village or school section,0.6,0.0005,197709,Sarjapur Road,12.9242,77.65203
+616,village,1-1,50,60,25,Speed table / hump at village or school section,0.6,0.0005,197709,Siddapura Road,12.9441,77.58519
+617,village,12-12,50,55,25,Speed table / hump at village or school section,0.6,0.0005,197709,Vidyaranyapura Road,13.06505,77.55971
+618,school,1-1,50,50,30,Speed table / hump at village or school section,0.6,0.0005,197709,Yelahanka Road,13.09928,77.57693
+619,curve,17-17,60,40,15,In-lane curve warning pavement markings (arrow/SLOW legend before curve),0.693,0.0005,32472,Nanjappa - Thindlu Road,13.07315,77.56659
+620,school,8-8,46,60,25,Speed table / hump at village or school section,0.6,0.0005,197709,Kundalahalli Main Road,12.98475,77.70822
+621,curve,14-14,55,40,20,In-lane curve warning pavement markings (arrow/SLOW legend before curve),0.693,0.0005,32472,"1st Main, 6th Cross",12.87362,77.66612
+622,school,6-6,40,40,25,Speed table / hump at village or school section,0.6,0.0004,197709,Outer Ring Road,12.92446,77.64979
+623,curve,64-64,50,40,25,In-lane curve warning pavement markings (arrow/SLOW legend before curve),0.693,0.0004,32472,Begur Road,12.87931,77.62463
+624,school,5-5,38,60,25,Speed table / hump at village or school section,0.6,0.0004,197709,Brigade Road,12.96811,77.60617
+625,curve,6-6,49,40,25,In-lane curve warning pavement markings (arrow/SLOW legend before curve),0.693,0.0004,32472,Ramp A,12.91859,77.62137
+626,village,8-8,37,30,25,Speed table / hump at village or school section,0.6,0.0004,197709,Hosur Road,12.9562,77.60569
+627,village,9-9,37,60,25,Speed table / hump at village or school section,0.6,0.0004,197709,2nd Road,12.9777,77.71499
+628,village,31-31,37,50,25,Speed table / hump at village or school section,0.6,0.0004,197709,New BEL Road,13.02824,77.57139
+629,school,3-3,36,30,25,Speed table / hump at village or school section,0.6,0.0004,197709,Mahatma Gandhi Road,12.97667,77.60069
+630,junction,1-1,50,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0004,68192,2nd Road,12.97702,77.72197
+631,junction,10-10,50,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0004,68192,2nd Road,12.97711,77.71953
+632,junction,1-1,50,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0004,68192,Dr. CV Raman Road,13.01294,77.56772
+633,junction,12-12,50,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0004,68192,Hosur Road,12.94902,77.60608
+634,junction,1-1,50,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0004,68192,Hosur Road,12.92938,77.61529
+635,junction,4-4,50,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0004,68192,Hosur Road,12.92822,77.616
+636,junction,2-2,50,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0004,68192,Hosur Road,12.93377,77.61273
+637,curve,11-11,43,60,45,In-lane curve warning pavement markings (arrow/SLOW legend before curve),0.693,0.0004,32472,2nd Road,12.97716,77.7191
+638,village,15-15,33,30,25,Speed table / hump at village or school section,0.6,0.0004,197709,Raj Bhavan Road,12.98459,77.58866
+639,school,5-5,31,30,25,Speed table / hump at village or school section,0.6,0.0003,197709,Richmond Road,12.96669,77.6089
+640,school,7-7,28,30,25,Speed table / hump at village or school section,0.6,0.0003,197709,Richmond Circle Flyover,12.96589,77.59783
+641,curve,41-41,33,40,20,In-lane curve warning pavement markings (arrow/SLOW legend before curve),0.693,0.0003,32472,Namjoshi Road,12.97155,77.68176
+642,junction,4-4,34,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0003,68192,Dr. CV Raman Road,13.01229,77.56884
