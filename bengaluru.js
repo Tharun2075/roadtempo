@@ -1,6 +1,7 @@
-// RoadTempo Bengaluru page: reads data/city-bengaluru.json (built by tools/build-city.mjs) and data/backtest-bengaluru.json. MIT licence, see LICENSE.
+// RoadTempo Bengaluru page: reads data/city-bengaluru.json (built by tools/build-city.mjs) data/backtest-bengaluru.json and data/run4-results-bengaluru.json. MIT licence, see LICENSE.
 import { fmtINR } from "./lib/impact.js";
 import { siteRows, SITE_COLUMNS } from "./lib/csv.js";
+import { run4Lines } from "./lib/run4.js";
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -83,14 +84,26 @@ function renderBacktest(b) {
     <p class="muted">Read: at N = 200 our sites catch more official spots than random sites on any screened road (p about 0.001), but no more than random sites on the same road classes (p 0.4 to 0.6). So the screen picks the right kind of road, but within those roads it does not yet rank crash spots better than chance. At N = 50 and 100 it is no better than random. The screen ranks speed risk, not crash history.</p>`;
 }
 
+function renderRun4(r4) {
+  const t = run4Lines(r4);
+  $("run4").innerHTML = `<h2>${esc(t.title)}</h2>
+    <p class="big">${esc(t.lead.split(" ")[0])}</p>
+    <p>${esc(t.lead)}</p>
+    <p>${esc(t.random)}</p>
+    <p>${esc(t.same)}</p>
+    <p>${esc(t.read)}</p>
+    <p class="muted">${esc(t.note)} <a href="https://github.com/Tharun2075/roadtempo/blob/main/RUN4-RULE.md">Rule</a>, <a href="data/run4-results-bengaluru.json">results</a>. The older point measure is in the table below.</p>`;
+}
+
 try {
-  const [r, rb] = await Promise.all([fetch("data/city-bengaluru.json"), fetch("data/backtest-bengaluru.json")]);
+  const [r, rb, r4] = await Promise.all([fetch("data/city-bengaluru.json"), fetch("data/backtest-bengaluru.json"), fetch("data/run4-results-bengaluru.json")]);
   if (!r.ok) throw new Error("HTTP " + r.status);
   const d = await r.json();
   renderTotals(d);
   renderSites(d);
   renderLimits(d);
   drawPieces(d.pieces);
+  if (r4.ok) renderRun4(await r4.json());
   if (rb.ok) renderBacktest(await rb.json());
   $("method").innerHTML = `Method: ${esc(d.method)} <a href="limits.html">Limits and sources</a>.`;
   $("status").textContent = "";
