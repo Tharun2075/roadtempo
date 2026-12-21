@@ -107,3 +107,5 @@ fs.writeFileSync(new URL(`${base}-sites.csv`, outDir), buildCsv(sites, { columns
 // every screened segment midpoint (random-site baseline for the backtest)
 if (process.env.MIDS) fs.writeFileSync(process.env.MIDS, JSON.stringify(allSegs.map((g) => [...r5(g.mid), g.highway || "?"])));
 console.log(JSON.stringify({ scope: SCOPE, totals: out.totals, dropped: out.dropped, segments_by: out.segments_by, bytes: fs.statSync(outPath).size }));
+// SEGS: per-piece segment dump for run 4 windows ([lat, lon, highway, posted_kmh, safe_kmh] per 50 m segment, in path order)
+if (process.env.SEGS) fs.writeFileSync(process.env.SEGS, JSON.stringify(pieces.map((p) => ({ id: p.id, ref: p.ref, segs: p.segments.map((g) => [...r5(g.mid), g.highway || "?", g.posted_kmh, g.safe_kmh]) }))));
