@@ -1,0 +1,524 @@
+Site,Type,Segments,Length (m),Posted (km/h),Safe (km/h),Fix,CMF,Deaths avoided per year,Cost (INR),Road,Lat,Lon
+1,school,31-51,1050,80,30,Speed table / hump at village or school section,0.6,0.1925,197709,NH44,13.0977,77.59879
+2,village,1-22,1046,40,25,Speed table / hump at village or school section,0.6,0.1917,197709,NH44,13.03398,77.62903
+3,village,1-17,810,50,25,Speed table / hump at village or school section,0.6,0.1485,197709,NH44,13.02143,77.64973
+4,school,1-16,800,80,25,Speed table / hump at village or school section,0.6,0.1467,197709,NH44,12.86689,77.65582
+5,village,2-16,755,70,25,Speed table / hump at village or school section,0.6,0.1384,197709,NH75,12.99855,77.67293
+6,village,6-20,755,60,25,Speed table / hump at village or school section,0.6,0.1384,197709,NH44,12.99837,77.67284
+7,school,1-15,750,80,25,Speed table / hump at village or school section,0.6,0.1375,197709,NH44,12.86705,77.6555
+8,village,8-22,750,60,25,Speed table / hump at village or school section,0.6,0.1375,197709,NH44,12.99871,77.67284
+9,school,27-59,1600,70,25,Speed table / hump at village or school section,0.6,0.1297,197709,SH35,12.93207,77.74208
+10,school,80-93,700,80,25,Speed table / hump at village or school section,0.6,0.1283,197709,NH44,12.87809,77.64662
+11,village,2-15,700,60,25,Speed table / hump at village or school section,0.6,0.1283,197709,NH44,12.99626,77.68369
+12,junction,13-33,923,70,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.1226,68192,NH275,12.93644,77.51847
+13,village,18-30,663,40,25,Speed table / hump at village or school section,0.6,0.1215,197709,NH44,12.96992,77.70061
+14,school,12-24,650,80,30,Speed table / hump at village or school section,0.6,0.1192,197709,NH44,13.10735,77.60243
+15,school,3-14,620,60,25,Speed table / hump at village or school section,0.6,0.1137,197709,NH275,12.91033,77.48288
+16,school,1-12,612,30,25,Speed table / hump at village or school section,0.6,0.1122,197709,NH48,13.01484,77.57584
+17,school,1-12,600,70,25,Speed table / hump at village or school section,0.6,0.1100,197709,NH275,12.94098,77.52451
+18,village,46-57,600,80,25,Speed table / hump at village or school section,0.6,0.1100,197709,NH44,13.07851,77.59292
+19,school,3-15,600,60,25,Speed table / hump at village or school section,0.6,0.1100,197709,NH44,12.90778,77.62835
+20,village,18-28,552,50,25,Speed table / hump at village or school section,0.6,0.1012,197709,Outer Ring Road,13.00864,77.52672
+21,school,18-28,550,60,25,Speed table / hump at village or school section,0.6,0.1008,197709,NH275,12.92498,77.49892
+22,village,21-31,550,80,25,Speed table / hump at village or school section,0.6,0.1008,197709,NH44,13.06685,77.5931
+23,village,36-46,550,60,25,Speed table / hump at village or school section,0.6,0.1008,197709,NH44,12.89583,77.63571
+24,school,100-110,541,80,25,Speed table / hump at village or school section,0.6,0.0992,197709,NH44,12.87176,77.65176
+25,school,70-79,500,80,25,Speed table / hump at village or school section,0.6,0.0917,197709,NH44,13.0884,77.5957
+26,village,8-17,500,60,25,Speed table / hump at village or school section,0.6,0.0917,197709,NH44,12.91733,77.62663
+27,village,2-11,500,60,25,Speed table / hump at village or school section,0.6,0.0917,197709,NH44,13.04192,77.61395
+28,village,1-10,500,50,25,Speed table / hump at village or school section,0.6,0.0917,197709,NH44,13.01716,77.6599
+29,village,9-18,500,60,25,Speed table / hump at village or school section,0.6,0.0917,197709,NH48,13.0215,77.55197
+30,village,44-53,500,70,25,Speed table / hump at village or school section,0.6,0.0917,197709,NH75,13.01203,77.69905
+31,village,2-11,500,50,25,Speed table / hump at village or school section,0.6,0.0917,197709,Outer Ring Road,13.0017,77.52535
+32,village,1-10,500,50,25,Speed table / hump at village or school section,0.6,0.0917,197709,Outer Ring Road,12.96714,77.51245
+33,school,6-15,488,60,30,Speed table / hump at village or school section,0.6,0.0895,197709,NH48,13.03475,77.58861
+34,village,3-12,483,60,25,Speed table / hump at village or school section,0.6,0.0886,197709,Outer Ring Road,12.9166,77.6123
+35,school,7-15,465,70,30,Speed table / hump at village or school section,0.6,0.0852,197709,NH75,13.00371,77.68255
+36,school,1-9,452,60,25,Speed table / hump at village or school section,0.6,0.0828,197709,Outer Ring Road,12.90635,77.5897
+37,school,12-20,450,80,30,Speed table / hump at village or school section,0.6,0.0825,197709,NH44,13.06236,77.59332
+38,school,6-14,450,60,25,Speed table / hump at village or school section,0.6,0.0825,197709,NH44,13.00628,77.66297
+39,school,7-15,450,80,30,Speed table / hump at village or school section,0.6,0.0825,197709,NH44,13.11823,77.60889
+40,school,9-17,450,40,25,Speed table / hump at village or school section,0.6,0.0825,197709,NH44,12.96537,77.70217
+41,school,1-9,450,60,30,Speed table / hump at village or school section,0.6,0.0825,197709,NH44,12.97497,77.69744
+42,school,18-26,450,60,30,Speed table / hump at village or school section,0.6,0.0825,197709,NH48,13.04572,77.50631
+43,school,1-9,450,60,30,Speed table / hump at village or school section,0.6,0.0825,197709,NH48,13.02727,77.54308
+44,school,1-9,450,70,30,Speed table / hump at village or school section,0.6,0.0825,197709,NH75,13.00371,77.68272
+45,village,3-11,450,50,25,Speed table / hump at village or school section,0.6,0.0825,197709,Outer Ring Road,13.02773,77.53573
+46,village,1-9,450,60,25,Speed table / hump at village or school section,0.6,0.0825,197709,Outer Ring Road,12.91638,77.61927
+47,village,17-25,447,60,25,Speed table / hump at village or school section,0.6,0.0819,197709,NH75,13.04569,77.56431
+48,village,1-9,438,70,25,Speed table / hump at village or school section,0.6,0.0803,197709,NH44,13.00067,77.58407
+49,village,9-17,425,60,25,Speed table / hump at village or school section,0.6,0.0779,197709,NH44,12.95166,77.69973
+50,village,1-19,944,70,25,Speed table / hump at village or school section,0.6,0.0765,197709,SH35,12.96554,77.74885
+51,village,4-11,417,60,25,Speed table / hump at village or school section,0.6,0.0764,197709,NH44,12.89588,77.63587
+52,school,3-10,412,60,25,Speed table / hump at village or school section,0.6,0.0756,197709,NH44,12.92441,77.6514
+53,school,12-19,410,60,25,Speed table / hump at village or school section,0.6,0.0752,197709,NH44,12.92423,77.67274
+54,school,11-18,405,60,25,Speed table / hump at village or school section,0.6,0.0743,197709,NH75,13.04364,77.55303
+55,village,1-8,400,70,25,Speed table / hump at village or school section,0.6,0.0734,197709,Outer Ring Road,12.99573,77.52266
+56,village,1-8,400,60,25,Speed table / hump at village or school section,0.6,0.0734,197709,Outer Ring Road,12.92667,77.54798
+57,village,1-8,400,40,25,Speed table / hump at village or school section,0.6,0.0733,197709,NH44,12.96181,77.70167
+58,school,1-8,400,60,30,Speed table / hump at village or school section,0.6,0.0733,197709,NH48,13.04217,77.51557
+59,school,8-15,400,70,30,Speed table / hump at village or school section,0.6,0.0733,197709,NH75,13.02169,77.71249
+60,school,32-39,400,70,30,Speed table / hump at village or school section,0.6,0.0733,197709,NH75,13.01628,77.70292
+61,school,19-37,875,50,30,Speed table / hump at village or school section,0.6,0.0710,197709,SH85,12.98248,77.53097
+62,school,1-7,363,60,25,Speed table / hump at village or school section,0.6,0.0666,197709,NH275,12.90961,77.47966
+63,school,2-8,362,60,30,Speed table / hump at village or school section,0.6,0.0663,197709,NH44,12.92604,77.67689
+64,school,1-7,355,60,30,Speed table / hump at village or school section,0.6,0.0650,197709,NH48,13.03116,77.53576
+65,school,1-17,800,70,25,Speed table / hump at village or school section,0.6,0.0649,197709,SH87,12.84853,77.58832
+66,village,16-22,353,60,25,Speed table / hump at village or school section,0.6,0.0647,197709,NH44,12.92326,77.6462
+67,village,2-8,352,60,25,Speed table / hump at village or school section,0.6,0.0645,197709,NH44,12.91608,77.63914
+68,school,60-66,350,80,25,Speed table / hump at village or school section,0.6,0.0642,197709,NH44,13.08339,77.59364
+69,school,1-7,350,60,25,Speed table / hump at village or school section,0.6,0.0642,197709,NH44,12.92192,77.66773
+70,village,1-8,350,60,25,Speed table / hump at village or school section,0.6,0.0642,197709,NH44,12.9958,77.66507
+71,school,14-20,350,60,25,Speed table / hump at village or school section,0.6,0.0642,197709,NH44,13.04093,77.61837
+72,village,4-10,350,60,25,Speed table / hump at village or school section,0.6,0.0642,197709,NH44,12.90466,77.6305
+73,school,8-14,350,70,30,Speed table / hump at village or school section,0.6,0.0642,197709,NH75,13.0219,77.71262
+74,village,1-7,350,70,25,Speed table / hump at village or school section,0.6,0.0642,197709,NH75,13.02709,77.72193
+75,school,1-7,350,60,25,Speed table / hump at village or school section,0.6,0.0642,197709,Outer Ring Road,12.9227,77.55704
+76,village,1-7,350,50,25,Speed table / hump at village or school section,0.6,0.0642,197709,Outer Ring Road,12.97752,77.51452
+77,village,1-7,347,60,25,Speed table / hump at village or school section,0.6,0.0635,197709,NH44,12.91642,77.63398
+78,school,12-27,750,80,25,Speed table / hump at village or school section,0.6,0.0608,197709,SH9,13.10382,77.58428
+79,village,1-7,331,60,25,Speed table / hump at village or school section,0.6,0.0607,197709,NH44,12.99139,77.68721
+80,village,4-10,326,50,25,Speed table / hump at village or school section,0.6,0.0598,197709,Outer Ring Road,12.90642,77.5977
+81,junction,61-70,450,80,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0598,68192,NH44,12.88658,77.64141
+82,school,12-25,723,70,25,Speed table / hump at village or school section,0.6,0.0586,197709,SH85,12.98821,77.50919
+83,village,4-9,311,60,25,Speed table / hump at village or school section,0.6,0.0570,197709,NH44,13.02585,77.64005
+84,village,60-73,700,70,25,Speed table / hump at village or school section,0.6,0.0568,197709,SH35,12.94045,77.74726
+85,village,3-8,309,60,25,Speed table / hump at village or school section,0.6,0.0566,197709,NH48,13.02974,77.58669
+86,village,1-7,308,50,25,Speed table / hump at village or school section,0.6,0.0564,197709,Outer Ring Road,12.99276,77.5212
+87,village,13-18,308,70,25,Speed table / hump at village or school section,0.6,0.0564,197709,NH44,12.98806,77.68945
+88,village,1-6,303,60,25,Speed table / hump at village or school section,0.6,0.0556,197709,NH44,13.02719,77.63447
+89,village,16-21,300,60,25,Speed table / hump at village or school section,0.6,0.0550,197709,NH44,12.90432,77.63049
+90,village,6-11,300,80,25,Speed table / hump at village or school section,0.6,0.0550,197709,NH44,13.11084,77.60453
+91,school,1-6,300,60,25,Speed table / hump at village or school section,0.6,0.0550,197709,NH44,12.91816,77.6417
+92,village,1-6,300,60,25,Speed table / hump at village or school section,0.6,0.0550,197709,NH48,13.0146,77.58191
+93,village,1-6,300,60,25,Speed table / hump at village or school section,0.6,0.0550,197709,NH75,13.04714,77.57187
+94,school,15-20,300,70,30,Speed table / hump at village or school section,0.6,0.0550,197709,NH75,13.00806,77.69219
+95,village,1-6,300,60,25,Speed table / hump at village or school section,0.6,0.0550,197709,Outer Ring Road,12.91679,77.60172
+96,school,7-12,300,60,25,Speed table / hump at village or school section,0.6,0.0550,197709,Outer Ring Road,12.91677,77.60449
+97,village,1-6,300,70,25,Speed table / hump at village or school section,0.6,0.0550,197709,Outer Ring Road,12.90658,77.59791
+98,school,8-13,299,60,25,Speed table / hump at village or school section,0.6,0.0549,197709,NH48,13.01749,77.55985
+99,school,17-22,292,60,30,Speed table / hump at village or school section,0.6,0.0535,197709,NH44,12.93147,77.68661
+100,junction,27-35,400,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0532,68192,NH48,13.04402,77.51055
+101,village,1-6,289,60,25,Speed table / hump at village or school section,0.6,0.0529,197709,NH44,12.95524,77.70075
+102,junction,1-8,391,70,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0520,68192,Outer Ring Road,12.94226,77.53115
+103,school,1-6,282,80,30,Speed table / hump at village or school section,0.6,0.0517,197709,NH44,13.05222,77.5935
+104,school,2-7,281,60,30,Speed table / hump at village or school section,0.6,0.0515,197709,NH48,13.02985,77.53809
+105,village,21-26,279,70,25,Speed table / hump at village or school section,0.6,0.0512,197709,NH75,13.00823,77.69494
+106,village,1-6,277,60,25,Speed table / hump at village or school section,0.6,0.0508,197709,NH44,12.95871,77.70116
+107,village,15-19,266,70,25,Speed table / hump at village or school section,0.6,0.0487,197709,NH44,12.9216,77.66165
+108,village,61-72,600,70,25,Speed table / hump at village or school section,0.6,0.0486,197709,SH104,13.07175,77.63372
+109,village,10-21,600,70,25,Speed table / hump at village or school section,0.6,0.0486,197709,SH35,12.92116,77.73638
+110,school,1-12,600,70,25,Speed table / hump at village or school section,0.6,0.0486,197709,SH39,13.04798,77.50795
+111,village,1-12,600,50,25,Speed table / hump at village or school section,0.6,0.0486,197709,SH85,12.98549,77.52314
+112,junction,5-11,364,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0484,68192,NH275,12.90369,77.47007
+113,school,5-16,581,100,25,Speed table / hump at village or school section,0.6,0.0471,197709,SH9,13.09693,77.59261
+114,village,12-23,581,70,25,Speed table / hump at village or school section,0.6,0.0471,197709,SH35,12.97221,77.7503
+115,junction,18-24,350,70,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0465,68192,NH75,13.01962,77.70892
+116,junction,6-14,349,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0463,68192,NH48,13.0214,77.58412
+117,village,16-20,252,60,25,Speed table / hump at village or school section,0.6,0.0461,197709,NH44,13.00271,77.66336
+118,school,31-35,250,60,30,Speed table / hump at village or school section,0.6,0.0458,197709,NH44,12.89892,77.63381
+119,school,56-60,250,60,25,Speed table / hump at village or school section,0.6,0.0458,197709,NH44,12.88928,77.63975
+120,village,1-5,250,60,25,Speed table / hump at village or school section,0.6,0.0458,197709,NH44,13.0094,77.66257
+121,school,1-6,250,80,25,Speed table / hump at village or school section,0.6,0.0458,197709,NH44,13.12941,77.61443
+122,school,7-11,250,60,25,Speed table / hump at village or school section,0.6,0.0458,197709,NH48,13.03598,77.5258
+123,village,12-16,250,60,25,Speed table / hump at village or school section,0.6,0.0458,197709,NH48,13.03522,77.52796
+124,village,1-5,250,60,25,Speed table / hump at village or school section,0.6,0.0458,197709,NH48,13.03822,77.58936
+125,school,1-5,250,60,30,Speed table / hump at village or school section,0.6,0.0458,197709,NH48,13.01567,77.56303
+126,school,1-5,250,60,30,Speed table / hump at village or school section,0.6,0.0458,197709,NH48,13.0272,77.58559
+127,village,1-5,250,60,25,Speed table / hump at village or school section,0.6,0.0458,197709,NH75,13.047,77.58004
+128,village,6-10,250,60,25,Speed table / hump at village or school section,0.6,0.0458,197709,NH75,13.04267,77.54995
+129,school,13-17,250,50,25,Speed table / hump at village or school section,0.6,0.0458,197709,Outer Ring Road,13.00505,77.52663
+130,village,1-5,250,50,25,Speed table / hump at village or school section,0.6,0.0458,197709,Outer Ring Road,12.90882,77.57011
+131,village,1-5,250,60,25,Speed table / hump at village or school section,0.6,0.0458,197709,Outer Ring Road,12.92486,77.55101
+132,village,20-30,550,70,25,Speed table / hump at village or school section,0.6,0.0446,197709,SH104,13.04867,77.62947
+133,village,1-10,523,80,25,Speed table / hump at village or school section,0.6,0.0424,197709,SH9,13.11221,77.57961
+134,school,3-7,230,40,25,Speed table / hump at village or school section,0.6,0.0422,197709,NH44,13.04081,77.62356
+135,curve,40-46,300,70,45,In-lane curve warning pavement markings (arrow/SLOW legend before curve),0.693,0.0422,32472,NH275,12.93094,77.5062
+136,junction,1-6,313,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0416,68192,NH75,13.0424,77.59233
+137,school,12-21,508,70,25,Speed table / hump at village or school section,0.6,0.0411,197709,SH85,12.97569,77.56232
+138,village,4-13,500,70,25,Speed table / hump at village or school section,0.6,0.0405,197709,SH104,13.0553,77.63215
+139,school,1-4,221,60,25,Speed table / hump at village or school section,0.6,0.0404,197709,NH75,13.04405,77.5559
+140,junction,1-6,303,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0403,68192,NH44,12.92785,77.68067
+141,village,1-4,219,60,25,Speed table / hump at village or school section,0.6,0.0402,197709,NH44,13.0285,77.63168
+142,junction,5-11,300,80,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0399,68192,NH44,13.05922,77.5934
+143,junction,37-42,300,80,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0399,68192,NH44,13.07313,77.59264
+144,school,19-22,209,50,25,Speed table / hump at village or school section,0.6,0.0383,197709,Outer Ring Road,12.97383,77.51318
+145,village,3-6,206,50,25,Speed table / hump at village or school section,0.6,0.0378,197709,Outer Ring Road,12.90729,77.57135
+146,village,1-4,205,60,25,Speed table / hump at village or school section,0.6,0.0377,197709,NH44,12.94061,77.69584
+147,village,1-4,201,60,25,Speed table / hump at village or school section,0.6,0.0368,197709,NH75,13.0475,77.57714
+148,school,1-4,200,60,30,Speed table / hump at village or school section,0.6,0.0367,197709,Outer Ring Road,12.92882,77.54527
+149,village,1-4,200,60,25,Speed table / hump at village or school section,0.6,0.0367,197709,NH275,12.91949,77.4918
+150,school,47-50,200,60,30,Speed table / hump at village or school section,0.6,0.0367,197709,NH44,12.89275,77.6376
+151,village,1-4,200,60,25,Speed table / hump at village or school section,0.6,0.0367,197709,NH44,12.9166,77.63114
+152,school,1-4,200,70,30,Speed table / hump at village or school section,0.6,0.0367,197709,NH44,12.92356,77.65552
+153,village,1-4,200,70,25,Speed table / hump at village or school section,0.6,0.0367,197709,NH44,12.98741,77.58788
+154,school,1-4,200,80,30,Speed table / hump at village or school section,0.6,0.0367,197709,NH44,13.0497,77.59287
+155,village,1-4,200,80,25,Speed table / hump at village or school section,0.6,0.0367,197709,NH44,12.91167,77.62614
+156,village,17-20,200,70,25,Speed table / hump at village or school section,0.6,0.0367,197709,NH75,13.0237,77.71581
+157,village,7-10,200,70,25,Speed table / hump at village or school section,0.6,0.0367,197709,NH75,13.00682,77.68827
+158,village,1-4,200,50,25,Speed table / hump at village or school section,0.6,0.0367,197709,Outer Ring Road,12.9064,77.57908
+159,village,3-6,200,60,25,Speed table / hump at village or school section,0.6,0.0367,197709,Outer Ring Road,12.93262,77.54071
+160,school,1-9,450,70,25,Speed table / hump at village or school section,0.6,0.0365,197709,SH104,13.09944,77.63554
+161,school,37-45,450,70,30,Speed table / hump at village or school section,0.6,0.0365,197709,SH104,13.08338,77.63463
+162,school,15-23,450,70,30,Speed table / hump at village or school section,0.6,0.0365,197709,SH104,13.11509,77.63426
+163,school,3-11,450,70,25,Speed table / hump at village or school section,0.6,0.0365,197709,SH35,12.97708,77.75112
+164,school,1-4,193,60,30,Speed table / hump at village or school section,0.6,0.0354,197709,Outer Ring Road,12.92183,77.56059
+165,village,2-10,433,70,25,Speed table / hump at village or school section,0.6,0.0351,197709,SH35,13.00606,77.75709
+166,junction,23-27,262,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0348,68192,NH44,12.99672,77.66872
+167,school,5-8,188,70,25,Speed table / hump at village or school section,0.6,0.0344,197709,NH44,12.98857,77.58647
+168,village,4-7,185,40,25,Speed table / hump at village or school section,0.6,0.0338,197709,NH44,12.92077,77.6642
+169,school,1-4,182,70,30,Speed table / hump at village or school section,0.6,0.0334,197709,NH44,12.98123,77.6936
+170,junction,7-11,250,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0332,68192,NH275,12.92147,77.49364
+171,junction,8-14,250,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0332,68192,NH75,13.04687,77.56865
+172,junction,1-5,250,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0332,68192,NH75,13.04193,77.54778
+173,junction,1-7,250,70,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0332,68192,NH948,12.85678,77.5267
+174,junction,8-12,250,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0332,68192,Outer Ring Road,12.91792,77.56446
+175,village,32-39,406,70,25,Speed table / hump at village or school section,0.6,0.0329,197709,SH85,12.98793,77.47405
+176,village,2-5,177,80,25,Speed table / hump at village or school section,0.6,0.0325,197709,NH44,12.91437,77.62433
+177,school,13-20,400,70,25,Speed table / hump at village or school section,0.6,0.0324,197709,SH39,13.07402,77.50355
+178,village,14-21,400,70,25,Speed table / hump at village or school section,0.6,0.0324,197709,SH85,12.98511,77.48178
+179,village,1-8,400,80,25,Speed table / hump at village or school section,0.6,0.0324,197709,SH9,13.10926,77.58041
+180,junction,46-58,550,70,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0323,68192,SH104,13.07849,77.6339
+181,school,36-38,175,60,30,Speed table / hump at village or school section,0.6,0.0321,197709,NH48,13.04314,77.51268
+182,village,1-3,175,70,25,Speed table / hump at village or school section,0.6,0.0320,197709,NH44,12.99799,77.58438
+183,village,6-13,393,50,25,Speed table / hump at village or school section,0.6,0.0318,197709,SH85,12.97864,77.54198
+184,junction,1-6,235,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0312,68192,NH48,13.04101,77.58984
+185,school,4-6,162,30,25,Speed table / hump at village or school section,0.6,0.0296,197709,NH48,13.01853,77.55759
+186,junction,1-4,220,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0292,68192,Outer Ring Road,12.93479,77.53725
+187,school,4-10,357,40,25,Speed table / hump at village or school section,0.6,0.0289,197709,SH85,12.97381,77.54984
+188,village,1-3,156,70,25,Speed table / hump at village or school section,0.6,0.0286,197709,Outer Ring Road,12.96017,77.51462
+189,village,1-7,351,80,25,Speed table / hump at village or school section,0.6,0.0285,197709,SH9,13.11623,77.57834
+190,school,8-10,155,50,25,Speed table / hump at village or school section,0.6,0.0284,197709,Outer Ring Road,12.9754,77.51373
+191,village,23-29,350,70,25,Speed table / hump at village or school section,0.6,0.0284,197709,SH104,13.09005,77.63568
+192,village,1-7,350,70,25,Speed table / hump at village or school section,0.6,0.0284,197709,SH35,12.95552,77.74445
+193,school,6-12,350,70,25,Speed table / hump at village or school section,0.6,0.0284,197709,SH39,13.06487,77.50441
+194,school,22-28,350,70,25,Speed table / hump at village or school section,0.6,0.0284,197709,SH85,12.98582,77.47864
+195,school,1-7,350,70,25,Speed table / hump at village or school section,0.6,0.0284,197709,SH85,12.98998,77.50282
+196,school,13-19,350,80,30,Speed table / hump at village or school section,0.6,0.0284,197709,SH9,13.12401,77.57495
+197,school,23-29,350,80,25,Speed table / hump at village or school section,0.6,0.0284,197709,SH9,13.11993,77.57688
+198,school,7-13,346,70,25,Speed table / hump at village or school section,0.6,0.0281,197709,SH35,12.9962,77.75837
+199,village,20-26,345,70,25,Speed table / hump at village or school section,0.6,0.0279,197709,SH39,13.05512,77.50756
+200,village,13-15,151,70,25,Speed table / hump at village or school section,0.6,0.0276,197709,Outer Ring Road,12.91624,77.56512
+201,school,1-3,150,80,30,Speed table / hump at village or school section,0.6,0.0275,197709,NH44,13.05607,77.59334
+202,school,5-7,150,60,25,Speed table / hump at village or school section,0.6,0.0275,197709,NH44,12.91667,77.62976
+203,school,1-3,150,60,30,Speed table / hump at village or school section,0.6,0.0275,197709,NH44,12.89819,77.63445
+204,school,1-3,150,60,25,Speed table / hump at village or school section,0.6,0.0275,197709,NH44,13.02632,77.6378
+205,school,3-5,150,80,25,Speed table / hump at village or school section,0.6,0.0275,197709,NH44,13.12933,77.61426
+206,school,1-3,150,60,25,Speed table / hump at village or school section,0.6,0.0275,197709,NH44,12.92093,77.66597
+207,school,1-3,150,60,25,Speed table / hump at village or school section,0.6,0.0275,197709,NH44,12.90659,77.62932
+208,village,1-3,150,60,25,Speed table / hump at village or school section,0.6,0.0275,197709,NH44,12.93869,77.69473
+209,school,1-3,150,60,30,Speed table / hump at village or school section,0.6,0.0275,197709,NH75,13.02958,77.53911
+210,school,1-8,339,50,25,Speed table / hump at village or school section,0.6,0.0275,197709,SH85,12.97658,77.54696
+211,village,1-3,150,40,25,Speed table / hump at village or school section,0.6,0.0274,197709,NH44,12.98971,77.68863
+212,junction,94-97,200,80,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0266,68192,NH44,12.87487,77.6491
+213,junction,18-21,200,80,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0266,68192,NH44,12.86277,77.65888
+214,junction,8-12,200,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0266,68192,NH44,12.9342,77.68967
+215,junction,27-31,200,70,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0266,68192,NH75,13.01752,77.70537
+216,junction,20-23,200,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0266,68192,NH75,13.04281,77.5875
+217,junction,1-4,200,70,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0266,68192,NH75,13.02004,77.70946
+218,junction,13-16,200,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0265,68192,Outer Ring Road,12.91668,77.60679
+219,junction,1-11,450,70,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0265,68192,SH85,12.98593,77.48763
+220,junction,3-11,450,70,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0265,68192,SH85,12.97575,77.55771
+221,junction,8-11,196,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0260,68192,NH48,13.01473,77.57914
+222,village,1-3,141,70,25,Speed table / hump at village or school section,0.6,0.0258,197709,NH44,12.99459,77.58512
+223,school,6-8,138,80,25,Speed table / hump at village or school section,0.6,0.0253,197709,NH948,12.85098,77.5223
+224,school,1-3,136,60,30,Speed table / hump at village or school section,0.6,0.0249,197709,NH48,13.0284,77.54074
+225,school,1-6,300,70,25,Speed table / hump at village or school section,0.6,0.0243,197709,SH35,12.9598,77.74694
+226,village,7-12,300,70,25,Speed table / hump at village or school section,0.6,0.0243,197709,SH39,13.07116,77.50391
+227,school,1-3,130,60,30,Speed table / hump at village or school section,0.6,0.0239,197709,NH48,13.01558,77.55522
+228,village,14-16,128,60,25,Speed table / hump at village or school section,0.6,0.0235,197709,NH44,12.9999,77.66344
+229,village,4-6,128,60,25,Speed table / hump at village or school section,0.6,0.0235,197709,NH44,12.99824,77.68259
+230,village,3-4,124,60,25,Speed table / hump at village or school section,0.6,0.0228,197709,Outer Ring Road,12.93608,77.53488
+231,school,1-7,279,60,25,Speed table / hump at village or school section,0.6,0.0226,197709,SH35,12.98468,77.75286
+232,junction,5-12,382,70,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0224,68192,SH104,13.06146,77.63322
+233,junction,27-29,167,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0222,68192,NH48,13.03254,77.53375
+234,junction,10-12,166,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0220,68192,NH48,13.0406,77.51779
+235,village,1-2,118,50,25,Speed table / hump at village or school section,0.6,0.0217,197709,NH44,13.02649,77.63621
+236,junction,1-3,163,80,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0217,68192,NH44,13.04716,77.59166
+237,school,1-5,264,70,25,Speed table / hump at village or school section,0.6,0.0214,197709,SH104,13.0665,77.63369
+238,school,1-6,264,60,25,Speed table / hump at village or school section,0.6,0.0214,197709,SH35,12.98541,77.75305
+239,village,1-2,117,60,25,Speed table / hump at village or school section,0.6,0.0214,197709,NH44,13.03884,77.62542
+240,junction,1-4,160,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0213,68192,NH44,13.00032,77.67971
+241,curve,1-3,150,60,40,In-lane curve warning pavement markings (arrow/SLOW legend before curve),0.693,0.0211,32472,NH48,13.04874,77.49761
+242,school,2-6,260,70,30,Speed table / hump at village or school section,0.6,0.0211,197709,SH35,13.00193,77.7575
+243,village,5-9,260,40,25,Speed table / hump at village or school section,0.6,0.0211,197709,SH39,13.05797,77.50714
+244,school,3-4,115,50,30,Speed table / hump at village or school section,0.6,0.0210,197709,NH44,13.01966,77.65424
+245,junction,26-32,350,70,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0206,68192,SH104,13.11069,77.63384
+246,village,1-5,250,50,25,Speed table / hump at village or school section,0.6,0.0203,197709,SH35C,12.91224,77.68146
+247,village,1-5,250,70,25,Speed table / hump at village or school section,0.6,0.0203,197709,SH39,13.06259,77.50588
+248,school,1-5,250,50,30,Speed table / hump at village or school section,0.6,0.0203,197709,SH85,12.97979,77.53898
+249,junction,22-24,150,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0199,68192,NH44,12.90277,77.63144
+250,junction,27-30,150,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0199,68192,NH44,12.90085,77.63262
+251,junction,26-28,150,80,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0199,68192,NH44,12.86029,77.66086
+252,junction,7-9,150,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0199,68192,NH44,12.91959,77.64282
+253,junction,2-5,150,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0199,68192,NH44,12.93636,77.69202
+254,junction,10-12,150,70,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0199,68192,NH44,12.98612,77.69061
+255,junction,7-9,150,80,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0199,68192,NH44,13.12778,77.61365
+256,junction,1-3,150,70,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0199,68192,NH44,13.04367,77.59055
+257,junction,1-4,150,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0199,68192,NH44,13.04116,77.621
+258,junction,1-3,150,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0199,68192,NH48,13.03752,77.52299
+259,junction,16-18,150,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0199,68192,NH48,13.02454,77.54786
+260,junction,41-43,150,70,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0199,68192,NH75,13.01474,77.70068
+261,junction,11-14,150,70,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0199,68192,NH75,13.00757,77.68994
+262,junction,10-12,150,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0199,68192,Outer Ring Road,12.91634,77.61651
+263,school,1-2,109,80,25,Speed table / hump at village or school section,0.6,0.0199,197709,NH948,12.84931,77.52228
+264,junction,2-5,149,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0198,68192,NH275,12.89816,77.46261
+265,village,30-34,243,80,25,Speed table / hump at village or school section,0.6,0.0197,197709,SH9,13.11744,77.57794
+266,school,13-17,243,60,25,Speed table / hump at village or school section,0.6,0.0197,197709,SH35,12.99367,77.75745
+267,school,7-11,240,80,30,Speed table / hump at village or school section,0.6,0.0194,197709,SH9,13.09397,77.59422
+268,junction,10-13,146,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0194,68192,NH48,13.01422,77.56752
+269,curve,15-21,300,70,40,In-lane curve warning pavement markings (arrow/SLOW legend before curve),0.693,0.0187,32472,SH35,12.9491,77.74546
+270,village,1-2,100,60,25,Speed table / hump at village or school section,0.6,0.0183,197709,NH44,12.91088,77.62647
+271,school,21-22,100,80,30,Speed table / hump at village or school section,0.6,0.0183,197709,NH44,13.12206,77.61094
+272,village,1-2,100,60,25,Speed table / hump at village or school section,0.6,0.0183,197709,NH44,12.94198,77.69669
+273,village,1-2,100,60,25,Speed table / hump at village or school section,0.6,0.0183,197709,NH44,12.92447,77.6491
+274,village,1-2,100,40,25,Speed table / hump at village or school section,0.6,0.0183,197709,NH44,13.03981,77.62447
+275,school,2-3,100,80,30,Speed table / hump at village or school section,0.6,0.0183,197709,NH44,12.9157,77.62339
+276,village,1-2,100,50,25,Speed table / hump at village or school section,0.6,0.0183,197709,NH44,13.02005,77.65334
+277,school,1-2,100,60,30,Speed table / hump at village or school section,0.6,0.0183,197709,NH44,12.93018,77.68536
+278,school,7-8,100,60,25,Speed table / hump at village or school section,0.6,0.0183,197709,NH48,13.01906,77.55316
+279,school,1-2,100,60,25,Speed table / hump at village or school section,0.6,0.0183,197709,NH48,13.01839,77.55346
+280,school,1-2,100,60,30,Speed table / hump at village or school section,0.6,0.0183,197709,NH48,13.0165,77.55636
+281,village,4-5,100,70,25,Speed table / hump at village or school section,0.6,0.0183,197709,NH75,13.02329,77.71527
+282,school,54-55,100,70,30,Speed table / hump at village or school section,0.6,0.0183,197709,NH75,13.00993,77.69732
+283,school,6-7,100,60,30,Speed table / hump at village or school section,0.6,0.0183,197709,NH75,13.03032,77.54031
+284,school,13-14,100,50,30,Speed table / hump at village or school section,0.6,0.0183,197709,Outer Ring Road,12.97073,77.51267
+285,school,1-2,100,50,30,Speed table / hump at village or school section,0.6,0.0183,197709,Outer Ring Road,13.02969,77.53686
+286,school,5-6,100,50,25,Speed table / hump at village or school section,0.6,0.0183,197709,Outer Ring Road,12.90642,77.57769
+287,school,1-2,100,60,25,Speed table / hump at village or school section,0.6,0.0183,197709,Outer Ring Road,12.93182,77.54182
+288,school,1-2,100,50,30,Speed table / hump at village or school section,0.6,0.0183,197709,Outer Ring Road,12.90656,77.57246
+289,school,1-5,225,70,30,Speed table / hump at village or school section,0.6,0.0183,197709,SH85,12.97556,77.55343
+290,junction,3-9,300,70,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0176,68192,SH104,13.1203,77.63223
+291,junction,17-24,300,70,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0176,68192,SH85,12.98705,77.49166
+292,junction,18-25,284,70,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0167,68192,SH87,12.84314,77.58825
+293,village,12-15,206,70,25,Speed table / hump at village or school section,0.6,0.0167,197709,SH271,12.91923,77.7358
+294,junction,4-5,122,70,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0163,68192,Outer Ring Road,13.00004,77.67677
+295,school,1-4,200,70,25,Speed table / hump at village or school section,0.6,0.0162,197709,SH104,13.04283,77.62533
+296,school,1-4,200,70,30,Speed table / hump at village or school section,0.6,0.0162,197709,SH35,12.99929,77.75804
+297,village,7-10,200,70,25,Speed table / hump at village or school section,0.6,0.0162,197709,SH35,12.95779,77.74592
+298,school,1-4,200,40,25,Speed table / hump at village or school section,0.6,0.0162,197709,SH39,13.05977,77.507
+299,school,10-13,200,80,25,Speed table / hump at village or school section,0.6,0.0162,197709,SH9,13.08324,77.59331
+300,junction,8-9,120,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0159,68192,Outer Ring Road,12.92344,77.55476
+301,school,9-12,189,70,25,Speed table / hump at village or school section,0.6,0.0153,197709,SH271,12.84063,77.59325
+302,junction,62-63,115,70,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0152,68192,NH275,12.9357,77.51337
+303,school,14-15,82,60,30,Speed table / hump at village or school section,0.6,0.0151,197709,NH275,12.90858,77.4773
+304,village,2-5,181,50,25,Speed table / hump at village or school section,0.6,0.0147,197709,SH85,12.97812,77.54422
+305,junction,2-7,250,70,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0147,68192,SH85,12.98884,77.49926
+306,junction,1-2,110,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0146,68192,Outer Ring Road,12.9238,77.55361
+307,village,1-4,175,50,25,Speed table / hump at village or school section,0.6,0.0142,197709,SH35C,12.91309,77.67982
+308,curve,3-4,100,60,40,In-lane curve warning pavement markings (arrow/SLOW legend before curve),0.693,0.0141,32472,NH275,12.90222,77.46903
+309,curve,6-7,100,60,45,In-lane curve warning pavement markings (arrow/SLOW legend before curve),0.693,0.0141,32472,NH44,13.0003,77.67615
+310,curve,3-4,100,60,40,In-lane curve warning pavement markings (arrow/SLOW legend before curve),0.693,0.0141,32472,NH44,13.00008,77.67659
+311,curve,4-5,100,60,15,In-lane curve warning pavement markings (arrow/SLOW legend before curve),0.693,0.0141,32472,NH75,13.02943,77.54014
+312,curve,2-3,100,60,35,In-lane curve warning pavement markings (arrow/SLOW legend before curve),0.693,0.0141,32472,Outer Ring Road,12.92022,77.5624
+313,school,5-6,75,60,30,Speed table / hump at village or school section,0.6,0.0138,197709,NH44,13.04121,77.62227
+314,school,1-3,169,70,25,Speed table / hump at village or school section,0.6,0.0137,197709,SH104,13.04116,77.62467
+315,junction,28-33,233,100,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0137,68192,SH9,13.10063,77.58815
+316,junction,58-59,100,70,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0133,68192,NH275,12.93511,77.51156
+317,junction,10-11,100,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0133,68192,NH275,12.90762,77.47584
+318,junction,32-33,100,80,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0133,68192,NH44,13.06999,77.59284
+319,junction,58-59,100,80,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0133,68192,NH44,13.08165,77.5932
+320,junction,68-69,100,80,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0133,68192,NH44,13.08591,77.59462
+321,junction,54-55,100,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0133,68192,NH44,12.89044,77.63903
+322,junction,27-28,100,80,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0133,68192,NH44,13.10333,77.60039
+323,junction,8-9,100,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0133,68192,NH44,12.92289,77.66981
+324,junction,15-16,100,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0133,68192,NH44,12.93266,77.68799
+325,junction,5-6,100,70,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0133,68192,NH44,12.98419,77.6918
+326,junction,4-5,100,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0133,68192,NH44,12.94812,77.69907
+327,junction,11-12,100,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0133,68192,NH44,12.99856,77.66356
+328,junction,8-9,100,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0133,68192,NH44,12.94485,77.69798
+329,junction,4-5,100,80,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0133,68192,NH44,12.91651,77.62299
+330,junction,10-11,100,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0133,68192,NH48,13.04734,77.50151
+331,junction,15-16,100,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0133,68192,NH48,13.04657,77.50368
+332,junction,18-19,100,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0133,68192,NH48,13.03459,77.53018
+333,junction,5-6,100,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0133,68192,NH48,13.0182,77.5534
+334,junction,1-2,100,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0133,68192,NH48,13.01739,77.58388
+335,junction,1-2,100,70,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0133,68192,NH75,13.02396,77.71648
+336,junction,15-16,100,70,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0133,68192,NH75,13.02305,77.7146
+337,junction,11-12,100,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0133,68192,NH75,13.03253,77.54071
+338,junction,4-5,100,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0133,68192,Outer Ring Road,12.91973,77.56316
+339,junction,1-2,100,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0133,68192,Outer Ring Road,12.9356,77.53578
+340,village,20-20,70,50,25,Speed table / hump at village or school section,0.6,0.0128,197709,Outer Ring Road,13.01104,77.52816
+341,junction,3-4,96,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0128,68192,NH44,12.92972,77.68459
+342,school,14-14,70,40,30,Speed table / hump at village or school section,0.6,0.0128,197709,NH275,12.89754,77.46236
+343,village,6-8,151,70,25,Speed table / hump at village or school section,0.6,0.0123,197709,SH35,12.98076,77.75183
+344,village,2-2,67,70,25,Speed table / hump at village or school section,0.6,0.0122,197709,Outer Ring Road,12.9596,77.51593
+345,junction,19-20,92,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0122,68192,NH44,12.91739,77.62349
+346,school,1-3,150,70,25,Speed table / hump at village or school section,0.6,0.0122,197709,SH104,13.06458,77.63354
+347,school,22-24,150,70,25,Speed table / hump at village or school section,0.6,0.0122,197709,SH35,12.92427,77.73668
+348,school,1-3,150,70,25,Speed table / hump at village or school section,0.6,0.0122,197709,SH35,12.98297,77.75225
+349,school,6-8,148,50,30,Speed table / hump at village or school section,0.6,0.0120,197709,SH35C,12.9114,77.68309
+350,school,5-5,65,80,25,Speed table / hump at village or school section,0.6,0.0120,197709,NH44,12.91084,77.62665
+351,school,46-48,146,70,25,Speed table / hump at village or school section,0.6,0.0118,197709,SH104,13.10271,77.63464
+352,school,15-15,64,60,30,Speed table / hump at village or school section,0.6,0.0118,197709,NH44,13.0188,77.65603
+353,junction,5-9,200,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0118,68192,SH35,12.99107,77.75572
+354,junction,13-16,200,70,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0118,68192,SH39,13.05154,77.50787
+355,junction,1-5,200,80,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0118,68192,SH9,13.08679,77.59374
+356,village,13-13,63,60,25,Speed table / hump at village or school section,0.6,0.0115,197709,Outer Ring Road,12.91643,77.61553
+357,school,74-76,140,70,25,Speed table / hump at village or school section,0.6,0.0113,197709,SH35,12.94402,77.74704
+358,junction,5-6,78,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0104,68192,NH44,12.9375,77.69349
+359,junction,21-22,78,70,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0103,68192,NH75,13.02432,77.71692
+360,junction,8-9,77,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0102,68192,NH48,13.03978,77.51851
+361,school,31-33,125,70,25,Speed table / hump at village or school section,0.6,0.0101,197709,SH104,13.04598,77.6278
+362,village,1-2,125,70,25,Speed table / hump at village or school section,0.6,0.0101,197709,SH87,12.8578,77.58902
+363,junction,11-11,75,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0099,68192,NH44,12.90301,77.63148
+364,school,8-8,54,80,25,Speed table / hump at village or school section,0.6,0.0098,197709,NH44,13.13098,77.61504
+365,school,25-25,52,80,25,Speed table / hump at village or school section,0.6,0.0096,197709,NH44,13.12083,77.61035
+366,village,1-2,117,70,25,Speed table / hump at village or school section,0.6,0.0095,197709,SH35,12.98136,77.75186
+367,curve,13-15,150,50,40,In-lane curve warning pavement markings (arrow/SLOW legend before curve),0.693,0.0093,32472,SH85,12.98593,77.52599
+368,village,1-1,50,60,25,Speed table / hump at village or school section,0.6,0.0092,197709,NH275,12.91752,77.49064
+369,school,2-2,50,40,25,Speed table / hump at village or school section,0.6,0.0092,197709,NH275,12.90061,77.46703
+370,school,1-1,50,60,30,Speed table / hump at village or school section,0.6,0.0092,197709,NH275,12.89763,77.46187
+371,school,4-4,50,40,25,Speed table / hump at village or school section,0.6,0.0092,197709,NH44,13.03074,77.63065
+372,school,14-14,50,70,30,Speed table / hump at village or school section,0.6,0.0092,197709,NH44,12.92194,77.66031
+373,school,1-1,50,60,25,Speed table / hump at village or school section,0.6,0.0092,197709,NH44,12.99332,77.68583
+374,school,1-1,50,60,25,Speed table / hump at village or school section,0.6,0.0092,197709,NH44,12.91592,77.63733
+375,village,1-1,50,80,25,Speed table / hump at village or school section,0.6,0.0092,197709,NH44,12.91492,77.62385
+376,school,1-1,50,80,30,Speed table / hump at village or school section,0.6,0.0092,197709,NH44,12.91322,77.62504
+377,school,17-17,50,60,25,Speed table / hump at village or school section,0.6,0.0092,197709,NH48,13.03489,77.52931
+378,school,1-1,50,70,25,Speed table / hump at village or school section,0.6,0.0092,197709,NH75,13.00504,77.68506
+379,school,5-5,50,70,25,Speed table / hump at village or school section,0.6,0.0092,197709,NH75,13.00596,77.68665
+380,school,2-2,50,60,25,Speed table / hump at village or school section,0.6,0.0092,197709,Outer Ring Road,12.91664,77.60953
+381,school,6-6,50,60,30,Speed table / hump at village or school section,0.6,0.0092,197709,Outer Ring Road,12.92432,77.55228
+382,school,1-1,50,70,25,Speed table / hump at village or school section,0.6,0.0092,197709,Outer Ring Road,12.95934,77.51639
+383,village,10-10,49,60,25,Speed table / hump at village or school section,0.6,0.0091,197709,NH44,12.97303,77.69859
+384,junction,10-13,150,70,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0088,68192,SH104,13.09633,77.63598
+385,junction,16-18,150,70,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0088,68192,SH104,13.05187,77.6311
+386,junction,1-4,150,70,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0088,68192,SH271,12.84166,77.58972
+387,junction,29-31,150,70,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0088,68192,SH85,12.98675,77.47654
+388,junction,8-11,150,70,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0088,68192,SH85,12.98973,77.50546
+389,junction,10-12,150,80,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0088,68192,SH9,13.12597,77.57382
+390,curve,19-19,61,60,50,In-lane curve warning pavement markings (arrow/SLOW legend before curve),0.693,0.0086,32472,NH44,13.00007,77.68118
+391,village,6-6,45,60,25,Speed table / hump at village or school section,0.6,0.0082,197709,NH48,13.02846,77.58603
+392,school,1-2,100,70,30,Speed table / hump at village or school section,0.6,0.0081,197709,SH104,13.12166,77.63102
+393,school,14-15,100,70,30,Speed table / hump at village or school section,0.6,0.0081,197709,SH104,13.05273,77.63136
+394,school,1-2,100,70,30,Speed table / hump at village or school section,0.6,0.0081,197709,SH104,13.12236,77.63115
+395,village,1-2,100,70,25,Speed table / hump at village or school section,0.6,0.0081,197709,SH35,12.97929,77.75155
+396,village,5-6,100,70,25,Speed table / hump at village or school section,0.6,0.0081,197709,SH35,12.99797,77.75831
+397,village,1-2,100,70,25,Speed table / hump at village or school section,0.6,0.0081,197709,SH39,13.06761,77.50347
+398,school,18-19,100,70,25,Speed table / hump at village or school section,0.6,0.0081,197709,SH39,13.05333,77.5078
+399,school,1-2,100,70,30,Speed table / hump at village or school section,0.6,0.0081,197709,SH85,12.97567,77.5554
+400,school,1-2,100,70,25,Speed table / hump at village or school section,0.6,0.0081,197709,SH85,12.9879,77.51326
+401,junction,8-8,60,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0080,68192,NH75,13.04369,77.55748
+402,junction,81-81,57,80,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0076,68192,NH44,13.09097,77.59662
+403,village,13-14,91,70,25,Speed table / hump at village or school section,0.6,0.0074,197709,SH39,13.06676,77.5033
+404,curve,5-5,50,60,45,In-lane curve warning pavement markings (arrow/SLOW legend before curve),0.693,0.0070,32472,NH275,12.90671,77.47326
+405,curve,1-1,50,60,50,In-lane curve warning pavement markings (arrow/SLOW legend before curve),0.693,0.0070,32472,NH275,12.91246,77.48517
+406,curve,4-4,50,60,50,In-lane curve warning pavement markings (arrow/SLOW legend before curve),0.693,0.0070,32472,NH275,12.91652,77.48971
+407,curve,8-8,50,60,55,In-lane curve warning pavement markings (arrow/SLOW legend before curve),0.693,0.0070,32472,NH275,12.91549,77.4882
+408,curve,12-12,50,60,30,In-lane curve warning pavement markings (arrow/SLOW legend before curve),0.693,0.0070,32472,NH275,12.91429,77.48684
+409,curve,4-4,50,60,50,In-lane curve warning pavement markings (arrow/SLOW legend before curve),0.693,0.0070,32472,NH44,12.99553,77.66543
+410,curve,1-1,50,60,20,In-lane curve warning pavement markings (arrow/SLOW legend before curve),0.693,0.0070,32472,NH48,13.02896,77.53967
+411,curve,27-27,50,60,50,In-lane curve warning pavement markings (arrow/SLOW legend before curve),0.693,0.0070,32472,NH75,13.04297,77.58976
+412,village,56-56,38,70,25,Speed table / hump at village or school section,0.6,0.0070,197709,NH75,13.00962,77.69706
+413,junction,3-4,114,70,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0067,68192,SH104,13.12245,77.63213
+414,junction,16-16,50,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,NH275,12.92305,77.49641
+415,junction,41-41,50,70,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,NH275,12.92985,77.50542
+416,junction,1-1,50,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,NH275,12.90564,77.47177
+417,junction,4-4,50,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,NH275,12.90645,77.47288
+418,junction,1-1,50,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,NH275,12.90145,77.4679
+419,junction,8-8,50,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,NH44,12.90855,77.62787
+420,junction,51-51,50,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,NH44,12.89198,77.63808
+421,junction,78-78,50,80,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,NH44,12.88157,77.64449
+422,junction,1-1,50,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,NH44,13.0004,77.67889
+423,junction,4-4,50,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,NH44,13.0004,77.67751
+424,junction,15-15,50,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,NH44,12.92203,77.64486
+425,junction,2-2,50,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,NH44,13.00027,77.67746
+426,junction,5-5,50,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,NH44,12.99987,77.67619
+427,junction,18-18,50,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,NH44,12.99971,77.68152
+428,junction,1-1,50,70,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,NH44,12.98226,77.69299
+429,junction,4-4,50,80,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,NH44,13.1155,77.60728
+430,junction,8-8,50,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,NH44,12.94945,77.69934
+431,junction,1-1,50,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,NH44,13.04263,77.61129
+432,junction,23-23,50,80,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,NH44,13.12166,77.61075
+433,junction,11-11,50,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,NH44,13.01805,77.65777
+434,junction,14-14,50,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,NH44,13.0186,77.65651
+435,junction,2-2,50,80,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,NH44,13.12852,77.61387
+436,junction,1-1,50,70,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,NH44,13.04383,77.59079
+437,junction,1-1,50,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,NH44,12.99979,77.68165
+438,junction,19-19,50,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,NH48,13.02296,77.55027
+439,junction,10-10,50,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,NH48,13.02612,77.54506
+440,junction,1-1,50,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,NH48,13.01458,77.57212
+441,junction,1-1,50,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,NH48,13.03805,77.52162
+442,junction,6-6,50,70,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,NH75,13.02306,77.71487
+443,junction,6-6,50,70,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,NH75,13.00619,77.68704
+444,junction,1-1,50,70,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,NH75,13.00009,77.67626
+445,junction,1-1,50,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,NH75,13.0436,77.56075
+446,junction,1-1,50,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,Outer Ring Road,12.91666,77.60907
+447,junction,1-1,50,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,Outer Ring Road,12.92098,77.56195
+448,junction,7-7,50,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,Outer Ring Road,12.93316,77.53997
+449,junction,1-1,50,70,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,Outer Ring Road,13.00023,77.6787
+450,junction,1-3,112,80,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0066,68192,SH9,13.0897,77.59397
+451,junction,14-15,106,70,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0062,68192,SH85,12.98756,77.51904
+452,curve,5-6,100,70,30,In-lane curve warning pavement markings (arrow/SLOW legend before curve),0.693,0.0062,32472,SH271,12.91658,77.73414
+453,curve,24-25,100,70,30,In-lane curve warning pavement markings (arrow/SLOW legend before curve),0.693,0.0062,32472,SH35,12.94664,77.74648
+454,junction,3-3,47,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0062,68192,NH48,13.01797,77.55357
+455,school,4-4,74,70,25,Speed table / hump at village or school section,0.6,0.0060,197709,SH85,12.98915,77.47166
+456,junction,56-56,44,80,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0059,68192,NH44,13.09128,77.59681
+457,junction,18-19,100,70,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0059,68192,SH104,13.09318,77.63596
+458,junction,34-35,100,70,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0059,68192,SH104,13.08605,77.63506
+459,junction,13-14,100,70,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0059,68192,SH104,13.11733,77.63411
+460,junction,44-45,100,70,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0059,68192,SH104,13.1036,77.63448
+461,junction,1-3,100,70,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0059,68192,SH104,13.05762,77.63303
+462,junction,2-3,100,70,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0059,68192,SH271,12.91525,77.73426
+463,junction,25-26,100,70,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0059,68192,SH35,12.92546,77.73732
+464,junction,3-4,100,70,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0059,68192,SH39,13.06849,77.50362
+465,junction,1-2,100,80,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0059,68192,SH9,13.09083,77.59404
+466,junction,5-6,100,80,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0059,68192,SH9,13.09262,77.59413
+467,junction,10-11,100,80,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0059,68192,SH9,13.1068,77.58147
+468,junction,8-9,100,80,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0059,68192,SH9,13.08455,77.59358
+469,junction,7-7,42,70,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0056,68192,Outer Ring Road,12.90697,77.5992
+470,junction,8-8,38,70,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0051,68192,NH44,13.04621,77.59117
+471,junction,10-10,36,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0048,68192,NH75,13.0326,77.5408
+472,junction,3-3,35,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0047,68192,NH75,13.04375,77.56149
+473,school,29-29,56,70,25,Speed table / hump at village or school section,0.6,0.0045,197709,SH35,12.94503,77.74711
+474,junction,28-28,31,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0042,68192,NH75,13.04304,77.59013
+475,village,1-1,50,70,25,Speed table / hump at village or school section,0.6,0.0041,197709,SH271,12.91436,77.73435
+476,school,1-1,50,70,25,Speed table / hump at village or school section,0.6,0.0041,197709,SH35,13.00802,77.75821
+477,village,2-2,50,60,25,Speed table / hump at village or school section,0.6,0.0041,197709,SH35,12.98593,77.75338
+478,village,34-34,50,50,25,Speed table / hump at village or school section,0.6,0.0041,197709,SH85,12.98184,77.53358
+479,school,1-1,50,70,25,Speed table / hump at village or school section,0.6,0.0041,197709,SH85,12.98932,77.50101
+480,school,1-1,50,40,30,Speed table / hump at village or school section,0.6,0.0041,197709,SH85,12.9748,77.55221
+481,school,1-1,50,50,30,Speed table / hump at village or school section,0.6,0.0041,197709,SH85,12.97759,77.54549
+482,village,15-15,50,80,25,Speed table / hump at village or school section,0.6,0.0041,197709,SH9,13.10543,77.58267
+483,junction,11-11,30,70,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0040,68192,NH75,13.0286,77.72465
+484,junction,8-8,28,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0037,68192,Outer Ring Road,12.92406,77.55306
+485,school,73-73,43,70,25,Speed table / hump at village or school section,0.6,0.0035,197709,SH104,13.06908,77.63367
+486,junction,6-6,26,70,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0034,68192,NH44,13.04591,77.59126
+487,junction,15-15,25,70,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0033,68192,NH948,12.85368,77.52353
+488,school,4-4,40,70,30,Speed table / hump at village or school section,0.6,0.0032,197709,SH85,12.9813,77.53504
+489,curve,7-7,50,70,50,In-lane curve warning pavement markings (arrow/SLOW legend before curve),0.693,0.0031,32472,SH104,13.04434,77.62632
+490,curve,11-11,50,70,25,In-lane curve warning pavement markings (arrow/SLOW legend before curve),0.693,0.0031,32472,SH271,12.9187,77.73463
+491,curve,9-9,50,70,30,In-lane curve warning pavement markings (arrow/SLOW legend before curve),0.693,0.0031,32472,SH35,12.95335,77.74414
+492,curve,28-28,50,70,45,In-lane curve warning pavement markings (arrow/SLOW legend before curve),0.693,0.0031,32472,SH35,12.9455,77.74713
+493,curve,34-34,50,70,20,In-lane curve warning pavement markings (arrow/SLOW legend before curve),0.693,0.0031,32472,SH35,12.92846,77.73934
+494,curve,3-3,50,60,20,In-lane curve warning pavement markings (arrow/SLOW legend before curve),0.693,0.0031,32472,SH35,12.98499,77.75288
+495,curve,11-11,49,70,25,In-lane curve warning pavement markings (arrow/SLOW legend before curve),0.693,0.0030,32472,SH35,12.95697,77.74562
+496,junction,22-22,50,70,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0029,68192,SH104,13.09184,77.63587
+497,junction,30-30,50,70,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0029,68192,SH104,13.08827,77.6354
+498,junction,5-5,50,70,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0029,68192,SH104,13.04362,77.62577
+499,junction,8-8,50,70,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0029,68192,SH35,12.95378,77.74422
+500,junction,14-14,50,70,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0029,68192,SH35,12.95123,77.7448
+501,junction,1-1,50,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0029,68192,SH35,12.9883,77.75424
+502,junction,12-12,50,60,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0029,68192,SH35,12.99253,77.7568
+503,junction,5-5,50,70,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0029,68192,SH35,12.91652,77.73774
+504,junction,5-5,50,70,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0029,68192,SH35,12.98164,77.75199
+505,junction,10-10,50,70,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0029,68192,SH85,12.98851,77.49699
+506,junction,1-1,50,70,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0029,68192,SH85,12.9898,77.47032
+507,junction,1-1,50,70,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0029,68192,SH85,12.98082,77.53628
+508,junction,6-6,50,70,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0029,68192,SH87,12.85033,77.58833
+509,junction,1-1,50,70,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0029,68192,SH87,12.83553,77.58903
+510,junction,1-1,50,80,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0029,68192,SH9,13.12988,77.57153
+511,junction,20-20,50,80,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0029,68192,SH9,13.12242,77.57582
+512,junction,1-1,50,100,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0029,68192,SH9,13.09996,77.5892
+513,village,1-5,250,40,25,Speed table / hump at village or school section,0.6,0.0027,197709,Outer Ring Road,12.92434,77.64846
+514,curve,14-14,37,70,65,In-lane curve warning pavement markings (arrow/SLOW legend before curve),0.693,0.0023,32472,SH9,13.08243,77.59307
+515,junction,10-10,36,70,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0021,68192,SH104,13.04529,77.62721
+516,village,3-4,87,70,25,Speed table / hump at village or school section,0.6,0.0010,197709,Outer Ring Road,12.90638,77.59491
+517,junction,1-2,100,70,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0008,68192,Outer Ring Road,12.90639,77.59405
+518,junction,14-14,70,70,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0006,68192,SH87,12.84143,77.58851
+519,village,1-1,50,70,25,Speed table / hump at village or school section,0.6,0.0005,197709,SH35,13.00325,77.75723
+520,curve,21-21,55,70,20,In-lane curve warning pavement markings (arrow/SLOW legend before curve),0.693,0.0005,32472,SH39,13.07546,77.50458
+521,school,6-6,40,40,25,Speed table / hump at village or school section,0.6,0.0004,197709,Outer Ring Road,12.92446,77.64979
+522,curve,15-15,50,70,35,In-lane curve warning pavement markings (arrow/SLOW legend before curve),0.693,0.0004,32472,NH275,12.92286,77.49599
+523,junction,7-7,50,70,50,Transverse rumble strips + warning on minor-road junction approaches,0.71,0.0004,68192,SH271,12.8412,77.5915

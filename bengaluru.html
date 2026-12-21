@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RoadTempo: Bengaluru main roads</title>
+  <meta name="description" content="RoadTempo screen of every trunk, primary and secondary road in Bengaluru: safe speed every 50 m, costed fixes, deaths avoided per year (estimates) and a backtest against the official black-spot list.">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" integrity="sha384-c6Rcwz4e4CITMbu/NBmnNS8yN2sC3cUElMEMfP3vqqKFp7GOYaaBBCqmaWBjmkjb" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="./"><img src="assets/logo.svg" alt="" width="28" height="28"><span>RoadTempo</span></a>
+    <p class="tag-line">Bengaluru: every trunk, primary and secondary road inside the city boundary, screened with the same method as one stretch.</p>
+    <nav><a href="./">One stretch</a> <a href="district.html">Whole district</a> <a href="limits.html">Method, limits and law</a> <a href="https://github.com/Tharun2075/roadtempo">Code</a></nav>
+  </header>
+  <main class="layout">
+    <aside class="panel" aria-label="City results">
+      <p id="status" class="status" role="status" aria-live="polite">Loading the Bengaluru screen...</p>
+      <section id="totals" class="card" aria-label="City totals"></section>
+      <section class="block legend" aria-label="Ribbon legend">
+        <span><i class="sw ok"></i>posted speed within safe speed</span>
+        <span><i class="sw warn"></i>posted over safe by 1-20 km/h</span>
+        <span><i class="sw crit"></i>posted over safe by more than 20 km/h</span>
+      </section>
+      <section id="sites" class="card" aria-label="Top 50 sites"></section>
+      <section id="limits" class="card" aria-label="Assumed speed limits"></section>
+      <section id="backtest" class="card" aria-label="Backtest against the official black-spot list"></section>
+      <p id="method" class="foot"></p>
+    </aside>
+    <div id="map" role="region" aria-label="Map"></div>
+  </main>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" integrity="sha384-NElt3Op+9NBMCYaef5HxeJmU4Xeard/Lku8ek6hoPTvYkQPh3zLIrJP7KiRocsxO" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script type="module" src="bengaluru.js"></script>
+</body>
+</html>

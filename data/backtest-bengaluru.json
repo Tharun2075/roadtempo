@@ -1,0 +1,293 @@
+{
+ "source": "Bengaluru Traffic Police list of 64 accident black spots (2023-2025), published by Deccan Herald",
+ "source_url": "https://www.deccanherald.com/india/karnataka/bengaluru/64-accident-black-spots-in-bengaluru-here-is-the-full-list-of-stretches-identified-by-traffic-police-3891968",
+ "data_url": "https://datawrapper.dwcdn.net/whOOj/4/dataset.csv",
+ "list_date": "2026-02-09",
+ "definition": "a 500 m stretch with 3 or more fatal crashes in 3 years",
+ "geocoder": "OpenStreetMap Nominatim, place names from the list",
+ "random": "20 draws of N screened 50 m segment midpoints, seed 20261221",
+ "scopes": {
+  "core": {
+   "official_total": 64,
+   "geocoded": 32,
+   "point_like": 10,
+   "sites_available": 200,
+   "segments_screened": 2981,
+   "rows": [
+    {
+     "set": "all_geocoded",
+     "N": 50,
+     "top_n_used": 50,
+     "radius_m": 100,
+     "ours": 0.0625,
+     "random_mean": 0.0140625,
+     "random_min": 0.0,
+     "random_max": 0.0625,
+     "random_ge_ours": 1
+    },
+    {
+     "set": "all_geocoded",
+     "N": 50,
+     "top_n_used": 50,
+     "radius_m": 250,
+     "ours": 0.09375,
+     "random_mean": 0.0546875,
+     "random_min": 0.0,
+     "random_max": 0.1875,
+     "random_ge_ours": 5
+    },
+    {
+     "set": "all_geocoded",
+     "N": 100,
+     "top_n_used": 100,
+     "radius_m": 100,
+     "ours": 0.0625,
+     "random_mean": 0.040625,
+     "random_min": 0.0,
+     "random_max": 0.09375,
+     "random_ge_ours": 9
+    },
+    {
+     "set": "all_geocoded",
+     "N": 100,
+     "top_n_used": 100,
+     "radius_m": 250,
+     "ours": 0.09375,
+     "random_mean": 0.09375,
+     "random_min": 0.0,
+     "random_max": 0.21875,
+     "random_ge_ours": 10
+    },
+    {
+     "set": "all_geocoded",
+     "N": 200,
+     "top_n_used": 200,
+     "radius_m": 100,
+     "ours": 0.09375,
+     "random_mean": 0.0734375,
+     "random_min": 0.0,
+     "random_max": 0.1875,
+     "random_ge_ours": 7
+    },
+    {
+     "set": "all_geocoded",
+     "N": 200,
+     "top_n_used": 200,
+     "radius_m": 250,
+     "ours": 0.21875,
+     "random_mean": 0.16875,
+     "random_min": 0.0625,
+     "random_max": 0.25,
+     "random_ge_ours": 5
+    },
+    {
+     "set": "point_like",
+     "N": 50,
+     "top_n_used": 50,
+     "radius_m": 100,
+     "ours": 0.0,
+     "random_mean": 0.005,
+     "random_min": 0.0,
+     "random_max": 0.1,
+     "random_ge_ours": 20
+    },
+    {
+     "set": "point_like",
+     "N": 50,
+     "top_n_used": 50,
+     "radius_m": 250,
+     "ours": 0.0,
+     "random_mean": 0.02,
+     "random_min": 0.0,
+     "random_max": 0.1,
+     "random_ge_ours": 20
+    },
+    {
+     "set": "point_like",
+     "N": 100,
+     "top_n_used": 100,
+     "radius_m": 100,
+     "ours": 0.0,
+     "random_mean": 0.0,
+     "random_min": 0.0,
+     "random_max": 0.0,
+     "random_ge_ours": 20
+    },
+    {
+     "set": "point_like",
+     "N": 100,
+     "top_n_used": 100,
+     "radius_m": 250,
+     "ours": 0.0,
+     "random_mean": 0.04,
+     "random_min": 0.0,
+     "random_max": 0.1,
+     "random_ge_ours": 20
+    },
+    {
+     "set": "point_like",
+     "N": 200,
+     "top_n_used": 200,
+     "radius_m": 100,
+     "ours": 0.0,
+     "random_mean": 0.005,
+     "random_min": 0.0,
+     "random_max": 0.1,
+     "random_ge_ours": 20
+    },
+    {
+     "set": "point_like",
+     "N": 200,
+     "top_n_used": 200,
+     "radius_m": 250,
+     "ours": 0.1,
+     "random_mean": 0.06000000000000001,
+     "random_min": 0.0,
+     "random_max": 0.2,
+     "random_ge_ours": 10
+    }
+   ]
+  },
+  "all": {
+   "official_total": 64,
+   "geocoded": 32,
+   "point_like": 10,
+   "sites_available": 200,
+   "segments_screened": 16967,
+   "rows": [
+    {
+     "set": "all_geocoded",
+     "N": 50,
+     "top_n_used": 50,
+     "radius_m": 100,
+     "ours": 0.0625,
+     "random_mean": 0.003125,
+     "random_min": 0.0,
+     "random_max": 0.0625,
+     "random_ge_ours": 1
+    },
+    {
+     "set": "all_geocoded",
+     "N": 50,
+     "top_n_used": 50,
+     "radius_m": 250,
+     "ours": 0.0625,
+     "random_mean": 0.0171875,
+     "random_min": 0.0,
+     "random_max": 0.09375,
+     "random_ge_ours": 4
+    },
+    {
+     "set": "all_geocoded",
+     "N": 100,
+     "top_n_used": 100,
+     "radius_m": 100,
+     "ours": 0.0625,
+     "random_mean": 0.0109375,
+     "random_min": 0.0,
+     "random_max": 0.03125,
+     "random_ge_ours": 0
+    },
+    {
+     "set": "all_geocoded",
+     "N": 100,
+     "top_n_used": 100,
+     "radius_m": 250,
+     "ours": 0.09375,
+     "random_mean": 0.034375,
+     "random_min": 0.0,
+     "random_max": 0.09375,
+     "random_ge_ours": 1
+    },
+    {
+     "set": "all_geocoded",
+     "N": 200,
+     "top_n_used": 200,
+     "radius_m": 100,
+     "ours": 0.09375,
+     "random_mean": 0.021875,
+     "random_min": 0.0,
+     "random_max": 0.0625,
+     "random_ge_ours": 0
+    },
+    {
+     "set": "all_geocoded",
+     "N": 200,
+     "top_n_used": 200,
+     "radius_m": 250,
+     "ours": 0.15625,
+     "random_mean": 0.065625,
+     "random_min": 0.0,
+     "random_max": 0.15625,
+     "random_ge_ours": 1
+    },
+    {
+     "set": "point_like",
+     "N": 50,
+     "top_n_used": 50,
+     "radius_m": 100,
+     "ours": 0.0,
+     "random_mean": 0.005,
+     "random_min": 0.0,
+     "random_max": 0.1,
+     "random_ge_ours": 20
+    },
+    {
+     "set": "point_like",
+     "N": 50,
+     "top_n_used": 50,
+     "radius_m": 250,
+     "ours": 0.0,
+     "random_mean": 0.02,
+     "random_min": 0.0,
+     "random_max": 0.1,
+     "random_ge_ours": 20
+    },
+    {
+     "set": "point_like",
+     "N": 100,
+     "top_n_used": 100,
+     "radius_m": 100,
+     "ours": 0.0,
+     "random_mean": 0.0,
+     "random_min": 0.0,
+     "random_max": 0.0,
+     "random_ge_ours": 20
+    },
+    {
+     "set": "point_like",
+     "N": 100,
+     "top_n_used": 100,
+     "radius_m": 250,
+     "ours": 0.0,
+     "random_mean": 0.01,
+     "random_min": 0.0,
+     "random_max": 0.1,
+     "random_ge_ours": 20
+    },
+    {
+     "set": "point_like",
+     "N": 200,
+     "top_n_used": 200,
+     "radius_m": 100,
+     "ours": 0.0,
+     "random_mean": 0.005,
+     "random_min": 0.0,
+     "random_max": 0.1,
+     "random_ge_ours": 20
+    },
+    {
+     "set": "point_like",
+     "N": 200,
+     "top_n_used": 200,
+     "radius_m": 250,
+     "ours": 0.0,
+     "random_mean": 0.030000000000000006,
+     "random_min": 0.0,
+     "random_max": 0.1,
+     "random_ge_ours": 20
+    }
+   ]
+  }
+ }
+}

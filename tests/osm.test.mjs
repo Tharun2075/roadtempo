@@ -1,5 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { analyse } from "../lib/analyse.js";
+import fs from "node:fs";
 import { buildQuery, bboxOf, osmApiToOverpass, parseOsm, routeThrough, dropSpurs, parseMaxspeed, tagSegments, fetchOverpass, MAX_API_AREA, fetchOsmApi } from "../lib/osm.js";
 
 const way = (id, nodes, pts, tags) => ({ type: "way", id, nodes, geometry: pts.map(([a, b]) => ({ lat: a, lon: b })), tags });
@@ -139,6 +141,15 @@ test("tagSegments: posted speed from the nearest road's maxspeed; default 70 whe
 test("tagSegments: untagged one-way trunk counts as divided, default 100", () => {
   const o = parseOsm({ elements: [way(1, [1, 2], [[L(0), 77], [L(5), 77]], { highway: "trunk", oneway: "yes" })] });
   assert.equal(tagSegments([S([L(2), 77])], o)[0].posted_kmh, 100);
+});
+test("analyse municipal: untagged divided trunk gets the 70 km/h municipal limit, not 100", () => {
+  const rules = JSON.parse(fs.readFileSync(new URL("../data/irc-rules.json", import.meta.url)));
+  const o = parseOsm({ elements: [way(1, [1, 2], [[L(0), 77], [L(5), 77]], { highway: "trunk", oneway: "yes" })] });
+  const line = [[L(1), 77], [L(2.5), 77], [L(4), 77]];
+  assert.equal(analyse(line, o, rules).segments[0].posted_kmh, 100);
+  assert.equal(analyse(line, o, rules, { municipal: true }).segments[0].posted_kmh, 70);
+  const tagged = parseOsm({ elements: [way(1, [1, 2], [[L(0), 77], [L(5), 77]], { highway: "trunk", oneway: "yes", maxspeed: "60" })] });
+  assert.equal(analyse(line, tagged, rules, { municipal: true }).segments[0].posted_kmh, 60);
 });
 test("tagSegments: NH by ref or trunk class; SH by ref; other roads neither", () => {
   const mk = (tags) => tagSegments([S([L(2), 77])], parseOsm({ elements: [way(1, [1, 2], [[L(0), 77], [L(5), 77]], { highway: "primary", ...tags })] }))[0];
